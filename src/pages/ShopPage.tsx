@@ -273,6 +273,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
             <SlidersHorizontal className="w-3.5 h-3.5 text-slate-400" />
             <span>Sort by:</span>
             <select
+              aria-label="Sort products"
               value={sortBy}
               onChange={(e) => handleSortChange(e.target.value)}
               className="bg-[#121B38] border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-amber-400 cursor-pointer"

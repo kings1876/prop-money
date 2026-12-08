@@ -329,7 +329,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onAddToCart, onQuickView }) 
               type="button"
               onClick={() => setCurrentSlide(idx)}
               aria-label={`Show hero slide ${idx + 1}`}
-              className="flex h-6 items-center justify-center cursor-pointer p-1"
+              className="flex h-6 min-w-6 items-center justify-center cursor-pointer p-1"
             >
               <span
                 className={`block h-1.5 rounded-full transition-all duration-300 ${

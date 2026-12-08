@@ -15,7 +15,7 @@ export const Footer: React.FC = () => {
               <Truck className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="font-bold text-white text-xs font-mono uppercase">Free Tracked Courier</h4>
+              <h3 className="font-bold text-white text-xs font-mono uppercase">Free Tracked Courier</h3>
               <p className="text-[11px] text-stone-400">Australia Post Express dispatched daily</p>
             </div>
           </div>
@@ -25,7 +25,7 @@ export const Footer: React.FC = () => {
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="font-bold text-white text-xs font-mono uppercase">100% RBA Compliant</h4>
+              <h3 className="font-bold text-white text-xs font-mono uppercase">100% RBA Compliant</h3>
               <p className="text-[11px] text-stone-400">Crimes (Currency) Act 1981 safe</p>
             </div>
           </div>
@@ -35,7 +35,7 @@ export const Footer: React.FC = () => {
               <Lock className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="font-bold text-white text-xs font-mono uppercase">Secure Card Checkout</h4>
+              <h3 className="font-bold text-white text-xs font-mono uppercase">Secure Card Checkout</h3>
               <p className="text-[11px] text-stone-400">Stacks from $39 AUD · Free shipping over $150</p>
             </div>
           </div>

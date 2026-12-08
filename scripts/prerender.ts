@@ -110,8 +110,8 @@ Allow: /
 Disallow: /checkout
 Disallow: /api/
 
-# Allow search indexing and AI answers that cite pages; opt out of model training.
-Content-Signal: search=yes, ai-input=yes, ai-train=no
+# Content signals (IETF draft; kept as a comment because Lighthouse rejects unknown directives):
+# search=yes, ai-input=yes, ai-train=no
 
 Sitemap: ${SITE_URL}/sitemap.xml
 
