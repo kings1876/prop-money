@@ -33,13 +33,13 @@ export const slugToCategory = (slug?: string): CurrencyCategory | undefined =>
 
 const CATEGORY_COPY: Record<CurrencyCategory, { title: string; description: string; intro: string }> = {
   'Australian Dollars': {
-    title: 'Australian Prop Money – $10, $20, $50 & $100 AUD Prop Notes',
-    description: 'Buy Australian prop money for film, TV, theatre and photography. One-sided, 75% scale $10, $20, $50 and $100 AUD prop notes marked PROP COPY. Stacks from $39, shipped Australia-wide.',
+    title: 'Australian Prop Money – AUD Prop Notes for Sale ($10–$100)',
+    description: 'Australian prop money for sale: $10, $20, $50 and $100 AUD prop notes that look realistic on camera. One-sided, 75% scale, marked PROP COPY. Stacks from $39, shipped Australia-wide.',
     intro: 'Australian dollar prop notes for film, TV, theatre, music videos and training. Every note is printed one side only at 75% scale with a large red PROP COPY marking, following Reserve Bank of Australia reproduction guidelines.'
   },
   'US Dollars': {
-    title: 'US Dollar Prop Money – $1 to $100 Movie Money Stacks',
-    description: 'US dollar prop money stacks for film, TV and music videos. One-sided, 75% scale $1, $5, $10, $20, $50 and $100 prop bills marked PROP COPY. Stacks from $39 AUD, shipped from Australia.',
+    title: 'US Prop Money – USD Movie Money Stacks ($1–$100)',
+    description: 'US prop money for film, TV and music videos: USD movie money stacks in $1, $5, $10, $20, $50 and $100 bills. One-sided, 75% scale, marked PROP COPY. From $39 AUD, shipped in Australia.',
     intro: 'US dollar-style prop bills for heist scenes, music videos and productions set in America. One-sided, 75% scale, with a large PROP COPY marking on every bill.'
   },
   Euro: {
@@ -48,12 +48,12 @@ const CATEGORY_COPY: Record<CurrencyCategory, { title: string; description: stri
     intro: 'Euro prop notes from €5 to €500 with European architecture designs, for productions set anywhere in the eurozone. One-sided, 75% scale and clearly marked PROP COPY.'
   },
   'British Pounds': {
-    title: 'British Pound Prop Money – £5, £10, £20 & £50 Prop Notes',
-    description: 'British pound prop money for UK-set film, TV and theatre. One-sided, 75% scale £5, £10, £20 and £50 prop notes with a Westminster design, marked PROP COPY. From $39 AUD.',
+    title: 'UK Prop Money – British Pound Prop Notes (£5–£50)',
+    description: 'UK prop money for British-set film, TV and theatre: £5, £10, £20 and £50 British pound prop notes with a Westminster design. One-sided, 75% scale, marked PROP COPY. From $39 AUD.',
     intro: 'British pound prop notes with an original Westminster and Big Ben design, for London scenes and UK-set productions. One-sided, 75% scale and clearly marked PROP COPY.'
   },
   'Canadian Dollars': {
-    title: 'Canadian Prop Money – $5 to $100 CAD Prop Notes',
+    title: 'Canadian Prop Money – CAD Prop Notes ($5–$100)',
     description: 'Canadian dollar prop money for film and TV. One-sided, 75% scale $5–$100 CAD prop notes with a mountain-lake design, marked PROP COPY. Stacks from $39 AUD, shipped Australia-wide.',
     intro: 'Canadian dollar prop notes with an original mountain lake and maple leaf design, for productions set in Canada. One-sided, 75% scale and clearly marked PROP COPY.'
   }
@@ -217,12 +217,17 @@ const categoryMeta = (category: CurrencyCategory): PageMeta => {
   };
 };
 
+// Meta titles tuned to the keyword map (docs/keyword-map.md); the on-page post is unchanged.
+const BLOG_SEO_TITLES: Record<string, string> = {
+  'legal-guide-prop-money-australia-rba-compliance': 'Is Prop Money Legal in Australia? RBA Rules & the Crimes (Currency) Act'
+};
+
 const blogPostMeta = (post: BlogPost): PageMeta => {
   const path = `/blog/${post.slug}`;
   const date = isoDate(post.date);
   return {
     path,
-    title: withBrand(post.title),
+    title: withBrand(BLOG_SEO_TITLES[post.slug] ?? post.title),
     description: post.excerpt.slice(0, 300),
     image: abs(DEFAULT_IMAGE),
     type: 'article',
@@ -247,14 +252,14 @@ const blogPostMeta = (post: BlogPost): PageMeta => {
 
 const STATIC_PAGES: Record<string, { title: string; description: string; h1: string }> = {
   '/': {
-    title: 'Australia Prop Money – Buy Prop Money in Australia for Film & TV',
-    description: 'Buy prop money in Australia for film, TV, theatre, music videos and training. One-sided, 75% scale AUD, USD, EUR, GBP and CAD prop notes marked PROP COPY. Stacks from $39, shipped Australia-wide.',
-    h1: 'Prop Money for Film, TV & Theatre in Australia'
+    title: 'Prop Money Australia – Realistic Prop Money for Film & TV',
+    description: 'Prop money Australia-wide for film, TV, theatre and music videos. Realistic-on-camera AUD, USD, EUR, GBP and CAD prop notes: one-sided, 75% scale, marked PROP COPY. Stacks from $39.',
+    h1: 'Prop Money Australia: Realistic Prop Notes for Film, TV & Theatre'
   },
   '/shop': {
-    title: 'Shop Prop Money – AUD, USD, Euro, GBP & CAD Prop Notes',
-    description: 'Shop all prop money: Australian, US, Euro, British and Canadian prop notes for film and TV. One-sided, 75% scale, marked PROP COPY. Stacks from $39 AUD.',
-    h1: 'Shop Prop Money'
+    title: 'Prop Money for Sale – Buy Movie Money Online (AUD, USD, EUR, GBP)',
+    description: 'Prop money for sale in Australia: buy movie money stacks in Australian, US, Euro, British and Canadian notes. One-sided, 75% scale, marked PROP COPY. From $39, tracked shipping.',
+    h1: 'Prop Money for Sale'
   },
   '/blog': {
     title: 'Prop Money Guides – Legal Rules, Staging & Lighting Tips',
@@ -273,13 +278,13 @@ const STATIC_PAGES: Record<string, { title: string; description: string; h1: str
   },
   '/faq': {
     title: 'Prop Money FAQ – Legality, Shipping, Payment & Sizes',
-    description: 'Answers to common questions about prop money in Australia: is it legal, how it is marked, shipping times, payment methods and pack sizes.',
+    description: 'Prop money FAQ: is prop money illegal in Australia, how it is marked, where to buy prop money, shipping times, payment methods and pack sizes.',
     h1: 'Prop Money FAQ'
   },
   '/compliance': {
-    title: 'Is Prop Money Legal in Australia? RBA Rules & Compliance',
-    description: 'How our prop money follows the Crimes (Currency) Act 1981 and Reserve Bank of Australia reproduction guidelines: one-sided, 75% scale, clearly marked PROP COPY.',
-    h1: 'Prop Money Legal Compliance in Australia'
+    title: 'RBA-Compliant Prop Money – How Our Notes Meet Australian Law',
+    description: 'RBA-compliant prop money: how our notes follow the Crimes (Currency) Act 1981 and Reserve Bank of Australia reproduction guidelines. One-sided, 75% scale, clearly marked PROP COPY.',
+    h1: 'RBA-Compliant Prop Money'
   },
   '/shipping': { title: 'Shipping Policy', description: 'Tracked Australia-wide shipping for prop money orders: $12.95 flat, free over $150, dispatch the same business day before 2pm AEST.', h1: 'Shipping Policy' },
   '/refund': { title: 'Refund & Return Policy', description: 'Refund and return policy for prop money orders, including damaged items and cancellations before dispatch.', h1: 'Refund & Return Policy' },
