@@ -377,8 +377,18 @@ export const HomePage: React.FC<HomePageProps> = ({ onAddToCart, onQuickView }) 
                   NOT LEGAL TENDER
                 </span>
               </div>
-              <div className="aspect-[3/2] rounded-lg overflow-hidden border border-[#23272E]">
-                <ProductImage product={productFor(heroSlides[currentSlide].currency, heroSlides[currentSlide].denomination)} eager sizes="(min-width: 768px) 420px, 90vw" />
+              {/* All slide images stay mounted and cross-fade, so rotating slides never creates a new,
+                  later LCP candidate; only slide 1's image is loaded eagerly. */}
+              <div className="relative aspect-[3/2] rounded-lg overflow-hidden border border-[#23272E]">
+                {heroSlides.map((slide, idx) => (
+                  <div
+                    key={idx}
+                    aria-hidden={idx !== currentSlide}
+                    className={`absolute inset-0 transition-opacity duration-500 ${idx === currentSlide ? 'opacity-100' : 'opacity-0'}`}
+                  >
+                    <ProductImage product={productFor(slide.currency, slide.denomination)} eager={idx === 0} sizes="(min-width: 768px) 420px, 90vw" />
+                  </div>
+                ))}
               </div>
               <div className="grid grid-cols-3 gap-2 text-center font-mono text-xs pt-1 border-t border-[#23272E]">
                 <div>
