@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { BLOG_POSTS } from '../data/blog';
 import { ArrowRight, Clock, User, Calendar, BookOpen } from 'lucide-react';
 import { STATIC_KEYWORDS } from '../data/keywords';
+import { BlogImage } from '../components/BlogImage';
+import { readTime } from '../lib/blog';
 
 export const BlogPage: React.FC = () => {
   useEffect(() => {
@@ -36,15 +38,19 @@ export const BlogPage: React.FC = () => {
         {/* Featured First Article with standalone URL */}
         <Link 
           to={`/blog/${BLOG_POSTS[0].slug}`}
-          className="block bg-gradient-to-br from-[#121B38] to-[#0D1630] border border-amber-500/30 rounded-2xl p-6 sm:p-8 hover:border-amber-400/60 transition-all group shadow-xl"
+          className="grid md:grid-cols-2 bg-gradient-to-br from-[#121B38] to-[#0D1630] border border-amber-500/30 rounded-2xl overflow-hidden hover:border-amber-400/60 transition-all group shadow-xl"
         >
+          <div className="aspect-video md:aspect-auto md:h-full overflow-hidden bg-slate-900">
+            <BlogImage name={BLOG_POSTS[0].image} alt={BLOG_POSTS[0].imageAlt} eager className="transition-transform duration-500 group-hover:scale-105" />
+          </div>
+          <div className="p-6 sm:p-8">
           <div className="flex flex-wrap items-center gap-3 text-xs text-slate-400 mb-3">
             <span className="px-2.5 py-0.5 rounded bg-amber-400 text-slate-950 font-bold">
               Featured Guide
             </span>
             <span>{BLOG_POSTS[0].category}</span>
             <span>·</span>
-            <span>{BLOG_POSTS[0].readTime}</span>
+            <span>{readTime(BLOG_POSTS[0])}</span>
             <span>·</span>
             <span>{BLOG_POSTS[0].date}</span>
           </div>
@@ -67,6 +73,7 @@ export const BlogPage: React.FC = () => {
               Read Full Guide <ArrowRight className="w-4 h-4" />
             </span>
           </div>
+          </div>
         </Link>
 
         {/* Remaining Articles Grid with individual URLs */}
@@ -75,13 +82,17 @@ export const BlogPage: React.FC = () => {
             <Link
               key={post.id}
               to={`/blog/${post.slug}`}
-              className="bg-[#0E162F] hover:bg-[#121B38] border border-slate-800 hover:border-slate-700 rounded-xl p-6 transition-all duration-200 flex flex-col justify-between group shadow-md"
+              className="bg-[#0E162F] hover:bg-[#121B38] border border-slate-800 hover:border-slate-700 rounded-xl overflow-hidden transition-all duration-200 flex flex-col group shadow-md"
             >
+              <div className="aspect-video overflow-hidden bg-slate-900">
+                <BlogImage name={post.image} alt={post.imageAlt} className="transition-transform duration-500 group-hover:scale-105" />
+              </div>
+              <div className="p-6 flex flex-1 flex-col justify-between">
               <div>
                 <div className="flex items-center gap-2 text-xs text-slate-400 mb-3">
                   <span className="text-amber-400 font-semibold">{post.category}</span>
                   <span>·</span>
-                  <span>{post.readTime}</span>
+                  <span>{readTime(post)}</span>
                 </div>
 
                 <h3 className="font-display font-bold text-lg text-white group-hover:text-amber-300 transition-colors leading-snug mb-2">
@@ -98,6 +109,7 @@ export const BlogPage: React.FC = () => {
                 <span className="text-amber-400 font-medium group-hover:translate-x-1 transition-transform flex items-center gap-1">
                   Read Guide <ArrowRight className="w-3.5 h-3.5" />
                 </span>
+              </div>
               </div>
             </Link>
           ))}

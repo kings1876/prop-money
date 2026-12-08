@@ -179,7 +179,7 @@ function AppContent() {
           <Route path="/blog" element={<BlogPage />} />
 
           {/* Dedicated Individual Blog Post URLs */}
-          <Route path="/blog/:slug" element={<BlogPostPage />} />
+          <Route path="/blog/:slug" element={<BlogPostPage onAddToCart={handleAddToCart} />} />
 
           {/* Dedicated About Page URL */}
           <Route path="/about" element={<AboutPage />} />

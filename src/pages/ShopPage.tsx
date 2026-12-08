@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { useSearchParams, useNavigate, useParams } from 'react-router-dom';
+import { useSearchParams, useNavigate, useParams, Link } from 'react-router-dom';
+import { BLOG_POSTS, CATEGORY_GUIDES } from '../data/blog';
 import { categoryPath, slugToCategory } from '../lib/seo';
 import { PRODUCTS, CATEGORIES } from '../data/products';
 import { Product, ProductVariant, CurrencyCategory } from '../types';
@@ -137,6 +138,18 @@ export const ShopPage: React.FC<ShopPageProps> = ({
             </h1>
             <p className="mt-1 text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
               Choose your production currency below. Every note is one-sided, 75% scale and marked <strong>"PROP COPY"</strong>. Stacks from <strong>$39 AUD</strong>, with free tracked shipping over $150.
+            </p>
+            <p className="mt-2 text-xs text-slate-400">
+              Guides:{' '}
+              {(CATEGORY_GUIDES[categoryParam] ?? CATEGORY_GUIDES['All Currencies']).map((slug, i) => {
+                const guide = BLOG_POSTS.find((p) => p.slug === slug);
+                return guide ? (
+                  <React.Fragment key={slug}>
+                    {i > 0 && ' · '}
+                    <Link to={`/blog/${slug}`} className="text-amber-300 hover:text-amber-200 underline underline-offset-2">{guide.title}</Link>
+                  </React.Fragment>
+                ) : null;
+              })}
             </p>
           </div>
 

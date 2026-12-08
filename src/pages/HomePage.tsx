@@ -24,6 +24,8 @@ import {
 import { PRODUCTS } from '../data/products';
 import { Product, ProductVariant } from '../types';
 import { ProductImage } from '../components/ProductImage';
+import { BlogImage } from '../components/BlogImage';
+import { readTime } from '../lib/blog';
 import { priceForNotes } from '../lib/pricing';
 import { TRUSTPILOT_STATS, REVIEWS } from '../data/reviews';
 import { BLOG_POSTS } from '../data/blog';
@@ -35,15 +37,6 @@ const productFor = (currency: CurrencyCode, denomination: Product['denomination'
   PRODUCTS.find((p) => p.currency === currency && p.denomination === denomination) ??
   PRODUCTS.find((p) => p.currency === currency) ??
   PRODUCTS[0];
-
-// Product photo shown on each blog article card.
-const ARTICLE_IMAGE: Record<string, string> = {
-  'legal-guide-prop-money-australia-rba-compliance': '100-aud-prop-stack-10000',
-  'how-directors-stage-million-dollar-cash-stacks-camera': '100-usd-blue-ribbon-prop-stack',
-  'hollywood-secrets-stretching-prop-money-budget': '50-eur-prop-stack-5000',
-  'why-security-academies-use-polymer-prop-currency': '50-aud-prop-stack-5000'
-};
-const articleProduct = (slug: string) => PRODUCTS.find((p) => p.slug === ARTICLE_IMAGE[slug]) ?? PRODUCTS[0];
 
 interface HomePageProps {
   onAddToCart: (product: Product, quantity?: number, variant?: ProductVariant) => void;
@@ -497,7 +490,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onAddToCart, onQuickView }) 
                 className="group flex flex-col overflow-hidden rounded-2xl border border-[#2B2F36] bg-[#17191C] transition-all hover:border-[#8C4A2F] hover:shadow-xl hover:shadow-black/50 cursor-pointer"
               >
                 {/* 4:3 Visual container with fallback banknote showcase */}
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#ECECEE]">
+                <div className="relative aspect-video w-full overflow-hidden bg-[#0B132B]">
                   <div className="w-full h-full transition-transform duration-500 group-hover:scale-105">
                     <ProductImage product={productFor(cat.currency, cat.denom)} />
                   </div>
@@ -1057,7 +1050,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onAddToCart, onQuickView }) 
               slug: post.slug,
               tag: post.category,
               date: post.date,
-              readTime: post.readTime,
+              readTime: readTime(post),
+              image: post.image,
+              imageAlt: post.imageAlt,
               title: post.title,
               desc: post.excerpt
             })).map((art) => (
@@ -1068,7 +1063,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onAddToCart, onQuickView }) 
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#ECECEE]">
                   <div className="w-full h-full transition-transform duration-500 group-hover:scale-105">
-                    <ProductImage product={articleProduct(art.slug)} />
+                    <BlogImage name={art.image} alt={art.imageAlt} />
                   </div>
                   <span className="absolute left-3 top-3 rounded bg-[#17191C]/90 px-2.5 py-1 font-mono text-[10px] font-bold text-[#C87D55] border border-white/5">
                     {art.tag}

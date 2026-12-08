@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Mail, Phone, MapPin, Clock, Send, CheckCircle2, ShieldCheck, MessageSquare } from 'lucide-react';
 import { STATIC_KEYWORDS } from '../data/keywords';
+import { sendLead, ORDERS_EMAIL } from '../lib/leads';
 
 export const ContactPage: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -14,6 +15,7 @@ export const ContactPage: React.FC = () => {
   });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [sendFailed, setSendFailed] = useState(false);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -22,34 +24,17 @@ export const ContactPage: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-
-    try {
-      await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json'
-        },
-        body: JSON.stringify({
-          access_key: 'YOUR_ACCESS_KEY_HERE',
-          subject: `Contact Inquiry: ${formData.inquiryType} from ${formData.name}`,
-          from_name: formData.name,
-          email: formData.email,
-          phone: formData.phone,
-          production: formData.productionName,
-          inquiry_type: formData.inquiryType,
-          message: formData.message
-        })
-      }).catch(() => null);
-
-      setTimeout(() => {
-        setLoading(false);
-        setSubmitted(true);
-      }, 700);
-    } catch {
-      setLoading(false);
-      setSubmitted(true);
-    }
+    const { sent } = await sendLead(`Contact Inquiry: ${formData.inquiryType} from ${formData.name}`, {
+      from_name: formData.name,
+      email: formData.email,
+      phone: formData.phone || '-',
+      production: formData.productionName || '-',
+      inquiry_type: formData.inquiryType,
+      message: formData.message
+    });
+    setLoading(false);
+    setSendFailed(!sent);
+    setSubmitted(true);
   };
 
   return (
@@ -137,7 +122,25 @@ export const ContactPage: React.FC = () => {
 
           {/* Right: Contact Form */}
           <div className="lg:col-span-7 bg-[#0E162F] border border-slate-800 rounded-xl p-6 sm:p-8">
-            {submitted ? (
+            {submitted && sendFailed ? (
+              <div className="text-center py-12 space-y-4">
+                <div className="w-14 h-14 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center mx-auto">
+                  <Mail className="w-8 h-8" />
+                </div>
+                <h3 className="font-display font-bold text-xl text-white">We could not send your message</h3>
+                <p className="text-xs text-slate-300 max-w-sm mx-auto">
+                  Please email your inquiry to{' '}
+                  <a className="text-amber-300 font-semibold underline" href={`mailto:${ORDERS_EMAIL}?subject=${encodeURIComponent('Inquiry')}`}>{ORDERS_EMAIL}</a>{' '}
+                  and we will reply as soon as possible.
+                </p>
+                <button
+                  onClick={() => setSubmitted(false)}
+                  className="px-5 py-2.5 rounded-lg bg-amber-400 text-slate-950 font-bold text-xs hover:bg-amber-300 cursor-pointer"
+                >
+                  Back to the form
+                </button>
+              </div>
+            ) : submitted ? (
               <div className="text-center py-12 space-y-4">
                 <div className="w-14 h-14 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto">
                   <CheckCircle2 className="w-8 h-8" />

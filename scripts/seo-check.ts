@@ -11,6 +11,29 @@ const tokens = (s: string) => s.toLowerCase().replace(/[$£€]/g, ' ').replace(
 const containsAll = (text: string, phrase: string) => { const t = new Set(tokens(text)); return tokens(phrase).every((w) => t.has(w)); };
 const decode = (s: string) => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 
+// Blog post content gate (WebForge blog standard): 800+ words, primary keyword in the opening
+// paragraph, every supporting keyword used in the body, 3+ images with alt text and intrinsic size
+// (one alt carrying the primary keyword), 3+ in-body links to products/categories, 1+ link to
+// another post, and FAQ structured data.
+const checkBlogPost = (html: string, k: { primary: string; secondary: string[] } | undefined, err: (msg: string) => void) => {
+  const main = (html.match(/<main>([\s\S]*?)<\/main>/) || [])[1] || '';
+  const text = decode(main.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ');
+  const words = text.split(' ').filter(Boolean).length;
+  if (words < 800) err(`blog body ${words} words (want 800+)`);
+  const firstPara = decode(((main.match(/<p>(?!<img)([\s\S]*?)<\/p>/) || [])[1] || '').replace(/<[^>]+>/g, ''));
+  if (k && !containsAll(firstPara, k.primary)) err(`primary "${k.primary}" not in the opening paragraph`);
+  for (const s of k?.secondary ?? []) if (!text.toLowerCase().includes(s.toLowerCase())) err(`supporting keyword "${s}" not used in the body`);
+  const imgs = [...main.matchAll(/<img\b[^>]*>/g)].map((x) => x[0]);
+  if (imgs.length < 3) err(`${imgs.length} images in the post (want 3+)`);
+  for (const img of imgs) if (!/\balt="[^"]+"/.test(img) || !/\bwidth="\d+"/.test(img) || !/\bheight="\d+"/.test(img)) err(`image missing alt/width/height: ${img.slice(0, 80)}`);
+  if (k && !imgs.some((img) => containsAll(decode((img.match(/alt="([^"]*)"/) || [])[1] || ''), k.primary))) err(`no image alt text contains "${k.primary}"`);
+  const links = [...main.matchAll(/href="([^"]+)"/g)].map((x) => x[1]);
+  const commerce = new Set(links.filter((l) => /^\/(product|shop)\//.test(l) || l === '/shop'));
+  if (commerce.size < 3) err(`${commerce.size} in-body product/category links (want 3+)`);
+  if (!links.some((l) => l.startsWith('/blog/'))) err('no in-body link to another blog post');
+  if (!/"@type":"FAQPage"/.test(html)) err('no FAQPage structured data');
+};
+
 const errors: string[] = [];
 const titles = new Map<string, string>(), descs = new Map<string, string>(), primaries = new Map<string, string>();
 let checked = 0;
@@ -44,6 +67,7 @@ for (const m of allPages()) {
     const body = decode((html.match(/<main>([\s\S]*?)<\/main>/) || [])[1] || '').toLowerCase();
     if (!body.includes(phrase.toLowerCase())) err(`body-only keyword "${phrase}" not found in page content`);
   }
+  if (m.path.startsWith('/blog/')) checkBlogPost(html, m.keywords, err);
   if (titles.has(title)) err(`duplicate title with ${titles.get(title)}`);
   if (descs.has(desc)) err(`duplicate description with ${descs.get(desc)}`);
   titles.set(title, m.path); descs.set(desc, m.path);

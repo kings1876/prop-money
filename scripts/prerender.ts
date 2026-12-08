@@ -7,6 +7,7 @@ import path from 'node:path';
 import { allPages, abs, SITE_URL, SITE_NAME, PageMeta, productImage, categoryPath, CATEGORY_SLUGS } from '../src/lib/seo.ts';
 import { PRODUCTS } from '../src/data/products.ts';
 import { BLOG_POSTS } from '../src/data/blog.ts';
+import { blogImage } from '../src/lib/blog.ts';
 
 const DIST = path.resolve(import.meta.dirname, '..', 'dist');
 const shell = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
@@ -92,9 +93,15 @@ fs.writeFileSync(path.join(DIST, 'robots.txt'), robots);
 
 // ---------------------------------------------------------------- sitemap.xml (with image entries)
 const today = new Date().toISOString().slice(0, 10);
+const imageTag = (src: string, title: string) =>
+  `\n    <image:image><image:loc>${abs(src)}</image:loc><image:title>${esc(title)}</image:title></image:image>`;
 const imageFor = (p: string) => {
   const prod = PRODUCTS.find((x) => `/product/${x.slug}` === p);
-  return prod ? `\n    <image:image><image:loc>${abs(productImage(prod))}</image:loc><image:title>${esc(prod.name)}</image:title></image:image>` : '';
+  if (prod) return imageTag(productImage(prod), prod.name);
+  const post = BLOG_POSTS.find((b) => `/blog/${b.slug}` === p);
+  if (!post) return '';
+  const inline = post.blocks.flatMap((b) => (b.type === 'img' ? [imageTag(blogImage(b.src), b.alt)] : []));
+  return imageTag(blogImage(post.image), post.imageAlt) + inline.join('');
 };
 const priority = (p: string) => (p === '/' ? '1.0' : p === '/shop' || p.startsWith('/shop/') ? '0.9' : p.startsWith('/product/') ? '0.8' : p.startsWith('/blog') ? '0.6' : '0.4');
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
@@ -123,7 +130,7 @@ ${Object.keys(CATEGORY_SLUGS).map((c) => `- [${c} prop money](${abs(categoryPath
 ${PRODUCTS.map((p) => `- [${p.name}](${abs(`/product/${p.slug}`)}): from $${Math.min(...p.variants.map((v) => v.price))} AUD`).join('\n')}
 
 ## Guides
-${BLOG_POSTS.map((b) => `- [${b.title}](${abs(`/blog/${b.slug}`)})`).join('\n')}
+${BLOG_POSTS.map((b) => `- [${b.title}](${abs(`/blog/${b.slug}`)}): ${b.excerpt}`).join('\n')}
 
 ## Policies
 - [Legal compliance](${abs('/compliance')})

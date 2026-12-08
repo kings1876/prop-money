@@ -149,30 +149,31 @@ export const CATEGORY_KEYWORDS: Record<CurrencyCategory, PageKeywords & { intro:
 export const BLOG_KEYWORDS: Record<string, PageKeywords> = {
   'legal-guide-prop-money-australia-rba-compliance': {
     primary: 'is prop money legal in australia',
-    secondary: ['is prop money illegal', 'is it illegal to have prop money', 'prop money vs real money', 'is prop money legal'],
+    secondary: ['is prop money illegal', 'is it illegal to have prop money', 'prop money vs real money', 'is prop money legal', 'crimes (currency) act 1981'],
+    bodyOnly: ['what happens if caught with fake money'],
     title: 'Is Prop Money Legal in Australia? RBA Rules Explained',
-    description: 'Is prop money legal in Australia? How the Crimes (Currency) Act 1981 and RBA reproduction rules apply to film props, and the markings legal notes need.',
+    description: 'Is prop money legal in Australia? Yes, when used as a prop. What the Crimes (Currency) Act 1981 and RBA rules mean, plus a safe-handling checklist.',
     h1: 'Is Prop Money Legal in Australia? RBA Rules & the Crimes (Currency) Act 1981'
   },
   'how-directors-stage-million-dollar-cash-stacks-camera': {
     primary: 'prop money for films',
-    secondary: ['stack of money prop', 'motion picture money prop', 'blank filler prop money stack', 'film cash scenes'],
+    secondary: ['stack of money prop', 'motion picture money prop', 'film cash scenes', 'money gun', 'realistic movie props'],
     title: 'Prop Money for Films: Staging Big Cash Stacks on Camera',
-    description: 'Prop money for films: how Australian directors stage $1,000,000 cash stacks on camera, from note counts and straps to avoiding reflections and glare.',
+    description: 'Prop money for films: how many notes a $1,000,000 scene needs, full stacks vs layering, lighting without glare, money guns and cash continuity.',
     h1: 'Prop Money for Films: How Directors Stage $1,000,000 Cash Stacks on Camera'
   },
   'hollywood-secrets-stretching-prop-money-budget': {
     primary: 'best prop money',
-    secondary: ['best prop money to buy', 'prop money cheap', 'blank filler prop money', 'indie film props'],
+    secondary: ['best prop money to buy', 'prop money cheap', 'blank filler prop money', 'indie film props', 'theatre stage props', 'buy movie prop'],
     title: 'Best Prop Money for Indie Films | Budget Sourcing Guide',
-    description: 'Choosing the best prop money for indie productions in Sydney and Melbourne: full stacks vs blank fillers, what to spend, and how to stretch your budget.',
+    description: 'How to choose the best prop money for indie films and theatre: what it should cost, full print vs blank filler, and 7 ways to stretch your budget.',
     h1: 'Best Prop Money for Indie Productions: Sourcing Props on a Budget'
   },
   'why-security-academies-use-polymer-prop-currency': {
     primary: 'polymer prop money',
-    secondary: ['prop money for training', 'cash handling training money', 'bank teller training notes'],
+    secondary: ['prop money for training', 'cash handling training money', 'bank teller training notes', 'play money', 'australian play money'],
     title: 'Polymer Prop Money for Cash-Handling & Security Training',
-    description: 'Why Australian banks and security academies use polymer prop money for cash-handling, teller and cash-in-transit training instead of real notes.',
+    description: 'Why banks, retailers and security academies train with polymer prop money: cash-handling drills, play money vs prop money, and a till training kit.',
     h1: 'Polymer Prop Money for Training: Why Banks & Security Academies Use It'
   }
 };

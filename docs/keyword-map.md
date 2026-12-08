@@ -78,20 +78,20 @@ Generated 2026-12-08 by `npm run seo:report` from `src/data/keywords.ts` (the li
 
 | Page | Primary keyword | Supporting keywords | Title (chars) | Desc chars |
 |---|---|---|---|---|
-| `/blog/legal-guide-prop-money-australia-rba-compliance` | **is prop money legal in australia** | is prop money illegal, is it illegal to have prop money, prop money vs real money, is prop money legal | Is Prop Money Legal in Australia? RBA Rules Explained (53) | 151 |
-| `/blog/how-directors-stage-million-dollar-cash-stacks-camera` | **prop money for films** | stack of money prop, motion picture money prop, blank filler prop money stack, film cash scenes | Prop Money for Films: Staging Big Cash Stacks on Camera (55) | 149 |
-| `/blog/hollywood-secrets-stretching-prop-money-budget` | **best prop money** | best prop money to buy, prop money cheap, blank filler prop money, indie film props | Best Prop Money for Indie Films \| Budget Sourcing Guide (55) | 152 |
-| `/blog/why-security-academies-use-polymer-prop-currency` | **polymer prop money** | prop money for training, cash handling training money, bank teller training notes | Polymer Prop Money for Cash-Handling & Security Training (56) | 144 |
+| `/blog/legal-guide-prop-money-australia-rba-compliance` | **is prop money legal in australia** | is prop money illegal, is it illegal to have prop money, prop money vs real money, is prop money legal, crimes (currency) act 1981, what happens if caught with fake money *(body only)* | Is Prop Money Legal in Australia? RBA Rules Explained (53) | 147 |
+| `/blog/how-directors-stage-million-dollar-cash-stacks-camera` | **prop money for films** | stack of money prop, motion picture money prop, film cash scenes, money gun, realistic movie props | Prop Money for Films: Staging Big Cash Stacks on Camera (55) | 143 |
+| `/blog/hollywood-secrets-stretching-prop-money-budget` | **best prop money** | best prop money to buy, prop money cheap, blank filler prop money, indie film props, theatre stage props, buy movie prop | Best Prop Money for Indie Films \| Budget Sourcing Guide (55) | 146 |
+| `/blog/why-security-academies-use-polymer-prop-currency` | **polymer prop money** | prop money for training, cash handling training money, bank teller training notes, play money, australian play money | Polymer Prop Money for Cash-Handling & Security Training (56) | 147 |
 
 ## Kept from the previous keyword map
 
 Retained because they still fit and the new research supports them: home → prop money australia; shop → prop money for sale; Australian Dollars → australian prop money; British Pounds → UK/British prop money; compliance → rba compliant prop money; legal guide → is prop money legal in australia. Changed: US Dollars (us prop money → american prop money, backed by "prop american money" 110/mo), FAQ (now targets "what is prop money", 260/mo), contact (now "prop money wholesale" + "custom prop money", 110/mo).
 
-## Content gaps — 283 researched keywords not yet on any page
+## Content gaps — 277 researched keywords not yet on any page
 
 Grouped into the pages or posts that would capture them (highest total volume first, top 12 per group).
 
-### Guide: prop money vs counterfeit, how to tell the difference (141 keywords)
+### Guide: prop money vs counterfeit, how to tell the difference (140 keywords)
 
 | Keyword | Intent | Total vol | AU / US / UK | Source |
 |---|---|---|---|---|
@@ -108,21 +108,7 @@ Grouped into the pages or posts that would capture them (highest total volume fi
 | fake money detector | Informational | 660 | 170 / 170 / 320 | Both |
 | fake note detector | Informational | 550 | 70 / - / 480 | Semrush |
 
-### Product + guide: money guns and cash cannons for music videos (9 keywords)
-
-| Keyword | Intent | Total vol | AU / US / UK | Source |
-|---|---|---|---|---|
-| money gun | Transactional | 1600 | - / - / 1600 | Semrush |
-| money gun near me | Transactional | 390 | - / 390 / - | Semrush |
-| cash cannon money | Commercial | 210 | - / 210 / - | Semrush |
-| money gun nearby | Transactional | 90 | - / 90 / - | Semrush |
-| money gun review | Commercial | 70 | - / 70 / - | Semrush |
-| fake money gun | Informational | 70 | - / 70 / - | Semrush |
-| money gun for sale | Transactional | 50 | - / 50 / - | Semrush |
-| money gun make it rain | Commercial | 40 | - / 40 / - | Semrush |
-| cash cannon gun | Commercial | 40 | - / 40 / - | Semrush |
-
-### Guide: making prop money look and feel real on camera (30 keywords)
+### Guide: making prop money look and feel real on camera (31 keywords)
 
 | Keyword | Intent | Total vol | AU / US / UK | Source |
 |---|---|---|---|---|
@@ -154,31 +140,29 @@ Grouped into the pages or posts that would capture them (highest total volume fi
 | buy fake australian money | Transactional | 30 | 30 / - / - | OpenSEO |
 | buy fake money australia | Transactional | 30 | 30 / - / - | OpenSEO |
 
-### Guide: prop hire, film props and stage props in Australia (28 keywords)
+### Guide: prop hire, film props and stage props in Australia (25 keywords)
 
 | Keyword | Intent | Total vol | AU / US / UK | Source |
 |---|---|---|---|---|
-| buy movie prop | Transactional | 750 | 110 / 320 / 320 | Semrush |
 | movie prop | Commercial | 650 | 260 / 390 / - | Semrush |
 | event prop hire brisbane | Informational | 320 | 320 / - / - | Semrush |
-| theatre stage props | Commercial | 320 | - / 320 / - | Semrush |
 | real movie props | Commercial | 170 | - / 170 / - | Semrush |
 | prop hire melbourne | Commercial | 170 | 170 / - / - | Semrush |
 | authentic movie props | Commercial | 140 | - / 140 / - | Semrush |
 | best movie props | Commercial | 140 | - / 140 / - | Semrush |
-| realistic movie props | Commercial | 140 | - / 140 / - | Semrush |
 | event prop hire | Commercial | 140 | 140 / - / - | Semrush |
 | prop rental near me | Transactional | 140 | - / 140 / - | Semrush |
 | brisbane prop hire | Navigational | 110 | 110 / - / - | Semrush |
+| event prop hire gold coast | Commercial | 110 | 110 / - / - | Semrush |
+| theater props rental | Commercial | 110 | - / 110 / - | Semrush |
+| fake movie props | Commercial | 90 | - / 90 / - | Semrush |
 
-### Guide: play money vs film prop money (classrooms, Kmart, Big W) (15 keywords)
+### Guide: play money vs film prop money (classrooms, Kmart, Big W) (13 keywords)
 
 | Keyword | Intent | Total vol | AU / US / UK | Source |
 |---|---|---|---|---|
-| play money | Commercial | 720 | 720 / - / - | Semrush |
 | play money printout | Informational | 600 | 210 / 390 / - | Semrush |
 | play money set | Informational | 390 | - / 390 / - | Semrush |
-| australian play money | Commercial | 320 | 320 / - / - | Semrush |
 | play money bulk | Commercial | 210 | - / 210 / - | Semrush |
 | fake money kmart | Transactional | 170 | 170 / - / - | OpenSEO |
 | play money nearby | Transactional | 140 | - / 140 / - | Semrush |
@@ -187,6 +171,21 @@ Grouped into the pages or posts that would capture them (highest total volume fi
 | where can you buy play money | Transactional | 110 | - / 110 / - | Semrush |
 | custom play money | Commercial | 90 | - / 90 / - | Semrush |
 | play money $100 bills | Commercial | 90 | - / 90 / - | Semrush |
+| where can i find play money | Informational | 40 | - / 40 / - | Semrush |
+| where to find play money | Informational | 40 | - / 40 / - | Semrush |
+
+### Product + guide: money guns and cash cannons for music videos (8 keywords)
+
+| Keyword | Intent | Total vol | AU / US / UK | Source |
+|---|---|---|---|---|
+| money gun near me | Transactional | 390 | - / 390 / - | Semrush |
+| cash cannon money | Commercial | 210 | - / 210 / - | Semrush |
+| money gun nearby | Transactional | 90 | - / 90 / - | Semrush |
+| money gun review | Commercial | 70 | - / 70 / - | Semrush |
+| fake money gun | Informational | 70 | - / 70 / - | Semrush |
+| money gun for sale | Transactional | 50 | - / 50 / - | Semrush |
+| money gun make it rain | Commercial | 40 | - / 40 / - | Semrush |
+| cash cannon gun | Commercial | 40 | - / 40 / - | Semrush |
 
 ### Product/landing: prop money stacks, bundles and bulk packs (13 keywords)
 

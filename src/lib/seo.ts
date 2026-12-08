@@ -1,11 +1,12 @@
 // Single source of truth for page titles, descriptions, canonical URLs and structured data.
 // Used by the running app (SeoManager) and by the build-time prerender (scripts/prerender.ts).
 import { PRODUCTS } from '../data/products';
-import { BLOG_POSTS } from '../data/blog';
+import { BLOG_POSTS, CATEGORY_GUIDES } from '../data/blog';
 import { FAQS } from '../data/faqs';
 import { STATIC_KEYWORDS, CATEGORY_KEYWORDS, BLOG_KEYWORDS, productKeywords, PageKeywords } from '../data/keywords';
 import { CurrencyCategory, Product, BlogPost } from '../types';
 import { SHIPPING_FLAT_AUD } from './pricing';
+import { parseInline, wordCount, headingId, blogImage, blogOgImage, BLOG_IMAGE_WIDTH, BLOG_IMAGE_HEIGHT } from './blog';
 
 // Change this one value when the custom domain goes live.
 export const SITE_URL = 'https://prop-money.vercel.app';
@@ -103,6 +104,9 @@ const itemList = (products: Product[]) => ({
 });
 const graph = (...nodes: object[]) => [{ '@context': 'https://schema.org', '@graph': [organization, website, ...nodes] }];
 
+const guideLinks = (key: string) =>
+  `<h2>Guides</h2><ul>${(CATEGORY_GUIDES[key] ?? []).map((sl) => BLOG_POSTS.find((b) => b.slug === sl)).filter((b): b is BlogPost => !!b).map((b) => `<li><a href="/blog/${b.slug}">${esc(b.title)}</a></li>`).join('')}</ul>`;
+
 const productLinks = (products: Product[]) =>
   `<ul>${products
     .map((p) => `<li><a href="/product/${p.slug}">${esc(p.name)}</a> – from $${lowestPrice(p)} AUD</li>`)
@@ -192,20 +196,45 @@ const categoryMeta = (category: CurrencyCategory): PageMeta => {
       { '@type': 'CollectionPage', '@id': `${abs(path)}#page`, name: copy.h1, url: abs(path), description: copy.description, mainEntity: itemList(products) },
       breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Shop', path: '/shop' }, { name: category, path }])
     ),
-    body: { h1: copy.h1, html: `<p>${esc(copy.intro)}</p>${productLinks(products)}` }
+    body: { h1: copy.h1, html: `<p>${esc(copy.intro)}</p>${productLinks(products)}${guideLinks(category)}` }
   };
 };
 
+const inlineHtml = (text: string) =>
+  parseInline(text).map((p) => (p.href ? `<a href="${esc(p.href)}">${esc(p.text)}</a>` : esc(p.text))).join('');
+
+/** Crawlable HTML for a post body: headings, paragraphs, lists, sized images, product links and FAQ. */
+const blogBodyHtml = (post: BlogPost) =>
+  [
+    `<p><img src="${blogImage(post.image)}" alt="${esc(post.imageAlt)}" width="${BLOG_IMAGE_WIDTH}" height="${BLOG_IMAGE_HEIGHT}" fetchpriority="high"></p>`,
+    ...post.blocks.map((b) => {
+      switch (b.type) {
+        case 'p': return `<p>${inlineHtml(b.text)}</p>`;
+        case 'h2': return `<h2 id="${headingId(b.text)}">${esc(b.text)}</h2>`;
+        case 'h3': return `<h3>${esc(b.text)}</h3>`;
+        case 'ul': return `<ul>${b.items.map((i) => `<li>${inlineHtml(i)}</li>`).join('')}</ul>`;
+        case 'img': return `<figure><img src="${blogImage(b.src)}" alt="${esc(b.alt)}" width="${BLOG_IMAGE_WIDTH}" height="${BLOG_IMAGE_HEIGHT}" loading="lazy">${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ''}</figure>`;
+        case 'products': return `<h3>${esc(b.heading)}</h3>${productLinks(b.slugs.map((sl) => PRODUCTS.find((p) => p.slug === sl)).filter((p): p is Product => !!p))}`;
+        case 'quote': return `<h2>${esc(b.heading)}</h2><p>${esc(b.text)} <a href="/contact">Request a free quote</a>.</p>`;
+        case 'callout': return `<p><em>${esc(b.text)}</em></p>`;
+      }
+    }),
+    `<h2 id="faq">Frequently asked questions</h2>`,
+    ...post.faqs.map((q) => `<h3>${esc(q.q)}</h3><p>${esc(q.a)}</p>`)
+  ].join('\n');
+
 const blogPostMeta = (post: BlogPost): PageMeta => {
   const path = `/blog/${post.slug}`;
-  const date = isoDate(post.date);
+  const published = isoDate(post.date);
+  const modified = isoDate(post.updated) ?? published;
   const k = BLOG_KEYWORDS[post.slug] ?? { primary: post.title.toLowerCase(), secondary: [], title: post.title, description: post.excerpt.slice(0, 158), h1: post.title };
+  const linkedProducts = post.blocks.flatMap((b) => (b.type === 'products' ? b.slugs : []));
   return {
     path,
     title: k.title,
     description: k.description,
     keywords: kw(k),
-    image: abs(DEFAULT_IMAGE),
+    image: abs(blogOgImage(post.image)),
     type: 'article',
     jsonLd: graph(
       {
@@ -213,16 +242,28 @@ const blogPostMeta = (post: BlogPost): PageMeta => {
         '@id': `${abs(path)}#article`,
         headline: k.h1,
         description: k.description,
-        image: abs(DEFAULT_IMAGE),
-        ...(date ? { datePublished: date, dateModified: date } : {}),
+        image: [abs(blogImage(post.image)), abs(blogOgImage(post.image))],
+        ...(published ? { datePublished: published, dateModified: modified } : {}),
         author: { '@id': ORG_ID },
         publisher: { '@id': ORG_ID },
         mainEntityOfPage: abs(path),
-        articleSection: post.category
+        articleSection: post.category,
+        keywords: [k.primary, ...k.secondary].join(', '),
+        about: { '@type': 'Thing', name: k.primary },
+        mentions: [
+          ...k.secondary.map((name) => ({ '@type': 'Thing', name })),
+          ...linkedProducts.map((sl) => ({ '@type': 'Product', '@id': `${abs(`/product/${sl}`)}#product` }))
+        ],
+        wordCount: wordCount(post)
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${abs(path)}#faq`,
+        mainEntity: post.faqs.map((q) => ({ '@type': 'Question', name: q.q, acceptedAnswer: { '@type': 'Answer', text: q.a } }))
       },
       breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog' }, { name: k.h1, path }])
     ),
-    body: { h1: k.h1, html: post.content.map((para) => `<p>${esc(para)}</p>`).join('\n') }
+    body: { h1: k.h1, html: blogBodyHtml(post) }
   };
 };
 
@@ -241,16 +282,16 @@ const staticMeta = (path: string): PageMeta => {
   if (path === '/shop') {
     html += `<p>If you are looking for fake money for movies, or searching for fake money for sale for a shoot, prop money is what productions use: notes that read as cash on camera but are one-sided, 75% scale and marked PROP COPY. You can buy fake money props here in every major currency, from $39 a stack.</p>`;
     nodes.push({ '@type': 'CollectionPage', name: page.h1, url: abs(path), mainEntity: itemList(PRODUCTS) });
-    html += productLinks(PRODUCTS);
+    html += productLinks(PRODUCTS) + guideLinks('All Currencies');
   }
   if (path === '/blog') {
     nodes.push({
       '@type': 'Blog',
       name: page.h1,
       url: abs(path),
-      blogPost: BLOG_POSTS.map((b) => ({ '@type': 'BlogPosting', headline: b.title, url: abs(`/blog/${b.slug}`) }))
+      blogPost: BLOG_POSTS.map((b) => ({ '@type': 'BlogPosting', headline: b.title, url: abs(`/blog/${b.slug}`), image: abs(blogImage(b.image)), datePublished: isoDate(b.date), dateModified: isoDate(b.updated) }))
     });
-    html += `<ul>${BLOG_POSTS.map((b) => `<li><a href="/blog/${b.slug}">${esc(b.title)}</a></li>`).join('')}</ul>`;
+    html += `<ul>${BLOG_POSTS.map((b) => `<li><a href="/blog/${b.slug}">${esc(b.title)}</a> – ${esc(b.excerpt)}</li>`).join('')}</ul>`;
   }
   if (path === '/faq') {
     nodes.push({

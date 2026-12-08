@@ -71,16 +71,30 @@ export interface Review {
   verified: boolean;
 }
 
+// Blog body blocks. Text may contain inline links written as [anchor text](/internal-path).
+export type BlogBlock =
+  | { type: 'p'; text: string }
+  | { type: 'h2'; text: string }
+  | { type: 'h3'; text: string }
+  | { type: 'ul'; items: string[] }
+  | { type: 'img'; src: string; alt: string; caption?: string } // src = file name in /public/blog, no extension
+  | { type: 'products'; heading: string; slugs: string[] }
+  | { type: 'quote'; heading: string; text: string }
+  | { type: 'callout'; text: string };
+
 export interface BlogPost {
   id: string;
   slug: string;
   title: string;
   excerpt: string;
-  content: string[];
+  image: string; // hero file name in /public/blog (also the card and OG image)
+  imageAlt: string;
+  blocks: BlogBlock[];
+  faqs: { q: string; a: string }[];
   author: string;
   authorRole: string;
-  date: string;
-  readTime: string;
+  date: string;     // first published
+  updated: string;  // last rewritten
   category: string;
 }
 
