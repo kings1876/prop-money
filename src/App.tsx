@@ -24,6 +24,7 @@ import { FaqPage } from './pages/FaqPage';
 import { CompliancePage } from './pages/CompliancePage';
 import { CheckoutPage } from './pages/CheckoutPage';
 import { PoliciesPage } from './pages/PoliciesPage';
+import { SeoManager } from './components/SeoManager';
 
 function AppContent() {
   const navigate = useNavigate();
@@ -125,6 +126,8 @@ function AppContent() {
         openSearch={() => navigate('/shop')}
       />
 
+      <SeoManager />
+
       {/* Main View Router */}
       <main className="flex-1">
         <Routes>
@@ -142,6 +145,17 @@ function AppContent() {
           {/* Shop Page URL with Currency Categories */}
           <Route
             path="/shop"
+            element={
+              <ShopPage
+                onQuickView={(p) => navigate(`/product/${p.slug}`)}
+                onAddToCart={(p, v) => handleAddToCart(p, 1, v)}
+              />
+            }
+          />
+
+          {/* Clean category URLs, e.g. /shop/australian-dollars */}
+          <Route
+            path="/shop/:categorySlug"
             element={
               <ShopPage
                 onQuickView={(p) => navigate(`/product/${p.slug}`)}

@@ -15,7 +15,6 @@ export const PoliciesPage: React.FC<PoliciesPageProps> = ({ policyType }) => {
       privacy: 'Privacy Policy | Australia Prop Money',
       terms: 'Terms of Service | Australia Prop Money'
     };
-    document.title = titles[policyType];
   }, [policyType]);
 
   return (

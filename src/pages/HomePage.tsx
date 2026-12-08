@@ -28,6 +28,7 @@ import { priceForNotes } from '../lib/pricing';
 import { TRUSTPILOT_STATS, REVIEWS } from '../data/reviews';
 import { BLOG_POSTS } from '../data/blog';
 import { CurrencyCode } from '../types';
+import { categoryPath } from '../lib/seo';
 
 // Product photo to show for a currency/denomination (falls back to any note in that currency).
 const productFor = (currency: CurrencyCode, denomination: Product['denomination']) =>
@@ -486,7 +487,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onAddToCart, onQuickView }) 
             {categories.map((cat) => (
               <Link
                 key={cat.id}
-                to={`/shop?category=${encodeURIComponent(cat.categoryParam)}`}
+                to={categoryPath(cat.categoryParam)}
                 className="group flex flex-col overflow-hidden rounded-2xl border border-[#2B2F36] bg-[#17191C] transition-all hover:border-[#8C4A2F] hover:shadow-xl hover:shadow-black/50 cursor-pointer"
               >
                 {/* 4:3 Visual container with fallback banknote showcase */}

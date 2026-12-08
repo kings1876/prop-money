@@ -5,7 +5,6 @@ import { ShieldAlert, CheckCircle, Scale, FileText, ArrowLeft, ArrowRight, Truck
 export const CompliancePage: React.FC = () => {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    document.title = 'RBA Prop Money Legal Compliance | Australia Prop Money';
   }, []);
 
   return (

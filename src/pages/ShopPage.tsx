@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { useSearchParams, useNavigate } from 'react-router-dom';
+import { useSearchParams, useNavigate, useParams } from 'react-router-dom';
+import { categoryPath, slugToCategory } from '../lib/seo';
 import { PRODUCTS, CATEGORIES } from '../data/products';
 import { Product, ProductVariant, CurrencyCategory } from '../types';
 import { ProductCard } from '../components/ProductCard';
@@ -17,7 +18,8 @@ export const ShopPage: React.FC<ShopPageProps> = ({
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
 
-  const categoryParam = searchParams.get('category') || 'All Currencies';
+  const { categorySlug } = useParams();
+  const categoryParam = slugToCategory(categorySlug) || searchParams.get('category') || 'All Currencies';
   const subcategoryParam = searchParams.get('subcategory') || 'All Notes';
   const searchParam = searchParams.get('q') || '';
   const sortParam = (searchParams.get('sort') as any) || 'featured';
@@ -27,19 +29,15 @@ export const ShopPage: React.FC<ShopPageProps> = ({
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    document.title = `${categoryParam === 'All Currencies' ? 'World Currencies' : categoryParam} Prop Money Catalog | Australia Prop Money`;
   }, [categoryParam]);
 
   // Update query when category changes
   const handleCategorySelect = (category: string) => {
     const next = new URLSearchParams(searchParams);
-    if (category === 'All Currencies') {
-      next.delete('category');
-    } else {
-      next.set('category', category);
-    }
+    next.delete('category');
     next.delete('subcategory');
-    setSearchParams(next);
+    const qs = next.toString();
+    navigate(`${category === 'All Currencies' ? '/shop' : categoryPath(category)}${qs ? `?${qs}` : ''}`);
   };
 
   const handleSubcategorySelect = (subcategory: string) => {

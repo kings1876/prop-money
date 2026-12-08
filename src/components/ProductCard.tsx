@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Product, ProductVariant } from '../types';
 import { ProductImage } from './ProductImage';
 import { Eye, Plus, Check } from 'lucide-react';
+import { categoryPath } from '../lib/seo';
 
 interface ProductCardProps {
   product: Product;
@@ -65,7 +66,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           {/* Clean Unboxed Metadata with Category Link */}
           <div className="flex items-center gap-2 text-xs text-slate-400 mb-1.5">
             <Link 
-              to={`/shop?category=${encodeURIComponent(product.category)}`}
+              to={categoryPath(product.category)}
               className="uppercase tracking-wider text-[11px] font-semibold text-amber-400 hover:underline"
             >
               {product.category}

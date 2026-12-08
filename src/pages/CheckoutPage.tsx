@@ -50,7 +50,6 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    document.title = 'Order Form & Checkout | Australia Prop Money';
   }, []);
 
   const subtotal = cartSubtotal(items);

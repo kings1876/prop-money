@@ -16,7 +16,6 @@ export const ContactPage: React.FC = () => {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    document.title = 'Contact Production Support | Australia Prop Money';
   }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {

@@ -111,27 +111,27 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-2 text-slate-300">
               <li>
-                <Link to="/shop?category=US+Dollars" className="hover:text-amber-400 transition-colors block">
+                <Link to="/shop/us-dollars" className="hover:text-amber-400 transition-colors block">
                   🇺🇸 US Dollars (USD)
                 </Link>
               </li>
               <li>
-                <Link to="/shop?category=Euro" className="hover:text-amber-400 transition-colors block">
+                <Link to="/shop/euro" className="hover:text-amber-400 transition-colors block">
                   🇪🇺 Euro (EUR)
                 </Link>
               </li>
               <li>
-                <Link to="/shop?category=British+Pounds" className="hover:text-amber-400 transition-colors block">
+                <Link to="/shop/british-pounds" className="hover:text-amber-400 transition-colors block">
                   🇬🇧 British Pounds (GBP)
                 </Link>
               </li>
               <li>
-                <Link to="/shop?category=Australian+Dollars" className="hover:text-amber-400 transition-colors block">
+                <Link to="/shop/australian-dollars" className="hover:text-amber-400 transition-colors block">
                   🇦🇺 Australian Dollars (AUD)
                 </Link>
               </li>
               <li>
-                <Link to="/shop?category=Canadian+Dollars" className="hover:text-amber-400 transition-colors block">
+                <Link to="/shop/canadian-dollars" className="hover:text-amber-400 transition-colors block">
                   🇨🇦 Canadian Dollars (CAD)
                 </Link>
               </li>

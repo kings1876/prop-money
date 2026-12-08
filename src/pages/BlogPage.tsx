@@ -6,7 +6,6 @@ import { ArrowRight, Clock, User, Calendar, BookOpen } from 'lucide-react';
 export const BlogPage: React.FC = () => {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    document.title = 'Filmmaking & Prop Money Journal | Australia Prop Money';
   }, []);
 
   return (

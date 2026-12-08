@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation, useSearchParams } from 'react-router-dom';
 import { ShoppingBag, ShieldCheck, Search, Menu, X, ChevronDown, ArrowRight } from 'lucide-react';
 import { PRODUCTS } from '../data/products';
 import { Product, CurrencyCategory } from '../types';
+import { categoryPath } from '../lib/seo';
 
 interface CurrencyMenu {
   category: CurrencyCategory;
@@ -198,7 +199,7 @@ export const Header: React.FC<HeaderProps> = ({
                           })}
                         </ul>
                         <Link
-                          to={`/shop?category=${encodeURIComponent(menu.category)}`}
+                          to={categoryPath(menu.category)}
                           className="flex items-center justify-between px-4 py-3 border-t border-[#23272E] text-xs font-bold text-[#C87D55] hover:bg-[#20242A]"
                         >
                           <span>View all {menu.category}</span>
@@ -316,7 +317,7 @@ export const Header: React.FC<HeaderProps> = ({
                         </Link>
                       ))}
                       <Link
-                        to={`/shop?category=${encodeURIComponent(menu.category)}`}
+                        to={categoryPath(menu.category)}
                         onClick={() => setMobileMenuOpen(false)}
                         className="block p-2 text-xs font-bold text-[#C87D55]"
                       >

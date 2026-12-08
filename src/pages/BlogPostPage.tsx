@@ -11,7 +11,6 @@ export const BlogPostPage: React.FC = () => {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
     if (post) {
-      document.title = `${post.title} | Australia Prop Money Blog`;
     }
   }, [slug, post]);
 

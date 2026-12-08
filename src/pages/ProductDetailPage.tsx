@@ -8,6 +8,7 @@ import {
   ArrowLeft, Check, AlertCircle, Share2, Layers, CheckCircle2 
 } from 'lucide-react';
 import { ProductCard } from '../components/ProductCard';
+import { categoryPath } from '../lib/seo';
 
 interface ProductDetailPageProps {
   onAddToCart: (product: Product, quantity: number, variant?: ProductVariant) => void;
@@ -32,29 +33,6 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
     if (product) {
-      document.title = `${product.name} | Australia Prop Money`;
-
-      // Update meta tags for SEO
-      const metaDescription = document.querySelector('meta[name="description"]');
-      if (metaDescription) {
-        metaDescription.setAttribute('content', `${product.name}. ${product.shortDescription} Buy realistic motion picture prop money online with discreet tracked dispatch.`);
-      }
-
-      const metaKeywords = document.querySelector('meta[name="keywords"]');
-      if (metaKeywords && product.seoKeywords) {
-        metaKeywords.setAttribute('content', product.seoKeywords.join(', '));
-      }
-
-      // Dynamic JSON-LD structured data for Product
-      const scriptId = 'product-json-ld';
-      let jsonLdScript = document.getElementById(scriptId) as HTMLScriptElement | null;
-      if (!jsonLdScript) {
-        jsonLdScript = document.createElement('script');
-        jsonLdScript.id = scriptId;
-        jsonLdScript.type = 'application/ld+json';
-        document.head.appendChild(jsonLdScript);
-      }
-
       const defaultVar = product.variants?.find((v) => v.isDefault) || product.variants?.[0] || {
         id: 'default',
         name: `Single Stack (${product.noteCount} Notes)`,
@@ -64,47 +42,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
         stagedValue: product.stagedValue
       };
       setSelectedVariant(defaultVar);
-
-      jsonLdScript.textContent = JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'Product',
-        name: product.name,
-        description: product.description,
-        category: product.category,
-        sku: product.id,
-        keywords: product.seoKeywords?.join(', '),
-        brand: {
-          '@type': 'Brand',
-          name: 'Australia Prop Money'
-        },
-        offers: {
-          '@type': 'Offer',
-          url: window.location.href,
-          priceCurrency: 'AUD',
-          price: defaultVar.price,
-          itemCondition: 'https://schema.org/NewCondition',
-          availability: 'https://schema.org/InStock',
-          seller: {
-            '@type': 'Organization',
-            name: 'Australia Prop Money'
-          }
-        },
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: '4.9',
-          reviewCount: '138',
-          bestRating: '5',
-          worstRating: '1'
-        }
-      });
     }
-
-    return () => {
-      const script = document.getElementById('product-json-ld');
-      if (script) {
-        script.remove();
-      }
-    };
   }, [slug, product]);
 
   if (!product) {
@@ -177,7 +115,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
           <span aria-hidden="true" className="text-slate-600">/</span>
           <Link to="/shop" className="hover:text-amber-400 transition-colors">Shop</Link>
           <span aria-hidden="true" className="text-slate-600">/</span>
-          <Link to={`/shop?category=${encodeURIComponent(product.category)}`} className="hover:text-amber-400 transition-colors">
+          <Link to={categoryPath(product.category)} className="hover:text-amber-400 transition-colors">
             {product.category}
           </Link>
           <span aria-hidden="true" className="text-slate-600">/</span>
@@ -229,7 +167,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
               <div className="flex items-center justify-between text-xs text-slate-400">
                 <div className="flex items-center gap-2">
                   <Link 
-                    to={`/shop?category=${encodeURIComponent(product.category)}`}
+                    to={categoryPath(product.category)}
                     className="uppercase tracking-widest text-[11px] font-bold text-amber-400 hover:underline"
                   >
                     {product.category}
@@ -482,7 +420,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                 </p>
               </div>
               <Link
-                to={`/shop?category=${encodeURIComponent(product.category)}`}
+                to={categoryPath(product.category)}
                 className="text-xs font-semibold text-amber-400 hover:underline flex items-center gap-1"
               >
                 <span>View All {product.category}</span>

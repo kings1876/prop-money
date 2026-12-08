@@ -5,7 +5,6 @@ import { ShieldCheck, Award, Film, Truck, Users, CheckCircle2 } from 'lucide-rea
 export const AboutPage: React.FC = () => {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    document.title = 'About Australia Prop Money | Australia’s Premier Prop Currency';
   }, []);
 
   return (
