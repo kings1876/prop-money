@@ -21,7 +21,7 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ heading, text, source }) =
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus('sending');
-    const { sent } = await sendLead(`Free quote request from ${form.name} (${source})`, {
+    const { sent } = await sendLead('quote', `Free quote request from ${form.name} (${source})`, {
       from_name: form.name,
       email: form.email,
       phone: form.phone || '-',

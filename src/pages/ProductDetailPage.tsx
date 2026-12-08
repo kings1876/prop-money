@@ -138,7 +138,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
 
               {/* Banknote visual render */}
               <div className="py-6">
-                <ProductImage product={product} showBadge noteCount={currentVariant.noteCount} className="rounded-xl overflow-hidden aspect-[4/3]" />
+                <ProductImage product={product} showBadge noteCount={currentVariant.noteCount} eager sizes="(min-width: 1024px) 560px, 100vw" className="rounded-xl overflow-hidden aspect-[4/3]" />
               </div>
             </div>
 
@@ -269,9 +269,9 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
 
               {/* Production Features */}
               <div className="space-y-2 pt-2">
-                <h3 className="text-xs font-bold text-white uppercase tracking-wider">
+                <h2 className="text-xs font-bold text-white uppercase tracking-wider">
                   Features & On-Set Capabilities
-                </h3>
+                </h2>
                 <ul className="space-y-1.5 text-xs text-slate-300">
                   {product.features.map((feat, idx) => (
                     <li key={idx} className="flex items-start gap-2">
@@ -412,9 +412,9 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
           <div className="space-y-6 pt-6">
             <div className="flex items-center justify-between border-b border-slate-800 pb-4">
               <div>
-                <h3 className="font-display text-xl font-bold text-white">
+                <h2 className="font-display text-xl font-bold text-white">
                   More {product.category} Prop Notes
-                </h3>
+                </h2>
                 <p className="text-xs text-slate-400">
                   Complete your currency set for multi-scene film dressing.
                 </p>

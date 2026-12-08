@@ -2,8 +2,8 @@
 // Used by the running app (SeoManager) and by the build-time prerender (scripts/prerender.ts).
 import { PRODUCTS } from '../data/products';
 import { BLOG_POSTS, CATEGORY_GUIDES } from '../data/blog';
-import { FAQS } from '../data/faqs';
-import { STATIC_KEYWORDS, CATEGORY_KEYWORDS, BLOG_KEYWORDS, productKeywords, PageKeywords } from '../data/keywords';
+import { FAQS, HOME_FAQS } from '../data/faqs';
+import { STATIC_KEYWORDS, CATEGORY_KEYWORDS, BLOG_KEYWORDS, SHOP_INTRO, productKeywords, PageKeywords } from '../data/keywords';
 import { CurrencyCategory, Product, BlogPost } from '../types';
 import { SHIPPING_FLAT_AUD } from './pricing';
 import { parseInline, wordCount, headingId, blogImage, blogOgImage, BLOG_IMAGE_WIDTH, BLOG_IMAGE_HEIGHT } from './blog';
@@ -62,13 +62,26 @@ const isoDate = (d: string) => {
 
 const ORG_ID = `${SITE_URL}/#organization`;
 const organization = {
-  '@type': 'Organization',
+  '@type': ['Organization', 'OnlineStore'],
   '@id': ORG_ID,
   name: SITE_NAME,
   url: SITE_URL,
   logo: abs('/favicon.svg'),
   description: 'Australian supplier of one-sided, 75% scale prop money for film, TV, theatre, photography and training, clearly marked PROP COPY.',
   areaServed: { '@type': 'Country', name: 'Australia' },
+  knowsAbout: ['prop money', 'film props', 'theatre props', 'cash-handling training', 'Crimes (Currency) Act 1981', 'banknote reproduction rules'],
+  contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', url: `${SITE_URL}/contact`, areaServed: 'AU', availableLanguage: 'en' },
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Prop money by currency',
+    numberOfItems: PRODUCTS.length,
+    itemListElement: (Object.keys(CATEGORY_SLUGS) as CurrencyCategory[]).map((c) => ({
+      '@type': 'OfferCatalog',
+      name: `${c} prop money`,
+      url: `${SITE_URL}${categoryPath(c)}`,
+      numberOfItems: PRODUCTS.filter((p) => p.category === c).length
+    }))
+  },
   ...(VERIFIED_RATING
     ? {
         aggregateRating: {
@@ -278,9 +291,14 @@ const staticMeta = (path: string): PageMeta => {
     html += `<h2>Shop prop money by currency</h2><ul>${(Object.keys(CATEGORY_SLUGS) as CurrencyCategory[])
       .map((c) => `<li><a href="${categoryPath(c)}">${esc(CATEGORY_KEYWORDS[c].h1)}</a></li>`)
       .join('')}</ul>`;
+    nodes.push({
+      '@type': 'FAQPage',
+      '@id': `${SITE_URL}/#faq`,
+      mainEntity: HOME_FAQS.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
+    });
   }
   if (path === '/shop') {
-    html += `<p>If you are looking for fake money for movies, or searching for fake money for sale for a shoot, prop money is what productions use: notes that read as cash on camera but are one-sided, 75% scale and marked PROP COPY. You can buy fake money props here in every major currency, from $39 a stack.</p>`;
+    html += `<p>${esc(SHOP_INTRO)}</p>`;
     nodes.push({ '@type': 'CollectionPage', name: page.h1, url: abs(path), mainEntity: itemList(PRODUCTS) });
     html += productLinks(PRODUCTS) + guideLinks('All Currencies');
   }

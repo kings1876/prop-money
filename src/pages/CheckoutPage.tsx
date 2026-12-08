@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { CartItem } from '../types';
 import { ProductImage } from '../components/ProductImage';
 import { itemPrice as getItemPrice, cartSubtotal, shippingFor, formatAud } from '../lib/pricing';
+import { sendLead, ORDERS_EMAIL } from '../lib/leads';
 import { 
   Check, AlertCircle, ArrowLeft, ArrowRight, Send, Truck, Lock, ShoppingBag, CreditCard
 } from 'lucide-react';
@@ -82,32 +83,21 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
   };
 
   const sendInvoiceRequest = async (orderNum: string) => {
-    const accessKey = import.meta.env.VITE_WEB3FORMS_KEY;
-    if (!accessKey) {
-      throw new Error('Invoice ordering is not available right now. Please pay by card or contact us.');
-    }
-    const res = await fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({
-        access_key: accessKey,
-        subject: `Invoice Request ${orderNum} - Australia Prop Money`,
-        from_name: formData.fullName,
-        order_id: orderNum,
-        customer_email: formData.email,
-        customer_phone: formData.phone,
-        production: formData.production || '-',
-        shipping_address: `${formData.address}, ${formData.suburb} ${formData.state} ${formData.postcode}, Australia`,
-        payment_method: 'Production invoice (EFT)',
-        subtotal: formatAud(subtotal),
-        shipping: shippingFee === 0 ? 'Free' : formatAud(shippingFee),
-        total: formatAud(finalTotal),
-        items: items.map(i => `${i.product.name} [${i.selectedVariant?.name || 'Standard'}] (Qty: ${i.quantity}) - ${formatAud(getItemPrice(i) * i.quantity)}`).join('\n')
-      })
+    const { sent } = await sendLead('invoice', `Invoice Request ${orderNum} - Australia Prop Money`, {
+      customer_name: formData.fullName,
+      order_id: orderNum,
+      customer_email: formData.email,
+      customer_phone: formData.phone,
+      production: formData.production || '-',
+      shipping_address: `${formData.address}, ${formData.suburb} ${formData.state} ${formData.postcode}, Australia`,
+      payment_method: 'Production invoice (EFT)',
+      subtotal: formatAud(subtotal),
+      shipping: shippingFee === 0 ? 'Free' : formatAud(shippingFee),
+      total: formatAud(finalTotal),
+      items: items.map(i => `${i.product.name} [${i.selectedVariant?.name || 'Standard'}] (Qty: ${i.quantity}) - ${formatAud(getItemPrice(i) * i.quantity)}`).join('\n')
     });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok || data.success === false) {
-      throw new Error('We could not send your invoice request. Please try again or contact us.');
+    if (!sent) {
+      throw new Error(`We could not send your invoice request. Please pay by card or email your order to ${ORDERS_EMAIL}.`);
     }
   };
 

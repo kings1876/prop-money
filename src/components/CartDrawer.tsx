@@ -75,7 +75,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   <ShoppingBag className="w-8 h-8" />
                 </div>
                 <p className="text-base font-medium text-slate-300">Your order bag is empty</p>
-                <p className="text-xs text-slate-500 max-w-xs">
+                <p className="text-xs text-slate-400 max-w-xs">
                   Browse our Australian, US, Euro, British, and Canadian prop currency stacks.
                 </p>
                 <Link
@@ -199,7 +199,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 <ArrowRight className="w-4 h-4" />
               </Link>
 
-              <div className="flex items-center justify-center gap-2 text-[11px] text-slate-500">
+              <div className="flex items-center justify-center gap-2 text-[11px] text-slate-400">
                 <ShieldCheck className="w-3.5 h-3.5 text-slate-400" />
                 <span>Encrypted Order Processing · GST Included</span>
               </div>

@@ -73,9 +73,9 @@ export const FaqPage: React.FC = () => {
         {/* Still have questions */}
         <div className="p-8 rounded-2xl bg-[#121B38] border border-slate-800 text-center space-y-4">
           <HelpCircle className="w-8 h-8 text-amber-400 mx-auto" />
-          <h3 className="font-display font-bold text-lg text-white">
+          <h2 className="font-display font-bold text-lg text-white">
             Have a question not listed here?
-          </h3>
+          </h2>
           <p className="text-xs text-slate-300 max-w-md mx-auto">
             Our Australian prop technicians and support team respond promptly to production inquiries, rush orders, and custom script requests.
           </p>

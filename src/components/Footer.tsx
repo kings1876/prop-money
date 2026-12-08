@@ -73,7 +73,7 @@ export const Footer: React.FC = () => {
             </p>
 
             <div className="pt-1">
-              <span className="text-[11px] font-mono text-stone-500 block">
+              <span className="text-[11px] font-mono text-stone-400 block">
                 Dispatched from Sydney & Melbourne facilities nationwide.
               </span>
             </div>

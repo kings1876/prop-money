@@ -26,31 +26,36 @@ import { CheckoutPage } from './pages/CheckoutPage';
 import { PoliciesPage } from './pages/PoliciesPage';
 import { SeoManager } from './components/SeoManager';
 
-function AppContent() {
+export function AppContent() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Cart state with persistence
-  const [cart, setCart] = useState<CartItem[]>(() => {
+  // Cart state with persistence. Loaded after mount so the server-rendered HTML (always an
+  // empty cart) matches the first client render during hydration.
+  const [cart, setCart] = useState<CartItem[]>([]);
+  const [cartLoaded, setCartLoaded] = useState(false);
+  useEffect(() => {
     try {
       const saved = localStorage.getItem('apm_cart');
-      return saved ? JSON.parse(saved) : [];
+      if (saved) setCart(JSON.parse(saved));
     } catch {
-      return [];
+      // ignore unreadable storage
     }
-  });
+    setCartLoaded(true);
+  }, []);
 
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
 
   // Sync cart to localStorage
   useEffect(() => {
+    if (!cartLoaded) return;
     try {
       localStorage.setItem('apm_cart', JSON.stringify(cart));
     } catch (e) {
       console.error(e);
     }
-  }, [cart]);
+  }, [cart, cartLoaded]);
 
   // Cart operations supporting variable price variants
   const handleAddToCart = (product: Product, quantity = 1, variant?: ProductVariant) => {
@@ -118,6 +123,9 @@ function AppContent() {
 
   return (
     <div className="min-h-screen bg-[#0f1012] text-stone-100 flex flex-col font-sans selection:bg-[#8C4A2F] selection:text-white">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:rounded-lg focus:bg-amber-400 focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-slate-950">
+        Skip to content
+      </a>
       
       {/* Top Header with separate navigation links */}
       <Header
@@ -129,7 +137,7 @@ function AppContent() {
       <SeoManager />
 
       {/* Main View Router */}
-      <main className="flex-1">
+      <main id="main" className="flex-1">
         <Routes>
           {/* Home Page matching australianelectricmotorco.com.au layout */}
           <Route

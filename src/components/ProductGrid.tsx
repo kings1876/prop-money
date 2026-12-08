@@ -172,7 +172,7 @@ export const ProductGrid: React.FC<ProductGridProps> = ({
         {/* Subcategories (Denominations under selected currency) */}
         {availableSubcategories.length > 2 && (
           <div className="flex items-center gap-2 overflow-x-auto text-xs py-1">
-            <span className="text-slate-500 text-xs shrink-0 font-medium">Notes Available:</span>
+            <span className="text-slate-400 text-xs shrink-0 font-medium">Notes Available:</span>
             {availableSubcategories.map((sub) => (
               <button
                 key={sub}
@@ -216,7 +216,7 @@ export const ProductGrid: React.FC<ProductGridProps> = ({
         ) : (
           <div className="text-center py-16 px-4 bg-[#0E162F] rounded-xl border border-slate-800 space-y-3">
             <p className="text-base text-slate-300 font-medium">No prop money products found</p>
-            <p className="text-xs text-slate-500">Try choosing another currency category.</p>
+            <p className="text-xs text-slate-400">Try choosing another currency category.</p>
             <button
               onClick={() => {
                 onSelectCategory('All Currencies');

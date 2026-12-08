@@ -26,6 +26,7 @@ import { Product, ProductVariant } from '../types';
 import { ProductImage } from '../components/ProductImage';
 import { BlogImage } from '../components/BlogImage';
 import { readTime } from '../lib/blog';
+import { HOME_FAQS } from '../data/faqs';
 import { priceForNotes } from '../lib/pricing';
 import { TRUSTPILOT_STATS, REVIEWS } from '../data/reviews';
 import { BLOG_POSTS } from '../data/blog';
@@ -296,32 +297,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onAddToCart, onQuickView }) 
   // Section 7: Accordion FAQ state
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  const faqs = [
-    {
-      q: "What is prop money and how does it comply with Australian law?",
-      a: "Australia Prop Money manufactures simulated banknotes engineered exclusively for motion pictures, theatrical productions, training, and broadcast television. Under Section 27 of the Reserve Bank Act 1981 and the Crimes (Currency) Act 1981, all our notes are printed on one side only at 75% of genuine size, carry large 'PROP COPY - NOT LEGAL TENDER' markings across the face, and reproduce no security features."
-    },
-    {
-      q: "How is prop money priced?",
-      a: "Prices are based on the number of notes, not the denomination printed on them. A 100-note stack is $39 AUD whether it shows $5 or $100 notes, and larger packs get a lower per-note rate. Shipping is $12.95 AUD tracked, free on orders over $150."
-    },
-    {
-      q: "Why are the notes one-sided and smaller than real money?",
-      a: "Reserve Bank of Australia guidelines on reproducing banknotes call for reproductions that cannot be mistaken for genuine currency. Our notes are printed on one side only at 75% scale, with large PROP COPY markings. On camera, fanned or stacked notes still read as cash, and our matte synthetic stock is designed not to glare under studio lighting."
-    },
-    {
-      q: "How fast is delivery across Sydney, Melbourne, Brisbane and regional Australia?",
-      a: "All orders are dispatched within 24 hours on business days from our Sydney and Melbourne distribution centers. We utilize Australia Post Express and StarTrack Priority Couriers with full end-to-end tracking. Metro deliveries arrive in 1 to 2 business days; regional areas arrive in 2 to 4 business days."
-    },
-    {
-      q: "What payment methods are supported?",
-      a: "We accept Visa, Mastercard and American Express through our secure card checkout. Production companies can also request a tax invoice payable by EFT."
-    },
-    {
-      q: "Can you provide custom serial numbers or large-scale heist vault quantities?",
-      a: "Yes. For major television broadcasts, feature films, and casino sequences, we regularly supply bulk quantities of banded prop stacks, complete with lockable aluminum security cases and custom bank straps. Contact our production logistics desk for bespoke orders."
-    }
-  ];
+  const faqs = HOME_FAQS;
 
   return (
     <div className="bg-[#0f1012] text-stone-100 min-h-screen">
@@ -402,7 +378,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onAddToCart, onQuickView }) 
                 </span>
               </div>
               <div className="aspect-[3/2] rounded-lg overflow-hidden border border-[#23272E]">
-                <ProductImage product={productFor(heroSlides[currentSlide].currency, heroSlides[currentSlide].denomination)} />
+                <ProductImage product={productFor(heroSlides[currentSlide].currency, heroSlides[currentSlide].denomination)} eager sizes="(min-width: 768px) 420px, 90vw" />
               </div>
               <div className="grid grid-cols-3 gap-2 text-center font-mono text-xs pt-1 border-t border-[#23272E]">
                 <div>
@@ -490,7 +466,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onAddToCart, onQuickView }) 
                 className="group flex flex-col overflow-hidden rounded-2xl border border-[#2B2F36] bg-[#17191C] transition-all hover:border-[#8C4A2F] hover:shadow-xl hover:shadow-black/50 cursor-pointer"
               >
                 {/* 4:3 Visual container with fallback banknote showcase */}
-                <div className="relative aspect-video w-full overflow-hidden bg-[#0B132B]">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#ECECEE]">
                   <div className="w-full h-full transition-transform duration-500 group-hover:scale-105">
                     <ProductImage product={productFor(cat.currency, cat.denom)} />
                   </div>
@@ -978,6 +954,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onAddToCart, onQuickView }) 
                 </div>
                 <input
                   type="range"
+                  aria-label="Amount of cash shown on screen, in AUD"
                   min="2000"
                   max="1000000"
                   step="2000"
@@ -1061,7 +1038,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onAddToCart, onQuickView }) 
                 to={`/blog/${art.slug}`}
                 className="group flex flex-col overflow-hidden rounded-2xl border border-[#2B2F36] bg-[#17191C] transition-all hover:border-[#8C4A2F] hover:shadow-xl hover:shadow-black/50 cursor-pointer"
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#ECECEE]">
+                <div className="relative aspect-video w-full overflow-hidden bg-[#0B132B]">
                   <div className="w-full h-full transition-transform duration-500 group-hover:scale-105">
                     <BlogImage name={art.image} alt={art.imageAlt} />
                   </div>

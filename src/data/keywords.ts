@@ -210,3 +210,7 @@ export const productKeywords = (p: Product, defaultNotes: number, fromPrice: num
   if (description.length < 120) description = `${base}. Free shipping over $150.`;
   return { primary, secondary: secondary[p.currency] ?? [], title, description, h1: p.name };
 };
+
+/** Intro copy shown under the all-currencies shop grid (carries the /shop body-only phrases). */
+export const SHOP_INTRO =
+  'If you are looking for fake money for movies, or searching for fake money for sale for a shoot, prop money is what productions use: notes that read as cash on camera but are one-sided, 75% scale and marked PROP COPY. You can buy fake money props here in every major currency, from $39 a stack.';

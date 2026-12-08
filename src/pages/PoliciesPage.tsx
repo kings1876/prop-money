@@ -127,7 +127,7 @@ export const PoliciesPage: React.FC<PoliciesPageProps> = ({ policyType }) => {
 
               <h2 className="font-bold text-white text-base pt-2">1. Defective or Damaged In Transit</h2>
               <p>
-                If your order arrives damaged, torn, or with any manufacturing flaw, contact us within 48 hours of delivery at <strong>orders@australiapropmoney.com</strong> with photos of the damaged items and postal packaging. We will rush an immediate Express replacement at zero cost to you.
+                If your order arrives damaged, torn, or with any manufacturing flaw, contact us within 48 hours of delivery at <strong dangerouslySetInnerHTML={{ __html: 'orders&#64;australiapropmoney.com' }} /> with photos of the damaged items and postal packaging. We will rush an immediate Express replacement at zero cost to you.
               </p>
 
               <h2 className="font-bold text-white text-base pt-2">2. Order Cancellations Prior to Dispatch</h2>

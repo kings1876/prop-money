@@ -16,7 +16,7 @@ const decode = (s: string) => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').rep
 // (one alt carrying the primary keyword), 3+ in-body links to products/categories, 1+ link to
 // another post, and FAQ structured data.
 const checkBlogPost = (html: string, k: { primary: string; secondary: string[] } | undefined, err: (msg: string) => void) => {
-  const main = (html.match(/<main>([\s\S]*?)<\/main>/) || [])[1] || '';
+  const main = (html.match(/<main[^>]*>([\s\S]*?)<\/main>/) || [])[1] || '';
   const text = decode(main.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ');
   const words = text.split(' ').filter(Boolean).length;
   if (words < 800) err(`blog body ${words} words (want 800+)`);
@@ -64,7 +64,7 @@ for (const m of allPages()) {
     if (BANNED_IN_HEAD.test(text)) err(`banned term in ${label}: "${text}"`);
   }
   for (const phrase of m.keywords?.bodyOnly ?? []) {
-    const body = decode((html.match(/<main>([\s\S]*?)<\/main>/) || [])[1] || '').toLowerCase();
+    const body = decode((html.match(/<main[^>]*>([\s\S]*?)<\/main>/) || [])[1] || '').toLowerCase();
     if (!body.includes(phrase.toLowerCase())) err(`body-only keyword "${phrase}" not found in page content`);
   }
   if (m.path.startsWith('/blog/')) checkBlogPost(html, m.keywords, err);

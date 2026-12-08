@@ -24,7 +24,7 @@ export const ContactPage: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    const { sent } = await sendLead(`Contact Inquiry: ${formData.inquiryType} from ${formData.name}`, {
+    const { sent } = await sendLead('contact', `Contact Inquiry: ${formData.inquiryType} from ${formData.name}`, {
       from_name: formData.name,
       email: formData.email,
       phone: formData.phone || '-',
@@ -59,6 +59,9 @@ export const ContactPage: React.FC = () => {
           <p className="text-sm text-slate-300 leading-relaxed">
             Have questions about an urgent shoot deadline, bulk studio bundles, or Reserve Bank compliance? Our production coordinators are on standby.
           </p>
+          <p className="mt-2 text-xs text-slate-400">
+            Quick answers first: <Link to="/faq" className="text-amber-300 underline underline-offset-2 hover:text-amber-200">prop money FAQ</Link> · <Link to="/shipping" className="text-amber-300 underline underline-offset-2 hover:text-amber-200">shipping times</Link> · <Link to="/compliance" className="text-amber-300 underline underline-offset-2 hover:text-amber-200">legal compliance</Link> · <Link to="/shop" className="text-amber-300 underline underline-offset-2 hover:text-amber-200">shop all prop money</Link>
+          </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -67,9 +70,9 @@ export const ContactPage: React.FC = () => {
           <div className="lg:col-span-5 space-y-6">
             
             <div className="bg-[#0E162F] border border-slate-800 rounded-xl p-6 space-y-5">
-              <h3 className="font-display font-bold text-lg text-white border-b border-slate-800 pb-3">
+              <h2 className="font-display font-bold text-lg text-white border-b border-slate-800 pb-3">
                 Production Support Desk
-              </h3>
+              </h2>
 
               <div className="space-y-4 text-xs">
                 <div className="flex items-start gap-3">
@@ -78,7 +81,8 @@ export const ContactPage: React.FC = () => {
                   </div>
                   <div>
                     <span className="text-slate-400 block">Orders & Inquiries</span>
-                    <span className="text-white font-semibold">orders@australiapropmoney.com</span>
+                    {/* Entity-encoded so scrapers reading the raw HTML do not harvest the address */}
+                    <span className="text-white font-semibold" dangerouslySetInnerHTML={{ __html: 'orders&#64;australiapropmoney.com' }} />
                   </div>
                 </div>
 
@@ -89,7 +93,7 @@ export const ContactPage: React.FC = () => {
                   <div>
                     <span className="text-slate-400 block">Dispatch Centers</span>
                     <span className="text-white font-medium">Sydney NSW & Melbourne VIC, Australia</span>
-                    <span className="text-[11px] text-slate-500 block">Nationwide Express Delivery</span>
+                    <span className="text-[11px] text-slate-400 block">Nationwide Express Delivery</span>
                   </div>
                 </div>
 
@@ -109,10 +113,10 @@ export const ContactPage: React.FC = () => {
 
             {/* Quick Bulk Order Box */}
             <div className="p-5 rounded-xl bg-gradient-to-br from-[#121B38] to-[#0A0F22] border border-amber-500/30 text-xs text-slate-300 space-y-2">
-              <h4 className="font-semibold text-white flex items-center gap-1.5">
+              <h3 className="font-semibold text-white flex items-center gap-1.5">
                 <ShieldCheck className="w-4 h-4 text-amber-400" />
                 Large Volume & Feature Film Inquiries
-              </h4>
+              </h3>
               <p className="text-[11px] text-slate-400 leading-relaxed">
                 Need more than 5,000 notes, custom bank strap stamping with your fictional movie bank name, or distressed cash lots? Submit your script requirements and target dates for custom bulk quotes.
               </p>
@@ -127,7 +131,7 @@ export const ContactPage: React.FC = () => {
                 <div className="w-14 h-14 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center mx-auto">
                   <Mail className="w-8 h-8" />
                 </div>
-                <h3 className="font-display font-bold text-xl text-white">We could not send your message</h3>
+                <h2 className="font-display font-bold text-xl text-white">We could not send your message</h2>
                 <p className="text-xs text-slate-300 max-w-sm mx-auto">
                   Please email your inquiry to{' '}
                   <a className="text-amber-300 font-semibold underline" href={`mailto:${ORDERS_EMAIL}?subject=${encodeURIComponent('Inquiry')}`}>{ORDERS_EMAIL}</a>{' '}
@@ -145,9 +149,9 @@ export const ContactPage: React.FC = () => {
                 <div className="w-14 h-14 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
-                <h3 className="font-display font-bold text-xl text-white">
+                <h2 className="font-display font-bold text-xl text-white">
                   Message Sent Successfully
-                </h3>
+                </h2>
                 <p className="text-xs text-slate-300 max-w-sm mx-auto">
                   Thank you, {formData.name}. Our Australian production support team will respond to {formData.email} within 2 business hours.
                 </p>
@@ -170,9 +174,9 @@ export const ContactPage: React.FC = () => {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
-                <h3 className="font-display font-bold text-lg text-white border-b border-slate-800 pb-3">
+                <h2 className="font-display font-bold text-lg text-white border-b border-slate-800 pb-3">
                   Send Us an Inquiry
-                </h3>
+                </h2>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>

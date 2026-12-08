@@ -133,13 +133,12 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="flex items-center gap-3">
             <Link
               to="/"
-              aria-label="Australia Prop Money home"
-              className="group flex items-center gap-2 text-left cursor-pointer focus:outline-none"
+              className="group flex items-center gap-2 text-left cursor-pointer rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C87D55]"
             >
-              <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#C87D55] to-[#8C4A2F] flex items-center justify-center shadow-lg shadow-[#8C4A2F]/20 text-white font-mono font-black text-sm">
+              <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#C87D55] to-[#8C4A2F] flex items-center justify-center shadow-lg shadow-[#8C4A2F]/20 text-white font-mono font-black text-sm" aria-hidden="true">
                 APM
               </div>
-              <span className="hidden sm:inline font-display font-black text-lg xl:text-xl uppercase tracking-wider text-white group-hover:text-[#C87D55] transition-colors whitespace-nowrap">
+              <span className="sr-only sm:not-sr-only sm:inline font-display font-black text-lg xl:text-xl uppercase tracking-wider text-white group-hover:text-[#C87D55] transition-colors whitespace-nowrap">
                 Australia Prop Money
               </span>
             </Link>

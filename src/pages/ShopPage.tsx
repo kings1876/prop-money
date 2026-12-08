@@ -6,7 +6,7 @@ import { PRODUCTS, CATEGORIES } from '../data/products';
 import { Product, ProductVariant, CurrencyCategory } from '../types';
 import { ProductCard } from '../components/ProductCard';
 import { SlidersHorizontal, Search, X, Globe, Sparkles, Filter } from 'lucide-react';
-import { STATIC_KEYWORDS, CATEGORY_KEYWORDS } from '../data/keywords';
+import { STATIC_KEYWORDS, CATEGORY_KEYWORDS, SHOP_INTRO } from '../data/keywords';
 
 interface ShopPageProps {
   onQuickView: (product: Product) => void;
@@ -251,7 +251,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
           {availableSubcategories.length > 2 && (
             <div className="flex items-center gap-1.5 overflow-x-auto text-xs py-1">
-              <span className="text-slate-500 text-xs shrink-0 font-medium">Notes Available:</span>
+              <span className="text-slate-400 text-xs shrink-0 font-medium">Notes Available:</span>
               {availableSubcategories.map((sub) => (
                 <button
                   key={sub}
@@ -299,6 +299,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
         </div>
 
         {/* Products Grid */}
+        <h2 className="sr-only">Prop notes in this range</h2>
         {filteredProducts.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {filteredProducts.map((product) => (
@@ -313,7 +314,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
         ) : (
           <div className="text-center py-16 px-4 bg-[#0E162F] rounded-2xl border border-slate-800 space-y-3">
             <p className="text-base text-slate-300 font-medium">No prop banknotes found</p>
-            <p className="text-xs text-slate-500">Try choosing another currency category or clearing search filters.</p>
+            <p className="text-xs text-slate-400">Try choosing another currency category or clearing search filters.</p>
             <button
               onClick={() => {
                 handleCategorySelect('All Currencies');
@@ -325,6 +326,20 @@ export const ShopPage: React.FC<ShopPageProps> = ({
             </button>
           </div>
         )}
+
+        {/* Category intro: the unique copy for this currency (or the whole shop) */}
+        <section aria-labelledby="shop-intro" className="rounded-2xl border border-slate-800 bg-[#0E162F] p-6 sm:p-8">
+          <h2 id="shop-intro" className="font-display text-lg sm:text-xl font-bold text-white">
+            {categoryParam === 'All Currencies'
+              ? 'About our prop money'
+              : `About our ${CATEGORY_KEYWORDS[categoryParam as keyof typeof CATEGORY_KEYWORDS]?.primary ?? 'prop money'}`}
+          </h2>
+          <p className="mt-2 text-sm text-slate-300 leading-relaxed max-w-4xl">
+            {categoryParam === 'All Currencies'
+              ? SHOP_INTRO
+              : CATEGORY_KEYWORDS[categoryParam as keyof typeof CATEGORY_KEYWORDS]?.intro ?? SHOP_INTRO}
+          </p>
+        </section>
 
       </div>
     </div>

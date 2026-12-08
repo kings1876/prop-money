@@ -5,6 +5,9 @@ export const BLOG_IMAGE_WIDTH = 1600;
 export const BLOG_IMAGE_HEIGHT = 900;
 export const blogImage = (name: string, ext: 'webp' | 'avif' | 'jpg' = 'webp') => `/blog/${name}.${ext}`;
 export const blogOgImage = (name: string) => `/blog/og/${name}.jpg`; // 1200x630 social card
+/** 800w and 1600w files for srcset (the article column is at most ~850px wide). */
+export const blogSrcSet = (name: string, ext: 'webp' | 'avif') => `/blog/${name}-800.${ext} 800w, /blog/${name}.${ext} 1600w`;
+export const BLOG_IMAGE_SIZES = '(min-width: 896px) 850px, 100vw';
 
 export type InlinePart = { text: string; href?: string };
 
