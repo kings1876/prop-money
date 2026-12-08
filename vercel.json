@@ -3,5 +3,5 @@
   "framework": "vite",
   "cleanUrls": true,
   "trailingSlash": false,
-  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/app.html" }]
+  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/app" }]
 }
