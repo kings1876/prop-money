@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { BLOG_POSTS } from '../data/blog';
 import { ArrowLeft, User, Calendar, Clock, BookOpen, ShieldCheck, ArrowRight, Share2 } from 'lucide-react';
+import { BLOG_KEYWORDS } from '../data/keywords';
 
 export const BlogPostPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -80,7 +81,7 @@ export const BlogPostPage: React.FC = () => {
           </div>
 
           <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-tight [text-wrap:balance]">
-            {post.title}
+            {BLOG_KEYWORDS[post.slug]?.h1 ?? post.title}
           </h1>
 
           {/* Author & Timestamp Bar */}

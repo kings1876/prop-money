@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { Truck, RotateCcw, Lock, FileText, ArrowLeft } from 'lucide-react';
+import { STATIC_KEYWORDS } from '../data/keywords';
 
 interface PoliciesPageProps {
   policyType: 'shipping' | 'refund' | 'privacy' | 'terms';
@@ -85,7 +86,7 @@ export const PoliciesPage: React.FC<PoliciesPageProps> = ({ policyType }) => {
           {policyType === 'shipping' && (
             <div className="space-y-4">
               <h1 className="font-display font-bold text-2xl text-white">
-                Australian Shipping & Express Delivery
+                {STATIC_KEYWORDS['/shipping'].h1}
               </h1>
               <p>
                 At <strong>Australia Prop Money</strong>, we understand that production deadlines and call times are non-negotiable. That is why we provide fast, tracked Australian dispatch directly from our facilities in Sydney and Melbourne.
@@ -118,7 +119,7 @@ export const PoliciesPage: React.FC<PoliciesPageProps> = ({ policyType }) => {
           {policyType === 'refund' && (
             <div className="space-y-4">
               <h1 className="font-display font-bold text-2xl text-white">
-                Refund & Return Policy
+                {STATIC_KEYWORDS['/refund'].h1}
               </h1>
               <p>
                 Due to the specialized nature of film, television, and theatrical props, please review our return and replacement terms:
@@ -144,7 +145,7 @@ export const PoliciesPage: React.FC<PoliciesPageProps> = ({ policyType }) => {
           {policyType === 'privacy' && (
             <div className="space-y-4">
               <h1 className="font-display font-bold text-2xl text-white">
-                Privacy Policy & Data Security
+                {STATIC_KEYWORDS['/privacy'].h1}
               </h1>
               <p>
                 Australia Prop Money strictly respects the privacy of filmmakers, talent, and production companies. We comply with the <em>Australian Privacy Principles (APPs)</em> contained in the <em>Privacy Act 1988 (Cth)</em>.
@@ -170,7 +171,7 @@ export const PoliciesPage: React.FC<PoliciesPageProps> = ({ policyType }) => {
           {policyType === 'terms' && (
             <div className="space-y-4">
               <h1 className="font-display font-bold text-2xl text-white">
-                Terms of Service & Buyer Compliance
+                {STATIC_KEYWORDS['/terms'].h1}
               </h1>
               <p>
                 By placing an order with <strong>Australia Prop Money</strong>, you enter into a legally binding agreement confirming the following warranties and covenants:

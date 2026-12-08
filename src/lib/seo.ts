@@ -3,8 +3,9 @@
 import { PRODUCTS } from '../data/products';
 import { BLOG_POSTS } from '../data/blog';
 import { FAQS } from '../data/faqs';
+import { STATIC_KEYWORDS, CATEGORY_KEYWORDS, BLOG_KEYWORDS, productKeywords, PageKeywords } from '../data/keywords';
 import { CurrencyCategory, Product, BlogPost } from '../types';
-import { SHIPPING_FLAT_AUD, FREE_SHIPPING_THRESHOLD_AUD } from './pricing';
+import { SHIPPING_FLAT_AUD } from './pricing';
 
 // Change this one value when the custom domain goes live.
 export const SITE_URL = 'https://prop-money.vercel.app';
@@ -31,34 +32,6 @@ export const categoryPath = (category: string) =>
 export const slugToCategory = (slug?: string): CurrencyCategory | undefined =>
   (Object.entries(CATEGORY_SLUGS) as [CurrencyCategory, string][]).find(([, s]) => s === slug)?.[0];
 
-const CATEGORY_COPY: Record<CurrencyCategory, { title: string; description: string; intro: string }> = {
-  'Australian Dollars': {
-    title: 'Australian Prop Money – AUD Prop Notes for Sale ($10–$100)',
-    description: 'Australian prop money for sale: $10, $20, $50 and $100 AUD prop notes that look realistic on camera. One-sided, 75% scale, marked PROP COPY. Stacks from $39, shipped Australia-wide.',
-    intro: 'Australian dollar prop notes for film, TV, theatre, music videos and training. Every note is printed one side only at 75% scale with a large red PROP COPY marking, following Reserve Bank of Australia reproduction guidelines.'
-  },
-  'US Dollars': {
-    title: 'US Prop Money – USD Movie Money Stacks ($1–$100)',
-    description: 'US prop money for film, TV and music videos: USD movie money stacks in $1, $5, $10, $20, $50 and $100 bills. One-sided, 75% scale, marked PROP COPY. From $39 AUD, shipped in Australia.',
-    intro: 'US dollar-style prop bills for heist scenes, music videos and productions set in America. One-sided, 75% scale, with a large PROP COPY marking on every bill.'
-  },
-  Euro: {
-    title: 'Euro Prop Money – €5 to €500 Prop Notes for Film & TV',
-    description: 'Euro prop money for European-set film, TV and photography. One-sided, 75% scale €5–€500 prop notes marked PROP COPY. Stacks from $39 AUD, shipped Australia-wide.',
-    intro: 'Euro prop notes from €5 to €500 with European architecture designs, for productions set anywhere in the eurozone. One-sided, 75% scale and clearly marked PROP COPY.'
-  },
-  'British Pounds': {
-    title: 'UK Prop Money – British Pound Prop Notes (£5–£50)',
-    description: 'UK prop money for British-set film, TV and theatre: £5, £10, £20 and £50 British pound prop notes with a Westminster design. One-sided, 75% scale, marked PROP COPY. From $39 AUD.',
-    intro: 'British pound prop notes with an original Westminster and Big Ben design, for London scenes and UK-set productions. One-sided, 75% scale and clearly marked PROP COPY.'
-  },
-  'Canadian Dollars': {
-    title: 'Canadian Prop Money – CAD Prop Notes ($5–$100)',
-    description: 'Canadian dollar prop money for film and TV. One-sided, 75% scale $5–$100 CAD prop notes with a mountain-lake design, marked PROP COPY. Stacks from $39 AUD, shipped Australia-wide.',
-    intro: 'Canadian dollar prop notes with an original mountain lake and maple leaf design, for productions set in Canada. One-sided, 75% scale and clearly marked PROP COPY.'
-  }
-};
-
 // ---------------------------------------------------------------- types
 export interface Crumb { name: string; path: string }
 export interface PageMeta {
@@ -69,6 +42,7 @@ export interface PageMeta {
   type: 'website' | 'product' | 'article';
   jsonLd: object[];
   noindex?: boolean;
+  keywords?: Pick<PageKeywords, 'primary' | 'secondary' | 'bodyOnly'>;
   // Static, crawlable body content (rendered into the prerendered HTML only)
   body?: { h1: string; html: string };
 }
@@ -76,6 +50,7 @@ export interface PageMeta {
 // ---------------------------------------------------------------- helpers
 export const abs = (path: string) => (path.startsWith('http') ? path : `${SITE_URL}${path}`);
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const kw = (k: PageKeywords) => ({ primary: k.primary, secondary: k.secondary, bodyOnly: k.bodyOnly });
 const withBrand = (t: string) => (t.includes(SITE_NAME) ? t : `${t} | ${SITE_NAME}`);
 export const productImage = (p: Product) => p.image ?? `/products/${p.slug}.svg`;
 const lowestPrice = (p: Product) => Math.min(...p.variants.map((v) => v.price));
@@ -167,10 +142,13 @@ const productMeta = (p: Product): PageMeta => {
     }
   };
   const related = PRODUCTS.filter((x) => x.category === p.category && x.id !== p.id);
+  const defaultVariant = p.variants.find((v) => v.isDefault) ?? p.variants[0];
+  const k = productKeywords(p, defaultVariant.noteCount, lowestPrice(p));
   return {
     path,
-    title: withBrand(p.name.replace(/\s*\([^)]*Staged\)/, '').replace(/\s*-\s*/, ' – ')),
-    description: `${p.shortDescription} One-sided, 75% scale, marked PROP COPY. From $${lowestPrice(p)} AUD, free shipping over $${FREE_SHIPPING_THRESHOLD_AUD}.`.slice(0, 300),
+    title: k.title,
+    description: k.description,
+    keywords: kw(k),
     image: abs(productImage(p)),
     type: 'product',
     jsonLd: graph(
@@ -188,12 +166,12 @@ const productMeta = (p: Product): PageMeta => {
       breadcrumbs(crumbs)
     ),
     body: {
-      h1: p.name,
+      h1: k.h1,
       html: `<p>${esc(p.description)}</p>
 <h2>Features</h2><ul>${p.features.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
 <h2>Pack sizes</h2><ul>${p.variants.map((v) => `<li>${esc(v.name)} – $${v.price} AUD</li>`).join('')}</ul>
 <h2>Specifications</h2><ul>${Object.entries(p.specs).map(([k, v]) => `<li>${esc(k)}: ${esc(String(v))}</li>`).join('')}</ul>
-<p><a href="${categoryPath(p.category)}">More ${esc(p.category)} prop money</a></p>
+<p><a href="${categoryPath(p.category)}">More ${esc(CATEGORY_KEYWORDS[p.category].primary)}</a></p>
 ${related.length ? `<h2>Related prop notes</h2>${productLinks(related)}` : ''}`
     }
   };
@@ -201,42 +179,40 @@ ${related.length ? `<h2>Related prop notes</h2>${productLinks(related)}` : ''}`
 
 const categoryMeta = (category: CurrencyCategory): PageMeta => {
   const path = categoryPath(category);
-  const copy = CATEGORY_COPY[category];
+  const copy = CATEGORY_KEYWORDS[category];
   const products = PRODUCTS.filter((p) => p.category === category);
   return {
     path,
-    title: withBrand(copy.title),
+    title: copy.title,
     description: copy.description,
+    keywords: kw(copy),
     image: abs(productImage(products[0])),
     type: 'website',
     jsonLd: graph(
-      { '@type': 'CollectionPage', '@id': `${abs(path)}#page`, name: copy.title, url: abs(path), description: copy.description, mainEntity: itemList(products) },
+      { '@type': 'CollectionPage', '@id': `${abs(path)}#page`, name: copy.h1, url: abs(path), description: copy.description, mainEntity: itemList(products) },
       breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Shop', path: '/shop' }, { name: category, path }])
     ),
-    body: { h1: copy.title, html: `<p>${esc(copy.intro)}</p>${productLinks(products)}` }
+    body: { h1: copy.h1, html: `<p>${esc(copy.intro)}</p>${productLinks(products)}` }
   };
-};
-
-// Meta titles tuned to the keyword map (docs/keyword-map.md); the on-page post is unchanged.
-const BLOG_SEO_TITLES: Record<string, string> = {
-  'legal-guide-prop-money-australia-rba-compliance': 'Is Prop Money Legal in Australia? RBA Rules & the Crimes (Currency) Act'
 };
 
 const blogPostMeta = (post: BlogPost): PageMeta => {
   const path = `/blog/${post.slug}`;
   const date = isoDate(post.date);
+  const k = BLOG_KEYWORDS[post.slug] ?? { primary: post.title.toLowerCase(), secondary: [], title: post.title, description: post.excerpt.slice(0, 158), h1: post.title };
   return {
     path,
-    title: withBrand(BLOG_SEO_TITLES[post.slug] ?? post.title),
-    description: post.excerpt.slice(0, 300),
+    title: k.title,
+    description: k.description,
+    keywords: kw(k),
     image: abs(DEFAULT_IMAGE),
     type: 'article',
     jsonLd: graph(
       {
         '@type': 'BlogPosting',
         '@id': `${abs(path)}#article`,
-        headline: post.title,
-        description: post.excerpt,
+        headline: k.h1,
+        description: k.description,
         image: abs(DEFAULT_IMAGE),
         ...(date ? { datePublished: date, dateModified: date } : {}),
         author: { '@id': ORG_ID },
@@ -244,65 +220,27 @@ const blogPostMeta = (post: BlogPost): PageMeta => {
         mainEntityOfPage: abs(path),
         articleSection: post.category
       },
-      breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog' }, { name: post.title, path }])
+      breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog' }, { name: k.h1, path }])
     ),
-    body: { h1: post.title, html: post.content.map((para) => `<p>${esc(para)}</p>`).join('\n') }
+    body: { h1: k.h1, html: post.content.map((para) => `<p>${esc(para)}</p>`).join('\n') }
   };
 };
 
-const STATIC_PAGES: Record<string, { title: string; description: string; h1: string }> = {
-  '/': {
-    title: 'Prop Money Australia – Realistic Prop Money for Film & TV',
-    description: 'Prop money Australia-wide for film, TV, theatre and music videos. Realistic-on-camera AUD, USD, EUR, GBP and CAD prop notes: one-sided, 75% scale, marked PROP COPY. Stacks from $39.',
-    h1: 'Prop Money Australia: Realistic Prop Notes for Film, TV & Theatre'
-  },
-  '/shop': {
-    title: 'Prop Money for Sale – Buy Movie Money Online (AUD, USD, EUR, GBP)',
-    description: 'Prop money for sale in Australia: buy movie money stacks in Australian, US, Euro, British and Canadian notes. One-sided, 75% scale, marked PROP COPY. From $39, tracked shipping.',
-    h1: 'Prop Money for Sale'
-  },
-  '/blog': {
-    title: 'Prop Money Guides – Legal Rules, Staging & Lighting Tips',
-    description: 'Guides for filmmakers and prop masters: Australian prop money law, RBA reproduction rules, staging cash scenes and lighting prop notes on camera.',
-    h1: 'Prop Money Guides & Production Tips'
-  },
-  '/about': {
-    title: 'About Us – Australian Film & TV Prop Money Supplier',
-    description: 'About Australia Prop Money: an Australian supplier of one-sided, 75% scale prop money for film, TV, theatre, photography and training.',
-    h1: 'About Australia Prop Money'
-  },
-  '/contact': {
-    title: 'Contact Us – Prop Money Orders & Bulk Production Quotes',
-    description: 'Contact Australia Prop Money for order help, bulk production quotes and invoice payment for film and TV productions.',
-    h1: 'Contact Australia Prop Money'
-  },
-  '/faq': {
-    title: 'Prop Money FAQ – Legality, Shipping, Payment & Sizes',
-    description: 'Prop money FAQ: is prop money illegal in Australia, how it is marked, where to buy prop money, shipping times, payment methods and pack sizes.',
-    h1: 'Prop Money FAQ'
-  },
-  '/compliance': {
-    title: 'RBA-Compliant Prop Money – How Our Notes Meet Australian Law',
-    description: 'RBA-compliant prop money: how our notes follow the Crimes (Currency) Act 1981 and Reserve Bank of Australia reproduction guidelines. One-sided, 75% scale, clearly marked PROP COPY.',
-    h1: 'RBA-Compliant Prop Money'
-  },
-  '/shipping': { title: 'Shipping Policy', description: 'Tracked Australia-wide shipping for prop money orders: $12.95 flat, free over $150, dispatch the same business day before 2pm AEST.', h1: 'Shipping Policy' },
-  '/refund': { title: 'Refund & Return Policy', description: 'Refund and return policy for prop money orders, including damaged items and cancellations before dispatch.', h1: 'Refund & Return Policy' },
-  '/privacy': { title: 'Privacy Policy', description: 'How Australia Prop Money collects, uses and protects your personal information.', h1: 'Privacy Policy' },
-  '/terms': { title: 'Terms & Conditions', description: 'Terms and conditions for buying prop money from Australia Prop Money.', h1: 'Terms & Conditions' }
-};
+const STATIC_PAGES = STATIC_KEYWORDS;
 
 const staticMeta = (path: string): PageMeta => {
   const page = STATIC_PAGES[path];
   const nodes: object[] = [];
   let html = `<p>${esc(page.description)}</p>`;
   if (path === '/') {
-    html += `<h2>Shop by currency</h2><ul>${(Object.keys(CATEGORY_SLUGS) as CurrencyCategory[])
-      .map((c) => `<li><a href="${categoryPath(c)}">${esc(CATEGORY_COPY[c].title)}</a></li>`)
+    html += `<p>Australia Prop Money supplies realistic prop money for film, TV, theatre and music videos: prop notes that read as real cash on camera while staying one-sided, 75% scale and clearly marked PROP COPY.</p>`;
+    html += `<h2>Shop prop money by currency</h2><ul>${(Object.keys(CATEGORY_SLUGS) as CurrencyCategory[])
+      .map((c) => `<li><a href="${categoryPath(c)}">${esc(CATEGORY_KEYWORDS[c].h1)}</a></li>`)
       .join('')}</ul>`;
   }
   if (path === '/shop') {
-    nodes.push({ '@type': 'CollectionPage', name: page.title, url: abs(path), mainEntity: itemList(PRODUCTS) });
+    html += `<p>If you are looking for fake money for movies, or searching for fake money for sale for a shoot, prop money is what productions use: notes that read as cash on camera but are one-sided, 75% scale and marked PROP COPY. You can buy fake money props here in every major currency, from $39 a stack.</p>`;
+    nodes.push({ '@type': 'CollectionPage', name: page.h1, url: abs(path), mainEntity: itemList(PRODUCTS) });
     html += productLinks(PRODUCTS);
   }
   if (path === '/blog') {
@@ -324,8 +262,9 @@ const staticMeta = (path: string): PageMeta => {
   if (path !== '/') nodes.push(breadcrumbs([{ name: 'Home', path: '/' }, { name: page.h1, path }]));
   return {
     path,
-    title: withBrand(page.title),
+    title: page.title,
     description: page.description,
+    keywords: kw(page),
     image: abs(DEFAULT_IMAGE),
     type: 'website',
     jsonLd: graph(...nodes),

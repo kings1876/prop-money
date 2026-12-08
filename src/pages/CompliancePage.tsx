@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ShieldAlert, CheckCircle, Scale, FileText, ArrowLeft, ArrowRight, Truck } from 'lucide-react';
+import { STATIC_KEYWORDS } from '../data/keywords';
 
 export const CompliancePage: React.FC = () => {
   useEffect(() => {
@@ -26,7 +27,7 @@ export const CompliancePage: React.FC = () => {
           </div>
 
           <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight">
-            Reserve Bank of Australia & Prop Money Reproduction Guidelines
+            {STATIC_KEYWORDS['/compliance'].h1}
           </h1>
 
           <p className="text-sm sm:text-base text-slate-300 leading-relaxed">

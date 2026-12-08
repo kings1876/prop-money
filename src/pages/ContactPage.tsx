@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Mail, Phone, MapPin, Clock, Send, CheckCircle2, ShieldCheck, MessageSquare } from 'lucide-react';
+import { STATIC_KEYWORDS } from '../data/keywords';
 
 export const ContactPage: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -68,7 +69,7 @@ export const ContactPage: React.FC = () => {
             Australian Customer & Studio Support
           </span>
           <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight mt-1 mb-3">
-            Contact Australia Prop Money
+            {STATIC_KEYWORDS['/contact'].h1}
           </h1>
           <p className="text-sm text-slate-300 leading-relaxed">
             Have questions about an urgent shoot deadline, bulk studio bundles, or Reserve Bank compliance? Our production coordinators are on standby.

@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { BLOG_POSTS } from '../data/blog';
 import { ArrowRight, Clock, User, Calendar, BookOpen } from 'lucide-react';
+import { STATIC_KEYWORDS } from '../data/keywords';
 
 export const BlogPage: React.FC = () => {
   useEffect(() => {
@@ -25,7 +26,7 @@ export const BlogPage: React.FC = () => {
             Production & Filmmaking Journal
           </span>
           <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mt-1 mb-3">
-            Australian Prop Money Guides & Legal Insights
+            {STATIC_KEYWORDS['/blog'].h1}
           </h1>
           <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
             Essential knowledge for cinematographers, art department coordinators, and directors staging money scenes across Australia.

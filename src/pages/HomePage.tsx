@@ -57,8 +57,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onAddToCart, onQuickView }) 
   const [currentSlide, setCurrentSlide] = useState(0);
   const heroSlides = [
     {
-      title: "PREMIUM THEATRICAL PROP MONEY",
-      highlight: "RANGE IN AUSTRALIA",
+      title: "PROP MONEY AUSTRALIA",
+      highlight: "FOR FILM, TV & THEATRE",
       tagline: "AUSTRALIA'S #1 PROP MONEY SPECIALISTS • 4.9/5 ON TRUSTPILOT",
       description: "From $39 AUD single stacks to 1,000-note studio lots — one-sided, 75% scale polymer-feel notes with large PROP COPY markings, 24hr dispatch.",
       stagedSample: "$10,000 AUD",
@@ -382,12 +382,18 @@ export const HomePage: React.FC<HomePageProps> = ({ onAddToCart, onQuickView }) 
             </div>
 
             {/* Giant Bold Headline with Gradient Accent */}
-            <h1 className="text-4xl font-black uppercase leading-[1.08] tracking-tight text-white sm:text-6xl lg:text-7xl">
-              {heroSlides[currentSlide].title}{' '}
-              <span className="bg-gradient-to-r from-amber-400 via-[#C87D55] to-[#8C4A2F] bg-clip-text text-transparent">
-                {heroSlides[currentSlide].highlight}
-              </span>
-            </h1>
+            {/* One H1 only: the keyword headline (slide 1). Other slides render the same style as <p>. */}
+            {(() => {
+              const Heading = currentSlide === 0 ? 'h1' : 'p';
+              return (
+                <Heading className="text-4xl font-black uppercase leading-[1.08] tracking-tight text-white sm:text-6xl lg:text-7xl">
+                  {heroSlides[currentSlide].title}{' '}
+                  <span className="bg-gradient-to-r from-amber-400 via-[#C87D55] to-[#8C4A2F] bg-clip-text text-transparent">
+                    {heroSlides[currentSlide].highlight}
+                  </span>
+                </Heading>
+              );
+            })()}
 
             {/* Subheading / Narrative */}
             <p className="mx-auto max-w-2xl text-base leading-relaxed text-stone-200 sm:text-lg">

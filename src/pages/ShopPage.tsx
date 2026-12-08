@@ -5,6 +5,7 @@ import { PRODUCTS, CATEGORIES } from '../data/products';
 import { Product, ProductVariant, CurrencyCategory } from '../types';
 import { ProductCard } from '../components/ProductCard';
 import { SlidersHorizontal, Search, X, Globe, Sparkles, Filter } from 'lucide-react';
+import { STATIC_KEYWORDS, CATEGORY_KEYWORDS } from '../data/keywords';
 
 interface ShopPageProps {
   onQuickView: (product: Product) => void;
@@ -132,7 +133,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
               <span>International Film & TV Currency Catalog</span>
             </div>
             <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-              {categoryParam === 'All Currencies' ? 'Global Prop Money Collection' : `${categoryParam} Prop Banknotes`}
+              {categoryParam === 'All Currencies' ? STATIC_KEYWORDS['/shop'].h1 : CATEGORY_KEYWORDS[categoryParam as keyof typeof CATEGORY_KEYWORDS]?.h1 ?? `${categoryParam} Prop Money`}
             </h1>
             <p className="mt-1 text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
               Choose your production currency below. Every note is one-sided, 75% scale and marked <strong>"PROP COPY"</strong>. Stacks from <strong>$39 AUD</strong>, with free tracked shipping over $150.

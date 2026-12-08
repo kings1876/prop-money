@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ShieldCheck, Award, Film, Truck, Users, CheckCircle2 } from 'lucide-react';
+import { STATIC_KEYWORDS } from '../data/keywords';
 
 export const AboutPage: React.FC = () => {
   useEffect(() => {
@@ -24,7 +25,7 @@ export const AboutPage: React.FC = () => {
             Established 17 May 2018 · Australia
           </span>
           <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
-            Crafting Australia’s Most Realistic & Compliant Prop Currency
+            {STATIC_KEYWORDS['/about'].h1}
           </h1>
           <p className="text-base text-slate-300 leading-relaxed">
             Founded in Australia to provide local art departments, indie filmmakers, theatre companies, and security trainers with authentic, compliant polymer prop money delivered fast nationwide.

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronDown, ShieldCheck, HelpCircle } from 'lucide-react';
 import { FAQS } from '../data/faqs';
+import { STATIC_KEYWORDS } from '../data/keywords';
 
 export const FaqPage: React.FC = () => {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
@@ -29,7 +30,7 @@ export const FaqPage: React.FC = () => {
             Customer & Prop Master Knowledge Base
           </span>
           <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Frequently Asked Questions
+            {STATIC_KEYWORDS['/faq'].h1}
           </h1>
           <p className="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto">
             Everything you need to know about purchasing, using, and legally handling Australian prop currency.
