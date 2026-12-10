@@ -9,7 +9,7 @@ import { SHIPPING_FLAT_AUD } from './pricing';
 import { parseInline, wordCount, headingId, blogImage, blogOgImage, BLOG_IMAGE_WIDTH, BLOG_IMAGE_HEIGHT } from './blog';
 
 // Change this one value when the custom domain goes live.
-export const SITE_URL = 'https://prop-money.vercel.app';
+export const SITE_URL = 'https://australianprops.com';
 export const SITE_NAME = 'Australia Prop Money';
 const DEFAULT_IMAGE = '/products/photos/100-aud-prop-stack-10000.webp';
 

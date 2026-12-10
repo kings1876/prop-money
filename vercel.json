@@ -4,6 +4,8 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
+    { "source": "/:path*", "has": [{ "type": "host", "value": "www.australianprops.com" }], "destination": "https://australianprops.com/:path*", "permanent": true },
+    { "source": "/:path*", "has": [{ "type": "host", "value": "prop-money.vercel.app" }], "destination": "https://australianprops.com/:path*", "permanent": true },
     { "source": "/legal-compliance", "destination": "/compliance", "permanent": true }
   ],
   "rewrites": [
