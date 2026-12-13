@@ -153,7 +153,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
               <div className="flex items-start gap-2.5">
                 <Truck className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                 <span>
-                  <strong>Tracked Delivery:</strong> Ships nationwide across Australia. Free on orders over $150.
+                  <strong>Tracked Delivery:</strong> Ships nationwide across Australia. Free on every order (minimum order $250).
                 </span>
               </div>
             </div>
@@ -211,7 +211,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                     ${currentPrice} <span className="text-sm font-sans font-normal text-slate-400">AUD</span>
                   </span>
                   <span className="text-xs text-emerald-400 font-semibold px-2 py-0.5 rounded bg-emerald-950/60 border border-emerald-800/40">
-                    Free Shipping Over $150
+                    Min Order $250 · Free Shipping
                   </span>
                   <span className="text-xs text-amber-300 font-medium px-2 py-0.5 rounded bg-amber-950/40 border border-amber-800/40">
                     GST included

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { CartItem } from '../types';
 import { X, Trash2, Plus, Minus, ArrowRight, ShieldCheck, ShoppingBag } from 'lucide-react';
 import { ProductImage } from './ProductImage';
-import { itemPrice as getItemPrice, cartSubtotal, shippingFor, formatAud, FREE_SHIPPING_THRESHOLD_AUD } from '../lib/pricing';
+import { itemPrice as getItemPrice, cartSubtotal, shippingFor, formatAud, MIN_ORDER_AUD, meetsMinimum } from '../lib/pricing';
 
 interface CartDrawerProps {
   isOpen: boolean;
@@ -25,7 +25,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   const subtotal = cartSubtotal(items);
   const shipping = shippingFor(subtotal);
   const total = subtotal + shipping;
-  const toFreeShipping = FREE_SHIPPING_THRESHOLD_AUD - subtotal;
+  const toMinimum = MIN_ORDER_AUD - subtotal;
+  const canCheckout = meetsMinimum(subtotal);
 
   return (
     <div className="fixed inset-0 z-50 overflow-hidden">
@@ -57,13 +58,13 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             </button>
           </div>
 
-          {/* Free Shipping Progress Banner */}
-          <div className="bg-emerald-950/40 border-b border-emerald-800/30 px-5 py-2.5 text-xs text-emerald-300 flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          {/* Minimum order progress banner */}
+          <div className={`border-b px-5 py-2.5 text-xs flex items-center gap-2 ${canCheckout ? 'bg-emerald-950/40 border-emerald-800/30 text-emerald-300' : 'bg-amber-950/40 border-amber-800/30 text-amber-200'}`}>
+            <span className={`w-2 h-2 rounded-full ${canCheckout ? 'bg-emerald-400' : 'bg-amber-400'}`} />
             <span className="font-medium">
-              {toFreeShipping > 0
-                ? `Add ${formatAud(toFreeShipping)} more for free tracked shipping`
-                : 'Free tracked shipping unlocked'}
+              {canCheckout
+                ? 'Minimum order reached · free tracked shipping'
+                : `Minimum order is ${formatAud(MIN_ORDER_AUD)}. Add ${formatAud(toMinimum)} more to check out`}
             </span>
           </div>
 
@@ -189,15 +190,25 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 </div>
               </div>
 
-              {/* Checkout Link Button */}
-              <Link
-                to="/checkout"
-                onClick={onClose}
-                className="w-full py-3.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm transition-colors shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <span>Proceed to Checkout</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+              {/* Checkout Link Button (only once the minimum order is met) */}
+              {canCheckout ? (
+                <Link
+                  to="/checkout"
+                  onClick={onClose}
+                  className="w-full py-3.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm transition-colors shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <span>Proceed to Checkout</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  disabled
+                  className="w-full py-3.5 rounded-lg bg-slate-700 text-slate-300 font-bold text-sm flex items-center justify-center gap-2 cursor-not-allowed"
+                >
+                  Minimum order {formatAud(MIN_ORDER_AUD)} · add {formatAud(toMinimum)}
+                </button>
+              )}
 
               <div className="flex items-center justify-center gap-2 text-[11px] text-slate-400">
                 <ShieldCheck className="w-3.5 h-3.5 text-slate-400" />

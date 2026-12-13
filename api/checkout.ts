@@ -1,7 +1,7 @@
 import process from 'node:process';
 import Stripe from 'stripe';
 import { PRODUCTS } from '../src/data/products.js';
-import { shippingFor } from '../src/lib/pricing.js';
+import { shippingFor, meetsMinimum, MIN_ORDER_AUD } from '../src/lib/pricing.js';
 
 // POST /api/checkout — creates a Stripe Checkout Session for the cart.
 // Prices are always looked up server-side from the catalogue; the client only
@@ -66,6 +66,10 @@ export async function POST(request: Request) {
         }
       }
     });
+  }
+
+  if (!meetsMinimum(subtotal)) {
+    return json(400, { error: `The minimum order is $${MIN_ORDER_AUD} AUD before shipping.` });
   }
 
   const c = body.customer;

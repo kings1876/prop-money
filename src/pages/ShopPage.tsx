@@ -137,7 +137,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
               {categoryParam === 'All Currencies' ? STATIC_KEYWORDS['/shop'].h1 : CATEGORY_KEYWORDS[categoryParam as keyof typeof CATEGORY_KEYWORDS]?.h1 ?? `${categoryParam} Prop Money`}
             </h1>
             <p className="mt-1 text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
-              Choose your production currency below. Every note is one-sided, 75% scale and marked <strong>"PROP COPY"</strong>. Stacks from <strong>$39 AUD</strong>, with free tracked shipping over $150.
+              Choose your production currency below. Every note is one-sided, 75% scale and marked <strong>"PROP COPY"</strong>. Stacks from <strong>$39 AUD</strong>. Minimum order <strong>$250</strong>, with free tracked shipping.
             </p>
             <p className="mt-2 text-xs text-slate-400">
               Guides:{' '}
@@ -295,7 +295,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
             {searchParam && ` matching "${searchParam}"`}
           </span>
           <span className="text-emerald-400 font-semibold hidden sm:inline">
-            Free tracked shipping on orders over $150
+            Minimum order $250 · free tracked shipping
           </span>
         </div>
 

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { CartItem } from '../types';
 import { ProductImage } from '../components/ProductImage';
-import { itemPrice as getItemPrice, cartSubtotal, shippingFor, formatAud } from '../lib/pricing';
+import { itemPrice as getItemPrice, cartSubtotal, shippingFor, formatAud, MIN_ORDER_AUD, meetsMinimum } from '../lib/pricing';
 import { sendLead, ORDERS_EMAIL } from '../lib/leads';
 import { 
   Check, AlertCircle, ArrowLeft, ArrowRight, Send, Truck, Lock, ShoppingBag, CreditCard
@@ -104,6 +104,10 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormError(null);
+    if (!meetsMinimum(subtotal)) {
+      setFormError(`The minimum order is ${formatAud(MIN_ORDER_AUD)} before shipping. Add ${formatAud(MIN_ORDER_AUD - subtotal)} more to your order.`);
+      return;
+    }
     if (!formData.agreeCompliance) {
       setFormError('Please tick the compliance confirmation below confirming these prop notes will be used strictly for film, television, theatre, or authorized training.');
       return;
@@ -394,11 +398,18 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
                 </div>
               )}
 
+              {!meetsMinimum(subtotal) && (
+                <p className="rounded-lg border border-amber-500/30 bg-amber-950/40 px-4 py-3 text-xs text-amber-200">
+                  The minimum order is {formatAud(MIN_ORDER_AUD)} before shipping. Add {formatAud(MIN_ORDER_AUD - subtotal)} more to place your order.{' '}
+                  <Link to="/shop" className="font-semibold underline underline-offset-2">Continue shopping</Link>
+                </p>
+              )}
+
               {/* Submit Button */}
               <div className="flex items-center justify-end gap-3 pt-2">
                 <button
                   type="submit"
-                  disabled={submitting}
+                  disabled={submitting || !meetsMinimum(subtotal)}
                   className="w-full py-4 rounded-xl bg-amber-400 hover:bg-amber-300 disabled:opacity-50 text-slate-950 font-bold text-sm shadow-xl shadow-amber-500/10 flex items-center justify-center gap-2 cursor-pointer transition-colors"
                 >
                   {submitting ? (

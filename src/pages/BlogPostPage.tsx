@@ -111,7 +111,7 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({ onAddToCart }) => {
               <h3 className="font-display text-lg font-bold text-white flex items-center gap-2">
                 <ShoppingBag className="w-5 h-5 text-amber-400" /> {block.heading}
               </h3>
-              <span className="text-xs text-slate-400">From $39 a stack · free shipping over $150</span>
+              <span className="text-xs text-slate-400">From $39 a stack · minimum order $250 · free shipping</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {products.map((p) => (

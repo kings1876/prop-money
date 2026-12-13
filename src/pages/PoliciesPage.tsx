@@ -94,7 +94,7 @@ export const PoliciesPage: React.FC<PoliciesPageProps> = ({ policyType }) => {
               
               <h2 className="font-bold text-white text-base pt-2">1. Free Nationwide Express Shipping</h2>
               <p>
-                Every order placed on Australia Prop Money qualifies for complimentary <strong>Australia Post Express Post</strong> shipping with full online tracking and SMS milestone alerts.
+                Every order placed on Australia Prop Money qualifies for complimentary <strong>Australia Post Express Post</strong> shipping with full online tracking and SMS milestone alerts. The minimum order is <strong>$250 AUD</strong> before shipping.
               </p>
 
               <h2 className="font-bold text-white text-base pt-2">2. Same-Day Dispatch Cutoff</h2>

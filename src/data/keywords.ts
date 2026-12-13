@@ -76,7 +76,7 @@ export const STATIC_KEYWORDS: Record<string, PageKeywords> = {
     primary: 'prop money shipping australia',
     secondary: ['prop money delivery', 'tracked shipping', 'same day dispatch'],
     title: 'Prop Money Shipping Australia | Tracked Delivery Times',
-    description: 'Prop money shipping across Australia: tracked delivery for $12.95, free over $150, same-day dispatch before 2pm AEST and 1 to 4 business days in transit.',
+    description: 'Prop money shipping across Australia: free tracked delivery on every order (minimum order $250), same-day dispatch before 2pm AEST, 1 to 4 days in transit.',
     h1: 'Prop Money Shipping Across Australia'
   },
   '/refund': {
@@ -207,7 +207,7 @@ export const productKeywords = (p: Product, defaultNotes: number, fromPrice: num
   const base = `${titleCase} for film, TV and photo shoots: ${defaultNotes.toLocaleString('en-AU')} one-sided, 75% scale notes in ${colour}, marked PROP COPY. From $${fromPrice} AUD`;
   let description = `${base}, shipped Australia-wide.`;
   if (description.length > 158) description = `${base}.`;
-  if (description.length < 120) description = `${base}. Free shipping over $150.`;
+  if (description.length < 120) description = `${base}. Min order $250, ships free.`;
   return { primary, secondary: secondary[p.currency] ?? [], title, description, h1: p.name };
 };
 

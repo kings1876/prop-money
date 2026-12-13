@@ -157,7 +157,7 @@ const llms = `# ${SITE_NAME}
 > Australian online store selling prop money for film, TV, theatre, music videos, photography and training. Every note is printed on one side only at 75% of genuine size with a large red "PROP COPY" marking, following Reserve Bank of Australia reproduction guidelines and the Crimes (Currency) Act 1981. Prop money is not legal tender.
 
 - Prices are per stack of notes, not a share of face value: 100-note stacks from $39 AUD.
-- Shipping: tracked Australia-wide, $12.95 flat, free over $150.
+- Minimum order: $250 AUD before shipping. Every order ships free with tracking, Australia-wide.
 - Payment: card (Stripe) or production invoice (EFT).
 
 ## Shop by currency
@@ -250,7 +250,7 @@ writeJson('.well-known/agent-skills/index.json', {
   ]
 });
 
-const commerce = { ordering: 'human checkout or quote request', payment: ['card', 'invoice-eft'], currency: 'AUD', minimumOrder: '$39 AUD (one 100-note stack)', freeShipping: 'orders over $150 AUD', ships: 'Australia' };
+const commerce = { ordering: 'human checkout or quote request', payment: ['card', 'invoice-eft'], currency: 'AUD', minimumOrder: '$250 AUD before shipping', freeShipping: 'every order', ships: 'Australia' };
 const legal = { ageRestriction: 'none', productType: 'prop money (not legal tender)', compliance: 'One-sided, 75% scale, marked PROP COPY - NOT LEGAL TENDER; Crimes (Currency) Act 1981' };
 
 writeJson('.well-known/mcp/server-card.json', {
@@ -315,7 +315,7 @@ writeJson('.well-known/acp.json', {
   api_base_url: SITE_URL,
   homepage: SITE_URL,
   transports: ['https'],
-  capabilities: { services: ['product-catalog', 'quotes', 'blog', 'faq'], ordering: 'human-checkout', payment_methods: commerce.payment, currency: 'AUD', free_shipping_threshold_aud: 150 },
+  capabilities: { services: ['product-catalog', 'quotes', 'blog', 'faq'], ordering: 'human-checkout', payment_methods: commerce.payment, currency: 'AUD', minimum_order_aud: 250, free_shipping: true },
   contact: { email: ORDERS_EMAIL, url: abs('/contact') },
   legal: { age_restriction: 'none', region: 'AU', ships_to: 'Australia', product_type: legal.productType, compliance: legal.compliance }
 });

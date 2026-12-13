@@ -3,6 +3,10 @@ import { CartItem } from '../types';
 // Store-wide shipping rule (AUD). Shared by the cart, checkout and /api/checkout.
 export const SHIPPING_FLAT_AUD = 12.95;
 export const FREE_SHIPPING_THRESHOLD_AUD = 150;
+// Minimum order, on the subtotal before shipping. Enforced in the cart, checkout and /api/checkout.
+// It is above the free-shipping threshold, so every order that meets it ships free.
+export const MIN_ORDER_AUD = 250;
+export const meetsMinimum = (subtotal: number) => subtotal >= MIN_ORDER_AUD;
 
 export const itemPrice = (item: CartItem) => item.selectedVariant?.price ?? item.product.price;
 

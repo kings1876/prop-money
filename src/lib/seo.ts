@@ -5,7 +5,6 @@ import { BLOG_POSTS, CATEGORY_GUIDES } from '../data/blog';
 import { FAQS, HOME_FAQS } from '../data/faqs';
 import { STATIC_KEYWORDS, CATEGORY_KEYWORDS, BLOG_KEYWORDS, SHOP_INTRO, productKeywords, PageKeywords } from '../data/keywords';
 import { CurrencyCategory, Product, BlogPost } from '../types';
-import { SHIPPING_FLAT_AUD } from './pricing';
 import { parseInline, wordCount, headingId, blogImage, blogOgImage, BLOG_IMAGE_WIDTH, BLOG_IMAGE_HEIGHT } from './blog';
 
 // Change this one value when the custom domain goes live.
@@ -144,7 +143,7 @@ const productMeta = (p: Product): PageMeta => {
     seller: { '@id': ORG_ID },
     shippingDetails: {
       '@type': 'OfferShippingDetails',
-      shippingRate: { '@type': 'MonetaryAmount', value: SHIPPING_FLAT_AUD.toFixed(2), currency: 'AUD' },
+      shippingRate: { '@type': 'MonetaryAmount', value: '0.00', currency: 'AUD' },
       shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'AU' },
       deliveryTime: {
         '@type': 'ShippingDeliveryTime',

@@ -168,14 +168,14 @@ export const BLOG_POSTS: BlogPost[] = [
       ] },
       { type: 'p', text: `Our notes are built to that list: 75% scale, one-sided, marked PROP COPY, matte, and strapped 100 to a band. Browse every denomination in the [prop money shop](/shop).` },
       { type: 'h2', text: 'How much should prop money cost?' },
-      { type: 'p', text: `Prop money is priced per pack, and the price per note drops as you buy more. Every denomination uses the same rates:` },
+      { type: 'p', text: `Prop money is priced per pack, and the price per note drops as you buy more. Every denomination uses the same rates, and the minimum order is $250 before shipping:` },
       { type: 'ul', items: [
         'Single stack, 100 notes: $39 (39c a note)',
         'Double stack, 200 notes: $69',
-        '5x pack, 500 notes: $149, which also clears the $150 free-shipping threshold once you add any other stack',
+        '5x pack, 500 notes: $149',
         '10x brick, 1,000 notes: $249 (about 25c a note)'
       ] },
-      { type: 'p', text: `For a short film with one counting scene, a single or double stack is usually enough. A feature with a heist or briefcase scene is better served by a 5x pack or a 10x brick in one denomination. Shipping is a flat $12.95, and free on orders over $150.` },
+      { type: 'p', text: `With a $250 minimum, the best-value way to buy is in bulk: a 10x brick in your hero denomination plus a few single stacks of smaller notes covers most short films, with spares for reshoots. A feature with a heist or briefcase scene usually adds a second brick. Every order ships free with tracking.` },
       { type: 'img', src: 'indie-film-props-budget-film-reels', alt: 'Film reels and loose film strips on a white table, a reminder that indie film props need to fit the budget', caption: 'Spend the prop budget where the camera looks.' },
       { type: 'h2', text: 'Prop money cheap vs cheap-looking' },
       { type: 'p', text: `"Prop money cheap" should mean a low price per note, not notes that look like toys. Play money from a toy shop is the wrong size and colour, and it reads as fake from across the room. Home-printed copies are worse: they look flat on camera and can put you on the wrong side of the law. Our [legal guide](/blog/legal-guide-prop-money-australia-rba-compliance) explains why.` },
@@ -188,7 +188,7 @@ export const BLOG_POSTS: BlogPost[] = [
         'Reuse cash across scenes by re-banding and re-stacking between set-ups.',
         'Mix in a few lower-denomination stacks for realism in everyday scenes.',
         'Photograph your layouts so you never need extra notes for continuity.',
-        'Order once, in one shipment, to clear the $150 free-shipping threshold.',
+        'Order everything in one shipment: the $250 minimum includes free tracked shipping, so a single bulk order costs less than several small ones.',
         'Store notes flat in a closed case so they last for the next production.'
       ] },
       { type: 'img', src: 'theatre-prop-money-stage-set', alt: 'Theatre stage set with chairs and a table under blue spotlights, where theatre stage props like prop money must read from the back row', caption: 'On stage, prop money only has to read from the audience.' },
@@ -202,7 +202,7 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
     faqs: [
       { q: 'What is the cheapest way to fill a briefcase with prop money?', a: 'The cheapest way to fill a briefcase is to place a riser or foam block inside and cover it with a single layer of full-print stacks. The camera sees a full case, but you only buy the notes on show, often 20 to 30 stacks instead of 100.' },
-      { q: 'Do you offer bulk discounts on prop money?', a: 'Yes. The price per note drops with pack size, from 39c in a single stack to about 25c in a 1,000-note brick, and orders over $150 ship free. For larger orders, request a free quote and we will price the whole production.' },
+      { q: 'Do you offer bulk discounts on prop money?', a: 'Yes. The price per note drops with pack size, from 39c in a single stack to about 25c in a 1,000-note brick. The minimum order is $250 and every order ships free. For larger orders, request a free quote and we will price the whole production.' },
       { q: 'Can prop money be reused on another production?', a: 'Yes. Kept flat in a closed case, prop notes can be re-banded and reused across many shoots. Replace any notes that get creased, wet or torn so they do not stand out on camera.' },
       { q: 'How long does prop money take to arrive?', a: 'Orders placed before 2:00 PM AEST on business days are dispatched the same day. Metro areas usually receive them in 1 to 2 business days, and regional areas and WA/NT in 2 to 4.' }
     ]
@@ -259,11 +259,11 @@ export const BLOG_POSTS: BlogPost[] = [
       { type: 'p', text: `A typical till-training kit uses the four Australian denominations:` },
       { type: 'ul', items: [
         '[$10 AUD prop notes](/product/10-aud-prop-stack-1000), double stack (200 notes): $69',
-        '[$20 AUD prop notes](/product/20-aud-prop-stack-2000), single stack (100 notes): $39',
-        '[$50 AUD prop notes](/product/50-aud-prop-stack-5000), single stack (100 notes): $39',
-        '$100 AUD prop notes, single stack (100 notes): $39'
+        '[$20 AUD prop notes](/product/20-aud-prop-stack-2000), double stack (200 notes): $69',
+        '[$50 AUD prop notes](/product/50-aud-prop-stack-5000), double stack (200 notes): $69',
+        '$100 AUD prop notes, double stack (200 notes): $69'
       ] },
-      { type: 'p', text: `That is 500 notes, enough for a class of ten to run floats and transactions, for $186 with free shipping. Larger academies usually order 5x packs per denomination. Organisations can pay by card or request an invoice at checkout.` },
+      { type: 'p', text: `That is 800 notes, enough for a class of ten to run floats and transactions, for $276 with free shipping, just over the $250 minimum order. Larger academies usually order 5x packs per denomination. Organisations can pay by card or request an invoice at checkout.` },
       { type: 'products', heading: 'Australian notes for training kits', slugs: ['10-aud-prop-stack-1000', '20-aud-prop-stack-2000', '50-aud-prop-stack-5000'] },
       { type: 'p', text: `Using prop money outside a classroom, for example in a filmed training video? Read our guide to [whether prop money is legal in Australia](/blog/legal-guide-prop-money-australia-rba-compliance) first.` },
       { type: 'quote', heading: 'Training organisation? Get a free quote for class sets', text: 'Tell us how many trainees, which denominations and how often you run courses. We will quote class sets and repeat orders, with invoices for schools, registered training organisations and businesses.' }

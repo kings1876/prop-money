@@ -34,7 +34,7 @@ export const TawkChatWidget: React.FC = () => {
       const lower = text.toLowerCase();
 
       if (lower.includes('shipping') || lower.includes('fast') || lower.includes('delivery')) {
-        botReply = "Tracked shipping is $12.95 AUD, free on orders over $150. Sydney, Melbourne & Brisbane metro typically arrive in 1-2 business days. Regional WA and NT take 2-4 business days.";
+        botReply = "Every order ships free with tracking (minimum order $250 AUD). Sydney, Melbourne & Brisbane metro typically arrive in 1-2 business days. Regional WA and NT take 2-4 business days.";
       } else if (lower.includes('legal') || lower.includes('rba') || lower.includes('crimes')) {
         botReply = "Yes, 100% compliant! All our props comply with the Crimes (Currency) Act 1981 and RBA rules. Every note is one-sided, 75% scale, and printed with large 'PROP COPY / NOT LEGAL TENDER' markings.";
       } else if (lower.includes('pay') || lower.includes('card') || lower.includes('invoice')) {

@@ -534,7 +534,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onAddToCart, onQuickView }) 
               Featured Prop Money Collections
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-stone-400 sm:text-base">
-              Hand-picked studio packs in stock now — every price GST inclusive, stacks from $39 AUD, free tracked shipping over $150.
+              Hand-picked studio packs in stock now — every price GST inclusive, stacks from $39 AUD, minimum order $250 with free tracked shipping.
             </p>
           </div>
 

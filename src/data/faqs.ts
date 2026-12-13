@@ -6,7 +6,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'How fast is nationwide delivery across Australia?',
-    a: 'Tracked shipping is $12.95 AUD, free on orders over $150. Orders placed before 2:00 PM AEST on business days are dispatched on the same day from our Sydney or Melbourne facilities. Metro areas (Sydney, Melbourne, Brisbane, Canberra, Adelaide) typically arrive in 1 to 2 business days. Regional areas and WA/NT take 2 to 4 business days.'
+    a: 'Every order ships free with tracking. The minimum order is $250 AUD before shipping. Orders placed before 2:00 PM AEST on business days are dispatched on the same day from our Sydney or Melbourne facilities. Metro areas (Sydney, Melbourne, Brisbane, Canberra, Adelaide) typically arrive in 1 to 2 business days. Regional areas and WA/NT take 2 to 4 business days.'
   },
   {
     q: 'What payment methods do you accept?',
@@ -46,7 +46,7 @@ export const HOME_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "How is prop money priced?",
-    a: "Prices are based on the number of notes, not the denomination printed on them. A 100-note stack is $39 AUD whether it shows $5 or $100 notes, and larger packs get a lower per-note rate. Shipping is $12.95 AUD tracked, free on orders over $150."
+    a: "Prices are based on the number of notes, not the denomination printed on them. A 100-note stack is $39 AUD whether it shows $5 or $100 notes, and larger packs get a lower per-note rate. The minimum order is $250 AUD, and every order ships free with tracking."
   },
   {
     q: "Why are the notes one-sided and smaller than real money?",

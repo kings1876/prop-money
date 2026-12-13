@@ -36,7 +36,7 @@ export const Footer: React.FC = () => {
             </div>
             <div>
               <h3 className="font-bold text-white text-xs font-mono uppercase">Secure Card Checkout</h3>
-              <p className="text-[11px] text-stone-400">Stacks from $39 AUD · Free shipping over $150</p>
+              <p className="text-[11px] text-stone-400">Minimum order $250 · Free tracked shipping</p>
             </div>
           </div>
 
