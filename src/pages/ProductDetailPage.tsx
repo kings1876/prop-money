@@ -4,7 +4,7 @@ import { PRODUCTS } from '../data/products';
 import { Product, ProductVariant } from '../types';
 import { ProductImage } from '../components/ProductImage';
 import { 
-  ShieldCheck, Truck, Sparkles, Plus, Minus, ArrowRight, 
+  ShieldCheck, Truck, Plus, Minus, ArrowRight, 
   ArrowLeft, Check, AlertCircle, Share2, Layers, CheckCircle2 
 } from 'lucide-react';
 import { ProductCard } from '../components/ProductCard';
@@ -268,26 +268,6 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                 {product.description}
               </p>
 
-              {/* SEO Target Keywords & Production Search Tags */}
-              {product.seoKeywords && product.seoKeywords.length > 0 && (
-                <div className="space-y-2 pt-1">
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-300 uppercase tracking-wider">
-                    <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                    <span>SEO Target Keywords & Search Tags:</span>
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {product.seoKeywords.map((kw, i) => (
-                      <Link
-                        key={i}
-                        to={`/shop?q=${encodeURIComponent(kw)}`}
-                        className="px-2.5 py-1 rounded-md bg-[#121B38] hover:bg-amber-400 hover:text-slate-950 text-slate-300 text-[11px] font-medium transition-colors border border-slate-700/80"
-                      >
-                        #{kw}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              )}
             </div>
 
             {/* Quantity Selector & Action CTAs */}
