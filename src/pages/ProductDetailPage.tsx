@@ -8,6 +8,7 @@ import {
   ArrowLeft, Check, AlertCircle, Share2, Layers, CheckCircle2 
 } from 'lucide-react';
 import { ProductCard } from '../components/ProductCard';
+import { ProductInfoTabs } from '../components/ProductInfoTabs';
 import { categoryPath } from '../lib/seo';
 
 interface ProductDetailPageProps {
@@ -267,45 +268,6 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                 {product.description}
               </p>
 
-              {/* Production Features */}
-              <div className="space-y-2 pt-2">
-                <h2 className="text-xs font-bold text-white uppercase tracking-wider">
-                  Features & On-Set Capabilities
-                </h2>
-                <ul className="space-y-1.5 text-xs text-slate-300">
-                  {product.features.map((feat, idx) => (
-                    <li key={idx} className="flex items-start gap-2">
-                      <span className="text-amber-400 font-bold shrink-0">✓</span>
-                      <span>{feat}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Technical Specifications Table */}
-              <div className="bg-[#121B38] border border-slate-800 rounded-xl p-4 text-xs text-slate-300 space-y-2">
-                <div className="flex justify-between pb-1.5 border-b border-slate-700/80">
-                  <span className="text-slate-400">Dimensions:</span>
-                  <span className="text-white font-medium">{product.specs.dimensions}</span>
-                </div>
-                <div className="flex justify-between pb-1.5 border-b border-slate-700/80">
-                  <span className="text-slate-400">Substrate Material:</span>
-                  <span className="text-white font-medium">{product.specs.material}</span>
-                </div>
-                <div className="flex justify-between pb-1.5 border-b border-slate-700/80">
-                  <span className="text-slate-400">Print Finish:</span>
-                  <span className="text-white font-medium">{product.specs.printType}</span>
-                </div>
-                <div className="flex justify-between pb-1.5 border-b border-slate-700/80">
-                  <span className="text-slate-400">Legal Markings:</span>
-                  <span className="text-white font-medium">{product.specs.legalMarkings}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-slate-400">Currency Strap:</span>
-                  <span className="text-white font-medium">{product.specs.strapType}</span>
-                </div>
-              </div>
-
               {/* SEO Target Keywords & Production Search Tags */}
               {product.seoKeywords && product.seoKeywords.length > 0 && (
                 <div className="space-y-2 pt-1">
@@ -406,6 +368,9 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
           </div>
 
         </div>
+
+        {/* Technical specifications + compliance tabs */}
+        <ProductInfoTabs product={product} />
 
         {/* Related Products Section from same currency category */}
         {relatedProducts.length > 0 && (
