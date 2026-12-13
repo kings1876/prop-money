@@ -233,32 +233,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onAddToCart, onQuickView }) 
       verifiedTrustpilot: true
     },
     {
-      id: 'rev-5',
-      author: 'Olivia Torres',
-      role: 'Independent Producer',
-      location: 'Adelaide, SA',
-      production: 'SA Screen Short Film Award Nominee',
-      rating: 5,
-      type: 'film' as const,
-      headline: '10% Crypto discount and guaranteed 25% pricing',
-      text: 'Paid with USDT and got the 10% instant discount. Order was dispatched same afternoon and arrived in Adelaide on Wednesday morning. The packaging was discrete and weather-sealed. Highly recommend for any indie budget looking for maximum production value.',
-      date: '1 month ago',
-      verifiedTrustpilot: true
-    },
-    {
-      id: 'rev-6',
-      author: 'Tyson McCarthy',
-      role: 'Theatrical Stage Manager',
-      location: 'Perth, WA',
-      production: 'His Majesty’s Theatre Production',
-      rating: 5,
-      type: 'theatre' as const,
-      headline: 'Flawless stage presence and compliant legal markings',
-      text: 'Stage lighting is brutal on cheap props. These notes have the exact distinctive translucent look of real Australian banknotes from the third row. The Reserve Bank reproduction disclaimers protect our company completely.',
-      date: '2 months ago',
-      verifiedTrustpilot: true
-    },
-    {
       id: 'rev-7',
       author: 'Chloe Vance',
       role: 'Security Training Coordinator',

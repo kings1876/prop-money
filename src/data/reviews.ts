@@ -64,18 +64,6 @@ export const REVIEWS: Review[] = [
     verified: true
   },
   {
-    id: 'rev-5',
-    author: 'Olivia Torres',
-    role: 'Independent Producer',
-    location: 'Adelaide, South Australia',
-    production: 'SA Screen Short Film Award Nominee',
-    rating: 5,
-    title: '10% Crypto discount made checkout effortless',
-    comment: 'Paid with USDT and got the 10% instant discount. Order was dispatched same afternoon and arrived in Adelaide on Wednesday morning. The packaging was discrete and weather-sealed. Highly recommend for any indie budget looking for maximum production value.',
-    date: '1 month ago',
-    verified: true
-  },
-  {
     id: 'rev-6',
     author: 'Tyson McCarthy',
     role: 'Theatrical Stage Manager',
@@ -96,18 +84,6 @@ export const REVIEWS: Review[] = [
     rating: 5,
     title: 'Ideal for anti-robbery cashier training workshops',
     comment: 'We simulate sudden cash snatching and register counts during our corporate retail safety courses. These props let our trainees practice accurate counting cadence and bundle handling without the immense security risk of real currency.',
-    date: '3 months ago',
-    verified: true
-  },
-  {
-    id: 'rev-8',
-    author: 'Jack MacIntyre',
-    role: 'Commercial Photographer',
-    location: 'Hobart, Tasmania',
-    production: 'Editorial Luxury Brand Campaign',
-    rating: 5,
-    title: 'The High-Roller Briefcase was the hero of our shoot',
-    comment: 'The briefcase alone is worth the money. Solid metal construction, crisp combination locks, and when you pop it open to reveal $250k in strapped stacks, the entire studio goes quiet. Client signed off immediately.',
     date: '3 months ago',
     verified: true
   }
