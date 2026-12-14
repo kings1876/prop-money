@@ -65,7 +65,7 @@ const organization = {
   '@id': ORG_ID,
   name: SITE_NAME,
   url: SITE_URL,
-  logo: abs('/favicon.svg'),
+  logo: abs('/brand/logo-160.png'),
   description: 'Australian supplier of one-sided, 75% scale prop money for film, TV, theatre, photography and training, clearly marked PROP COPY.',
   areaServed: { '@type': 'Country', name: 'Australia' },
   knowsAbout: ['prop money', 'film props', 'theatre props', 'cash-handling training', 'Crimes (Currency) Act 1981', 'banknote reproduction rules'],

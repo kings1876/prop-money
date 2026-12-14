@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ShieldCheck, Truck, Lock, Star, ArrowUpRight } from 'lucide-react';
+import { Logo } from './Logo';
 
 export const Footer: React.FC = () => {
   return (
@@ -59,13 +60,8 @@ export const Footer: React.FC = () => {
           
           {/* Brand Info */}
           <div className="md:col-span-3 space-y-4">
-            <Link to="/" className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#C87D55] to-[#8C4A2F] text-white flex items-center justify-center font-mono font-black text-xs">
-                APM
-              </div>
-              <span className="font-display font-black text-base uppercase tracking-wider text-white">
-                Australia Prop Money
-              </span>
+            <Link to="/" className="inline-block">
+              <Logo className="h-14" />
             </Link>
 
             <p className="text-xs text-stone-400 leading-relaxed">

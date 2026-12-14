@@ -4,6 +4,7 @@ import { ShoppingBag, ShieldCheck, Search, Menu, X, ChevronDown, ArrowRight } fr
 import { PRODUCTS } from '../data/products';
 import { Product, CurrencyCategory } from '../types';
 import { categoryPath } from '../lib/seo';
+import { Logo } from './Logo';
 
 interface CurrencyMenu {
   category: CurrencyCategory;
@@ -131,18 +132,13 @@ export const Header: React.FC<HeaderProps> = ({
       <header className="sticky top-0 z-40 bg-[#0f1012]/95 backdrop-blur-md border-b border-[#23272E]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
           
-          {/* Zone 1: Single text element wordmark */}
+          {/* Zone 1: Logo */}
           <div className="flex items-center gap-3">
             <Link
               to="/"
               className="group flex items-center gap-2 text-left cursor-pointer rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C87D55]"
             >
-              <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#C87D55] to-[#8C4A2F] flex items-center justify-center shadow-lg shadow-[#8C4A2F]/20 text-white font-mono font-black text-sm" aria-hidden="true">
-                APM
-              </div>
-              <span className="sr-only sm:not-sr-only sm:inline font-display font-black text-lg xl:text-xl uppercase tracking-wider text-white group-hover:text-[#C87D55] transition-colors whitespace-nowrap">
-                Australia Prop Money
-              </span>
+              <Logo className="h-10 sm:h-12" />
             </Link>
           </div>
 
