@@ -348,6 +348,12 @@ export const metaForPath = (pathname: string, search = ''): PageMeta => {
   }
   const found = allPages().find((p) => p.path === path);
   if (found) return found;
+  if (path === '/admin' || path.startsWith('/admin/')) {
+    return { ...staticMeta('/'), path, title: withBrand('Dashboard'), description: 'Order and enquiry dashboard.', noindex: true, body: undefined };
+  }
+  if (path.startsWith('/order/')) {
+    return { ...staticMeta('/'), path, title: withBrand('Payment details'), description: 'Payment details for your order.', noindex: true, body: undefined };
+  }
   if (path === '/checkout') {
     return { ...staticMeta('/'), path, title: withBrand('Checkout'), description: 'Secure checkout.', noindex: true, body: undefined };
   }

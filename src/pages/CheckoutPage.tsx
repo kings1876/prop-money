@@ -3,7 +3,8 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { CartItem } from '../types';
 import { ProductImage } from '../components/ProductImage';
 import { itemPrice as getItemPrice, cartSubtotal, shippingFor, formatAud, MIN_ORDER_AUD, meetsMinimum } from '../lib/pricing';
-import { sendLead, ORDERS_EMAIL } from '../lib/leads';
+import { placeInvoiceOrder, ORDERS_EMAIL } from '../lib/leads';
+import { makeOrderNumber } from '../lib/order';
 import { 
   Check, AlertCircle, ArrowLeft, ArrowRight, Send, Truck, Lock, ShoppingBag, CreditCard
 } from 'lucide-react';
@@ -82,22 +83,23 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
     window.location.assign(data.url);
   };
 
+  // Invoice orders are saved to the Reply Portal dashboard and emailed to the shop and the customer.
+  // Prices are recalculated on the server; payment details follow from the dashboard.
   const sendInvoiceRequest = async (orderNum: string) => {
-    const { sent } = await sendLead('invoice', `Invoice Request ${orderNum} - Australia Prop Money`, {
-      customer_name: formData.fullName,
-      order_id: orderNum,
-      customer_email: formData.email,
-      customer_phone: formData.phone,
-      production: formData.production || '-',
-      shipping_address: `${formData.address}, ${formData.suburb} ${formData.state} ${formData.postcode}, Australia`,
-      payment_method: 'Production invoice (EFT)',
-      subtotal: formatAud(subtotal),
-      shipping: shippingFee === 0 ? 'Free' : formatAud(shippingFee),
-      total: formatAud(finalTotal),
-      items: items.map(i => `${i.product.name} [${i.selectedVariant?.name || 'Standard'}] (Qty: ${i.quantity}) - ${formatAud(getItemPrice(i) * i.quantity)}`).join('\n')
+    const { sent, data } = await placeInvoiceOrder(orderNum, items, {
+      fullName: formData.fullName,
+      email: formData.email,
+      phone: formData.phone,
+      address: formData.address,
+      suburb: formData.suburb,
+      state: formData.state,
+      postcode: formData.postcode,
+      production: formData.production
     });
     if (!sent) {
-      throw new Error(`We could not send your invoice request. Please pay by card or email your order to ${ORDERS_EMAIL}.`);
+      throw new Error(typeof data.error === 'string' && data.error !== 'Unknown form'
+        ? data.error
+        : `We could not send your invoice request. Please pay by card or email your order to ${ORDERS_EMAIL}.`);
     }
   };
 
@@ -119,7 +121,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
         await startCardCheckout(); // redirects to Stripe on success
         return;
       }
-      const orderNum = `APM-${Math.floor(100000 + Math.random() * 900000)}`;
+      const orderNum = makeOrderNumber();
       await sendInvoiceRequest(orderNum);
       setGeneratedOrderNumber(orderNum);
       setOrderComplete('invoice');
@@ -182,7 +184,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
               <p className="text-sm text-slate-300">
                 {orderComplete === 'card'
                   ? 'Your payment went through. A receipt is on its way to your email, and we will send tracking details once your order ships.'
-                  : `Thank you, ${formData.fullName}. We will email a tax invoice to ${formData.email}. Your order ships once payment is received.`}
+                  : `Thank you, ${formData.fullName}. We've emailed a copy of your order to ${formData.email}. Watch for a follow-up email with the payment details; your order ships once payment is received.`}
               </p>
             </div>
 

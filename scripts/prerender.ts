@@ -97,6 +97,8 @@ const robots = `User-agent: *
 Allow: /
 Disallow: /checkout
 Disallow: /api/
+Disallow: /admin
+Disallow: /order/
 
 User-agent: GPTBot
 User-agent: ChatGPT-User
@@ -109,6 +111,8 @@ User-agent: Applebot-Extended
 Allow: /
 Disallow: /checkout
 Disallow: /api/
+Disallow: /admin
+Disallow: /order/
 
 # Content signals (IETF draft; kept as a comment because Lighthouse rejects unknown directives):
 # search=yes, ai-input=yes, ai-train=no

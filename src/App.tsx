@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, useNavigate, useLocation } from 'react-router-dom';
 import { PRODUCTS } from './data/products';
 import { Product, ProductVariant, CartItem } from './types';
@@ -25,6 +25,13 @@ import { CompliancePage } from './pages/CompliancePage';
 import { CheckoutPage } from './pages/CheckoutPage';
 import { PoliciesPage } from './pages/PoliciesPage';
 import { SeoManager } from './components/SeoManager';
+
+// Reply Portal + customer payment pages: client-only and loaded on demand, so the public bundle
+// (and the server-rendered pages) don't carry them.
+const AdminApp = lazy(() => import('./admin/AdminApp'));
+const PaymentDetailsPage = lazy(() => import('./pages/OrderPaymentPages').then((m) => ({ default: m.PaymentDetailsPage })));
+const ConfirmPaymentPage = lazy(() => import('./pages/OrderPaymentPages').then((m) => ({ default: m.ConfirmPaymentPage })));
+const Loading = () => <div className="min-h-[50vh] bg-[#0f1012]" />;
 
 export function AppContent() {
   const navigate = useNavigate();
@@ -121,6 +128,17 @@ export function AppContent() {
     }
   };
 
+  // The admin dashboard has its own shell (no shop header, footer, cart or chat).
+  if (location.pathname === '/admin' || location.pathname.startsWith('/admin/')) {
+    return (
+      <Suspense fallback={<Loading />}>
+        <Routes>
+          <Route path="/admin/*" element={<AdminApp />} />
+        </Routes>
+      </Suspense>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-[#0f1012] text-stone-100 flex flex-col font-sans selection:bg-[#8C4A2F] selection:text-white">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:rounded-lg focus:bg-amber-400 focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-slate-950">
@@ -212,6 +230,10 @@ export function AppContent() {
               />
             }
           />
+
+          {/* Customer payment pages (linked from the payment-details email) */}
+          <Route path="/order/payment-details" element={<Suspense fallback={<Loading />}><PaymentDetailsPage /></Suspense>} />
+          <Route path="/order/confirm-payment" element={<Suspense fallback={<Loading />}><ConfirmPaymentPage /></Suspense>} />
 
           {/* Dedicated Policy URLs */}
           <Route path="/shipping" element={<PoliciesPage policyType="shipping" />} />

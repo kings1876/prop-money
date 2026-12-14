@@ -9,7 +9,10 @@
     { "source": "/legal-compliance", "destination": "/compliance", "permanent": true }
   ],
   "rewrites": [
-    { "source": "/checkout", "destination": "/app" }
+    { "source": "/checkout", "destination": "/app" },
+    { "source": "/admin", "destination": "/app" },
+    { "source": "/admin/:path*", "destination": "/app" },
+    { "source": "/order/:path*", "destination": "/app" }
   ],
   "headers": [
     {

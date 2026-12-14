@@ -1,84 +1,112 @@
-import process from 'node:process';
-import nodemailer from 'nodemailer';
+import { json, isEmail, clip } from './_lib/http.js';
+import { saveOrder, saveEnquiry, isStoreConfigured } from './_lib/store.js';
+import { sendMail, shopInbox, orderNotificationEmail, orderConfirmationEmail, enquiryNotificationEmail } from './_lib/mail.js';
+import { priceCart, type CartLine } from './_lib/pricing.js';
+import { ORDER_NUMBER_PATTERN, makeEnquiryId, type StoredOrder, type StoredEnquiry, type EnquiryType } from '../src/lib/order.js';
 
-// POST /api/contact — one handler for every form on the site: blog quote requests, the contact page
-// and checkout invoice requests. Sends a branded light HTML email to the shop inbox over SMTP.
-// Env (Vercel → Settings → Environment Variables): SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS,
-// optional SMTP_FROM, and optional ORDER_EMAIL / CONTACT_EMAIL destinations.
-// Unconfigured → 503 {sent:false}; the form then shows the shop email address instead.
+// POST /api/contact — one handler for every form on the site:
+//  - formName 'order':   checkout invoice orders (saved to the dashboard; shop notified; customer
+//                        always gets a confirmation email, whatever the channel)
+//  - formName 'quote':   blog / product quote requests
+//  - formName 'contact': the contact page
+// Saving (Upstash Redis) and emailing (SMTP) are each best-effort; the request succeeds if either
+// worked, and returns 503 only when neither is set up, so the page can show the shop email instead.
 
-const SHOP_EMAIL = 'orders@australianprops.com';
-const FORMS = ['quote', 'contact', 'invoice'] as const;
-type FormName = (typeof FORMS)[number];
-
-const json = (status: number, body: unknown) =>
-  new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
-
-const escapeHtml = (s: string) =>
-  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-
-let transport: nodemailer.Transporter | null = null;
-const getTransport = () => {
-  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS } = process.env;
-  if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) return null;
-  const port = Number(SMTP_PORT || 465);
-  transport ??= nodemailer.createTransport({ host: SMTP_HOST, port, secure: port === 465, auth: { user: SMTP_USER, pass: SMTP_PASS } });
-  return transport;
-};
-
-// Light email shell: white body, dark brand header band, brand colour as accent only.
-const emailHtml = (title: string, fields: [string, string][]) => `<!doctype html>
-<html><body style="margin:0;background:#f4f4f5;font-family:Arial,Helvetica,sans-serif;color:#18181b">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:24px 12px"><tr><td align="center">
-<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:10px;overflow:hidden;border:1px solid #e4e4e7">
-<tr><td style="background:#17191c;padding:18px 24px;color:#ffffff;font-size:16px;font-weight:bold">Australia Prop Money <span style="color:#c87d55">· ${escapeHtml(title)}</span></td></tr>
-<tr><td style="padding:20px 24px">
-${fields
-  .map(
-    ([k, v]) =>
-      `<p style="margin:0 0 4px;font-size:12px;color:#71717a;text-transform:uppercase;letter-spacing:.04em">${escapeHtml(k)}</p><p style="margin:0 0 14px;font-size:14px;line-height:1.5;white-space:pre-wrap">${escapeHtml(v)}</p>`
-  )
-  .join('\n')}
-</td></tr></table></td></tr></table></body></html>`;
+interface Body {
+  formName?: string;
+  website?: string; // honeypot
+  subject?: string;
+  fields?: Record<string, unknown>;
+  // order only
+  orderNumber?: string;
+  channel?: string;
+  items?: CartLine[];
+  customer?: Record<string, unknown>;
+  notes?: string;
+}
 
 export async function POST(request: Request) {
-  let body: { formName?: string; subject?: string; fields?: Record<string, unknown>; website?: string };
+  let body: Body;
   try {
     body = await request.json();
   } catch {
-    return json(400, { sent: false, error: 'Invalid JSON' });
+    return json(400, { ok: false, error: 'Invalid request' });
   }
+  if (body.website) return json(200, { ok: true }); // bots fill the hidden field: pretend success
 
-  // Honeypot: bots fill the hidden "website" field; pretend success and drop it.
-  if (body.website) return json(200, { sent: true });
+  if (body.formName === 'order') return handleOrder(body);
+  if (body.formName === 'quote' || body.formName === 'contact') return handleEnquiry(body.formName, body);
+  return json(400, { ok: false, error: 'Unknown form' });
+}
 
-  const formName = FORMS.includes(body.formName as FormName) ? (body.formName as FormName) : null;
-  if (!formName) return json(400, { sent: false, error: 'Unknown form' });
+async function handleOrder(body: Body) {
+  const c = body.customer ?? {};
+  const orderNumber = clip(body.orderNumber, 20);
+  if (!ORDER_NUMBER_PATTERN.test(orderNumber)) return json(400, { ok: false, error: 'Invalid order number' });
+  if (!isEmail(c.email)) return json(400, { ok: false, error: 'A valid email is required' });
+  if (!clip(c.fullName, 120) || !clip(c.address, 300)) return json(400, { ok: false, error: 'Name and address are required' });
 
-  const fields = Object.entries(body.fields ?? {})
-    .filter(([, v]) => typeof v === 'string' && v.trim())
-    .slice(0, 30)
-    .map(([k, v]) => [k.slice(0, 60).replace(/_/g, ' '), (v as string).slice(0, 5000)] as [string, string]);
-  const email = String(body.fields?.email ?? body.fields?.customer_email ?? '').trim();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json(400, { sent: false, error: 'A valid email is required' });
+  const priced = priceCart(body.items ?? []);
+  if (!priced.ok) return json(400, { ok: false, error: priced.error });
 
-  const mailer = getTransport();
-  if (!mailer) return json(503, { sent: false, reason: 'not-configured' });
+  const order: StoredOrder = {
+    orderNumber,
+    customerName: clip(c.fullName, 120),
+    customerEmail: clip(c.email, 200),
+    customerPhone: clip(c.phone, 40),
+    production: clip(c.production, 200) || undefined,
+    address: `${clip(c.address, 200)}, ${clip(c.suburb, 80)} ${clip(c.state, 10)} ${clip(c.postcode, 10)}, Australia`,
+    items: priced.lines,
+    subtotal: priced.subtotal,
+    shipping: priced.shipping,
+    amountDue: priced.total,
+    paymentMethod: 'Production invoice (EFT)',
+    notes: clip(body.notes, 2000) || undefined,
+    status: 'pending',
+    channel: body.channel === 'whatsapp' ? 'whatsapp' : 'email',
+    createdAt: new Date().toISOString()
+  };
 
-  const to = formName === 'contact' ? process.env.CONTACT_EMAIL || process.env.ORDER_EMAIL || SHOP_EMAIL : process.env.ORDER_EMAIL || SHOP_EMAIL;
-  const subject = String(body.subject || `New ${formName} request`).replace(/[\r\n]+/g, ' ').slice(0, 200);
-  try {
-    await mailer.sendMail({
-      from: process.env.SMTP_FROM || process.env.SMTP_USER,
-      to,
-      replyTo: email,
-      subject,
-      text: fields.map(([k, v]) => `${k}: ${v}`).join('\n'),
-      html: emailHtml(subject, fields)
-    });
-    return json(200, { sent: true });
-  } catch (err) {
-    console.error('contact form send failed', err);
-    return json(502, { sent: false, reason: 'send-failed' });
-  }
+  const saved = await saveOrder(order).catch((err) => (console.error('saveOrder failed', err), false));
+  const notify = orderNotificationEmail(order);
+  const confirm = orderConfirmationEmail(order); // sent on every channel, never skipped
+  const [toShop, toCustomer] = await Promise.all([
+    sendMail({ to: shopInbox('order'), replyTo: order.customerEmail, ...notify }),
+    sendMail({ to: order.customerEmail, replyTo: shopInbox('order'), ...confirm })
+  ]);
+  if (!saved && !toShop.sent) return json(503, { ok: false, reason: 'not-configured' });
+  return json(200, { ok: true, orderNumber, saved, emailed: toShop.sent, confirmationSent: toCustomer.sent });
+}
+
+async function handleEnquiry(type: EnquiryType, body: Body) {
+  const f = body.fields ?? {};
+  const email = clip(f.email ?? f.customer_email, 200);
+  if (!isEmail(email)) return json(400, { ok: false, error: 'A valid email is required' });
+  const name = clip(f.from_name ?? f.name, 120) || 'Website visitor';
+  const message = clip(f.message ?? f.requirements, 5000);
+  if (!message) return json(400, { ok: false, error: 'A message is required' });
+
+  const skip = new Set(['email', 'customer_email', 'from_name', 'name', 'message', 'requirements', 'phone']);
+  const meta = Object.fromEntries(
+    Object.entries(f)
+      .filter(([k, v]) => !skip.has(k) && typeof v === 'string' && v.trim() && v.trim() !== '-')
+      .slice(0, 20)
+      .map(([k, v]) => [k.replace(/_/g, ' ').slice(0, 60), clip(v, 500)])
+  );
+  const enquiry: StoredEnquiry = {
+    id: makeEnquiryId(),
+    type,
+    name,
+    email,
+    phone: clip(f.phone, 40) || undefined,
+    message,
+    meta,
+    status: 'new',
+    createdAt: new Date().toISOString()
+  };
+
+  const saved = await saveEnquiry(enquiry).catch((err) => (console.error('saveEnquiry failed', err), false));
+  const mail = await sendMail({ to: shopInbox('contact'), replyTo: email, ...enquiryNotificationEmail(enquiry) });
+  if (!saved && !mail.sent) return json(503, { ok: false, reason: 'not-configured', store: isStoreConfigured() });
+  return json(200, { ok: true, saved, emailed: mail.sent });
 }
