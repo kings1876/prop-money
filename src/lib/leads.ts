@@ -24,17 +24,19 @@ const post = async (body: object): Promise<{ sent: boolean; data: Record<string,
 export const sendLead = async (formName: FormName, subject: string, fields: Record<string, string>) =>
   post({ formName, subject, fields });
 
-/** Invoice (EFT) order from checkout. Prices are recalculated on the server from the catalogue. */
+/** Invoice (EFT) or crypto order from checkout. Prices are recalculated on the server from the catalogue. */
 export const placeInvoiceOrder = async (
   orderNumber: string,
   items: CartItem[],
   customer: Record<string, string>,
+  paymentMethodId = 'bank-transfer',
   channel: 'email' | 'whatsapp' = 'email'
 ) =>
   post({
     formName: 'order',
     orderNumber,
     channel,
+    paymentMethodId,
     customer,
     items: items.map((i) => ({ productId: i.product.id, variantId: i.selectedVariant?.id, quantity: i.quantity }))
   });

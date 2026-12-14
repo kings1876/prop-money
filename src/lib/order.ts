@@ -1,6 +1,6 @@
 // Order helpers shared by the browser, the admin dashboard and the api/ functions (no browser- or
 // Node-only imports): order numbers, money formatting, payment-detail parsing and payment terms.
-import { ORDER_PREFIX, REPLY } from '../config/reply.js';
+import { ORDER_PREFIX, REPLY, DEFAULT_METHOD_ID } from '../config/reply.js';
 
 export interface OrderLine {
   name: string;
@@ -29,6 +29,7 @@ export interface StoredOrder {
   shipping: number;
   amountDue: number;
   paymentMethod: string;
+  paymentMethodId?: string; // REPLY.paymentMethods id chosen at checkout (bank transfer or a crypto wallet)
   notes?: string;
   status: OrderStatus;
   channel: OrderChannel;
@@ -72,7 +73,8 @@ export const makeEnquiryId = () =>
 export const money = (amount: number) =>
   new Intl.NumberFormat(REPLY.currency.locale, { style: 'currency', currency: REPLY.currency.code }).format(amount);
 
-export const findMethod = (methodId: string) => REPLY.paymentMethods.find((m) => m.id === methodId) ?? REPLY.paymentMethods[0];
+export const findMethod = (methodId?: string) =>
+  REPLY.paymentMethods.find((m) => m.id === methodId) ?? REPLY.paymentMethods.find((m) => m.id === DEFAULT_METHOD_ID)!;
 
 /** Opening/closing sentences for a payment method, with {amount} and {ref} filled in. */
 export const paymentMethodParts = (methodId: string, amount: number, ref: string) => {

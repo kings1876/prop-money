@@ -4,7 +4,8 @@ import { CartItem } from '../types';
 import { ProductImage } from '../components/ProductImage';
 import { itemPrice as getItemPrice, cartSubtotal, shippingFor, formatAud, MIN_ORDER_AUD, meetsMinimum } from '../lib/pricing';
 import { placeInvoiceOrder, ORDERS_EMAIL } from '../lib/leads';
-import { makeOrderNumber } from '../lib/order';
+import { makeOrderNumber, findMethod } from '../lib/order';
+import { CRYPTO_METHOD_IDS, DEFAULT_METHOD_ID } from '../config/reply';
 import { 
   Check, AlertCircle, ArrowLeft, ArrowRight, Send, Truck, Lock, ShoppingBag, CreditCard
 } from 'lucide-react';
@@ -30,7 +31,8 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
     state: 'NSW',
     postcode: '',
     production: '',
-    paymentMethod: 'card' as 'card' | 'direct_invoice',
+    paymentMethod: 'card' as 'card' | 'direct_invoice' | 'crypto',
+    cryptoMethodId: CRYPTO_METHOD_IDS[0],
     agreeCompliance: false
   });
 
@@ -86,6 +88,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
   // Invoice orders are saved to the Reply Portal dashboard and emailed to the shop and the customer.
   // Prices are recalculated on the server; payment details follow from the dashboard.
   const sendInvoiceRequest = async (orderNum: string) => {
+    const methodId = formData.paymentMethod === 'crypto' ? formData.cryptoMethodId : DEFAULT_METHOD_ID;
     const { sent, data } = await placeInvoiceOrder(orderNum, items, {
       fullName: formData.fullName,
       email: formData.email,
@@ -95,7 +98,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
       state: formData.state,
       postcode: formData.postcode,
       production: formData.production
-    });
+    }, methodId);
     if (!sent) {
       throw new Error(typeof data.error === 'string' && data.error !== 'Unknown form'
         ? data.error
@@ -176,7 +179,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
 
             <div className="space-y-2">
               <span className="text-xs uppercase tracking-widest text-amber-400 font-bold">
-                {orderComplete === 'card' ? 'Payment Successful' : 'Invoice Request Received'}
+                {orderComplete === 'card' ? 'Payment Successful' : formData.paymentMethod === 'crypto' ? 'Order Received' : 'Invoice Request Received'}
               </span>
               <h1 className="font-display text-3xl font-extrabold text-white">
                 {orderComplete === 'card' ? 'Thank you for your order' : `Order #${generatedOrderNumber}`}
@@ -349,10 +352,11 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
                   </h2>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {([
                     { id: 'card', title: 'Credit / Debit Card', desc: 'Visa, Mastercard & Amex via secure Stripe checkout.' },
-                    { id: 'direct_invoice', title: 'Production Invoice', desc: 'We email a tax invoice payable by EFT. Ships once paid.' }
+                    { id: 'direct_invoice', title: 'Production Invoice', desc: 'We email a tax invoice payable by EFT. Ships once paid.' },
+                    { id: 'crypto', title: 'Cryptocurrency', desc: 'BTC, USDT (TRC-20) or ETH. We email the wallet and exact amount.' }
                   ] as const).map((m) => (
                     <button
                       key={m.id}
@@ -372,6 +376,35 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
                     </button>
                   ))}
                 </div>
+
+                {formData.paymentMethod === 'crypto' && (
+                  <fieldset className="space-y-2">
+                    <legend className="text-xs font-semibold text-slate-300 mb-2">Which coin will you pay with?</legend>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                      {CRYPTO_METHOD_IDS.map((id) => (
+                        <label
+                          key={id}
+                          className={`flex items-center gap-2 rounded-lg border px-3 py-2.5 text-xs cursor-pointer ${
+                            formData.cryptoMethodId === id ? 'border-amber-400 bg-amber-500/10 text-white' : 'border-slate-800 bg-[#121B38] text-slate-300'
+                          }`}
+                        >
+                          <input
+                            type="radio"
+                            name="crypto-coin"
+                            value={id}
+                            checked={formData.cryptoMethodId === id}
+                            onChange={() => setFormData({ ...formData, cryptoMethodId: id })}
+                            className="accent-amber-400"
+                          />
+                          {findMethod(id).label}
+                        </label>
+                      ))}
+                    </div>
+                    <p className="text-[11px] text-slate-400">
+                      Place your order and we'll email the wallet address and the exact amount at the current rate. Your order ships once the payment is confirmed on the network.
+                    </p>
+                  </fieldset>
+                )}
               </div>
 
               {/* Step 3: Legal Compliance Agreement */}
@@ -422,7 +455,9 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
                       <span>
                       {formData.paymentMethod === 'card'
                         ? `Continue to Secure Payment (${formatAud(finalTotal)})`
-                        : `Request Invoice (${formatAud(finalTotal)})`}
+                        : formData.paymentMethod === 'crypto'
+                          ? `Place Order, Pay with Crypto (${formatAud(finalTotal)})`
+                          : `Request Invoice (${formatAud(finalTotal)})`}
                     </span>
                     </>
                   )}

@@ -2,7 +2,8 @@ import { json, isEmail, clip } from './_lib/http.js';
 import { saveOrder, saveEnquiry, isStoreConfigured } from './_lib/store.js';
 import { sendMail, shopInbox, orderNotificationEmail, orderConfirmationEmail, enquiryNotificationEmail } from './_lib/mail.js';
 import { priceCart, type CartLine } from './_lib/pricing.js';
-import { ORDER_NUMBER_PATTERN, makeEnquiryId, type StoredOrder, type StoredEnquiry, type EnquiryType } from '../src/lib/order.js';
+import { CRYPTO_METHOD_IDS, DEFAULT_METHOD_ID } from '../src/config/reply.js';
+import { ORDER_NUMBER_PATTERN, makeEnquiryId, findMethod, type StoredOrder, type StoredEnquiry, type EnquiryType } from '../src/lib/order.js';
 
 // POST /api/contact — one handler for every form on the site:
 //  - formName 'order':   checkout invoice orders (saved to the dashboard; shop notified; customer
@@ -20,6 +21,7 @@ interface Body {
   // order only
   orderNumber?: string;
   channel?: string;
+  paymentMethodId?: string; // bank-transfer (invoice) or a crypto id from CRYPTO_METHOD_IDS
   items?: CartLine[];
   customer?: Record<string, unknown>;
   notes?: string;
@@ -46,6 +48,7 @@ async function handleOrder(body: Body) {
   if (!isEmail(c.email)) return json(400, { ok: false, error: 'A valid email is required' });
   if (!clip(c.fullName, 120) || !clip(c.address, 300)) return json(400, { ok: false, error: 'Name and address are required' });
 
+  const methodId = CRYPTO_METHOD_IDS.includes(String(body.paymentMethodId)) ? String(body.paymentMethodId) : DEFAULT_METHOD_ID;
   const priced = priceCart(body.items ?? []);
   if (!priced.ok) return json(400, { ok: false, error: priced.error });
 
@@ -60,7 +63,8 @@ async function handleOrder(body: Body) {
     subtotal: priced.subtotal,
     shipping: priced.shipping,
     amountDue: priced.total,
-    paymentMethod: 'Production invoice (EFT)',
+    paymentMethod: methodId === DEFAULT_METHOD_ID ? 'Production invoice (EFT)' : `Crypto: ${findMethod(methodId).label}`,
+    paymentMethodId: methodId,
     notes: clip(body.notes, 2000) || undefined,
     status: 'pending',
     channel: body.channel === 'whatsapp' ? 'whatsapp' : 'email',

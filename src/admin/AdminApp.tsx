@@ -1,8 +1,8 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { Routes, Route, Link, NavLink, useNavigate, useParams } from 'react-router-dom';
 import { Lock, LogOut, Package, Mail, Trash2, ArrowLeft, Send, AlertTriangle, CheckCircle2, MessageCircle } from 'lucide-react';
-import { REPLY, SITE_NAME } from '../config/reply';
-import { money, parsePaymentDetail, paymentMethodParts, paymentTermsLines, type StoredOrder, type StoredEnquiry } from '../lib/order';
+import { REPLY, SITE_NAME, CRYPTO_METHOD_IDS, DEFAULT_METHOD_ID } from '../config/reply';
+import { money, parsePaymentDetail, paymentMethodParts, paymentTermsLines, findMethod, type StoredOrder, type StoredEnquiry } from '../lib/order';
 import { adminFetch, loadPasscode, savePasscode } from './adminApi';
 
 // Reply Portal (WebForge Section P): passcode-gated dashboard at /admin. Private operator tool:
@@ -336,17 +336,32 @@ const SendPayment = () => {
   const navigate = useNavigate();
   const { data, error } = useAdminGet<{ order: StoredOrder }>(`/api/admin/orders?id=${encodeURIComponent(id)}`);
   const o = data?.order;
-  const [methodId, setMethodId] = useState(REPLY.paymentMethods[0].id);
+  const [methodId, setMethodId] = useState(DEFAULT_METHOD_ID);
   const [detail, setDetail] = useState('');
   const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState('');
 
+  // Start from what was already sent, else the method the customer chose at checkout (crypto
+  // wallets pre-fill from config).
   useEffect(() => {
-    if (o?.paymentDetails) {
+    if (!o) return;
+    if (o.paymentDetails) {
       setMethodId(o.paymentDetails.methodId);
       setDetail(o.paymentDetails.fields.map((f) => `${f.label}: ${f.value}`).join('\n'));
+    } else {
+      const m = findMethod(o.paymentMethodId);
+      setMethodId(m.id);
+      setDetail(m.detail ?? '');
     }
   }, [o]);
+
+  // Switching method swaps in that method's preset details, unless the admin has typed their own.
+  const changeMethod = (id: string) => {
+    const presets = REPLY.paymentMethods.flatMap((m) => (m.detail ? [m.detail] : []));
+    if (!detail.trim() || presets.some((p) => detail.startsWith(p))) setDetail(findMethod(id).detail ?? '');
+    setMethodId(id);
+  };
+  const needsAmount = CRYPTO_METHOD_IDS.includes(methodId) && !/^amount\s*:/im.test(detail);
 
   const fields = parsePaymentDetail(detail);
   const parts = o ? paymentMethodParts(methodId, o.amountDue, o.orderNumber) : null;
@@ -379,7 +394,7 @@ const SendPayment = () => {
             <p className="text-sm text-stone-400">To {o.customerName} ({o.customerEmail}) · <span className="text-white font-semibold">{money(o.amountDue)}</span> due</p>
             <label className="block">
               <span className="block text-xs text-stone-400 mb-1">Payment method</span>
-              <select id="payment-method" value={methodId} onChange={(e) => setMethodId(e.target.value)} className="w-full rounded-lg border border-white/15 bg-[#0f1012] px-3 py-2.5 text-white">
+              <select id="payment-method" value={methodId} onChange={(e) => changeMethod(e.target.value)} className="w-full rounded-lg border border-white/15 bg-[#0f1012] px-3 py-2.5 text-white">
                 {REPLY.paymentMethods.map((m) => <option key={m.id} value={m.id}>{m.label}</option>)}
               </select>
             </label>
@@ -394,6 +409,12 @@ const SendPayment = () => {
                 className="w-full rounded-lg border border-white/15 bg-[#0f1012] px-3 py-2.5 font-mono text-sm text-white"
               />
             </label>
+            {o.paymentMethodId && o.paymentMethodId !== methodId && (
+              <p className="text-xs text-amber-200">The customer chose {findMethod(o.paymentMethodId).label} at checkout.</p>
+            )}
+            {needsAmount && (
+              <p className="text-xs text-amber-200">Add the exact coin amount at today's rate on its own line, e.g. <span className="font-mono">Amount: 0.00213 BTC</span>, so the customer sends the right figure.</p>
+            )}
             {sendError && <ErrorNote msg={sendError} />}
             <button type="button" onClick={send} disabled={sending || !fields.length} className={`${primaryBtn} w-full`} style={{ background: ACCENT }}>
               <Send className="w-4 h-4" /> {sending ? 'Sending…' : `Email payment details to ${o.customerEmail}`}
