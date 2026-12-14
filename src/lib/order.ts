@@ -1,6 +1,6 @@
 // Order helpers shared by the browser, the admin dashboard and the api/ functions (no browser- or
 // Node-only imports): order numbers, money formatting, payment-detail parsing and payment terms.
-import { ORDER_PREFIX, REPLY } from '../config/reply';
+import { ORDER_PREFIX, REPLY } from '../config/reply.js';
 
 export interface OrderLine {
   name: string;
