@@ -191,10 +191,8 @@ export const Footer: React.FC = () => {
             </h4>
             <div className="space-y-2">
               <div className="flex flex-wrap gap-1.5 text-[11px] font-mono">
-                <span className="px-2 py-1 rounded bg-[#17191C] border border-[#2B2F36] text-stone-300">Visa</span>
-                <span className="px-2 py-1 rounded bg-[#17191C] border border-[#2B2F36] text-stone-300">Mastercard</span>
-                <span className="px-2 py-1 rounded bg-[#17191C] border border-[#2B2F36] text-stone-300">Amex</span>
                 <span className="px-2 py-1 rounded bg-[#17191C] border border-[#2B2F36] text-stone-300">EFT Invoice</span>
+                <span className="px-2 py-1 rounded bg-[#17191C] border border-[#2B2F36] text-stone-300">Osko</span>
                 <span className="px-2 py-1 rounded bg-[#17191C] border border-[#2B2F36] text-stone-300">Bitcoin (BTC)</span>
                 <span className="px-2 py-1 rounded bg-[#17191C] border border-[#2B2F36] text-stone-300">USDT (TRC-20)</span>
                 <span className="px-2 py-1 rounded bg-[#17191C] border border-[#2B2F36] text-stone-300">Ethereum (ETH)</span>
