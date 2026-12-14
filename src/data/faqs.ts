@@ -10,7 +10,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'What payment methods do you accept?',
-    a: 'We accept Visa, Mastercard and American Express through our secure card checkout, powered by Stripe. Production companies can also choose "Production Invoice" at checkout and we will email a tax invoice payable by EFT before dispatch. You can also pay in cryptocurrency, Bitcoin (BTC), USDT on the Tron (TRC-20) network, or Ethereum (ETH), and save 5% on your order. Choose USDT, Bitcoin or Ethereum on the order form and the wallet address, network, exact amount and a QR code appear on screen as soon as you place your order (we email them too).'
+    a: 'We accept bank transfer (EFT), PayID and Osko; choose one on the order form and we will email the payment details after we review your order. You can also pay in cryptocurrency, Bitcoin (BTC), USDT on the Tron (TRC-20) network, or Ethereum (ETH), and save 5% on your order. Choose USDT, Bitcoin or Ethereum on the order form and the wallet address, network, exact amount and a QR code appear on screen as soon as you place your order (we email them too).'
   },
   {
     q: 'What is the difference between "Full-Print Stacks" and "Blank-Filler Stacks"?',
@@ -58,7 +58,7 @@ export const HOME_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "What payment methods are supported?",
-    a: "We accept Visa, Mastercard and American Express through our secure card checkout. Production companies can also request a tax invoice payable by EFT, and we accept Bitcoin, USDT (TRC-20) and Ethereum with 5% off."
+    a: "We accept bank transfer (EFT), PayID and Osko, and Bitcoin, USDT (TRC-20) and Ethereum with 5% off. We don't take card payments."
   },
   {
     q: "Can you provide custom serial numbers or large-scale heist vault quantities?",

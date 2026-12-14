@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AlertCircle, CheckCircle2, CreditCard, Lock, Send, Upload, Wallet, Landmark, Mail } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Lock, Send, Upload, Wallet, Landmark, Mail } from 'lucide-react';
 import { CartItem } from '../types';
 import { ProductImage } from './ProductImage';
 import { CopyField } from './CopyField';
@@ -12,8 +12,6 @@ import { CRYPTO_METHOD_IDS, BANK_METHOD_IDS } from '../config/reply';
 // Direct order form (as on barfridgesforsale.com.au): delivery details, payment tiles, order summary.
 // Crypto orders show the wallet, network, exact coin amount and a QR code on screen straight away
 // (and by email); bank / PayID / Osko details are emailed after the order is reviewed.
-
-type MethodId = 'card' | string;
 
 interface Instructions {
   method: string;
@@ -27,7 +25,6 @@ interface Instructions {
 
 interface DirectOrderFormProps {
   items: CartItem[];
-  allowCard?: boolean; // card (Stripe) is offered at the cart checkout only
   onPlaced?: () => void; // e.g. clear the cart
   heading?: string;
 }
@@ -72,9 +69,9 @@ const WalletQr: React.FC<{ value: string }> = ({ value }) => {
   );
 };
 
-export const DirectOrderForm: React.FC<DirectOrderFormProps> = ({ items, allowCard = false, onPlaced, heading = 'Direct Order Form' }) => {
+export const DirectOrderForm: React.FC<DirectOrderFormProps> = ({ items, onPlaced, heading = 'Direct Order Form' }) => {
   const [form, setForm] = useState({ fullName: '', email: '', phone: '', address: '', suburb: '', state: 'NSW', postcode: '', production: '', notes: '' });
-  const [methodId, setMethodId] = useState<MethodId>('usdt-trc20');
+  const [methodId, setMethodId] = useState('usdt-trc20');
   const [agree, setAgree] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -87,21 +84,7 @@ export const DirectOrderForm: React.FC<DirectOrderFormProps> = ({ items, allowCa
   const shipping = shippingFor(subtotal);
   const discount = isCrypto ? cryptoDiscount(subtotal) : 0;
   const total = subtotal - discount + shipping;
-  const methods = [...(allowCard ? ['card'] : []), ...METHOD_ORDER];
-
-  const startCardCheckout = async () => {
-    const res = await fetch('/api/checkout', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        items: items.map((i) => ({ productId: i.product.id, variantId: i.selectedVariant?.id, quantity: i.quantity })),
-        customer: form
-      })
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok || !data.url) throw new Error(data.error || 'We could not start the card payment. Please try another payment method.');
-    window.location.assign(data.url);
-  };
+  const methods = METHOD_ORDER;
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -110,7 +93,6 @@ export const DirectOrderForm: React.FC<DirectOrderFormProps> = ({ items, allowCa
     if (!agree) return setError('Please confirm the prop notes are for film, TV, theatre, photography or training use.');
     setBusy(true);
     try {
-      if (methodId === 'card') return await startCardCheckout();
       const orderNumber = makeOrderNumber();
       const { sent, data } = await placeInvoiceOrder(orderNumber, items, { ...form }, methodId);
       if (!sent) {
@@ -228,10 +210,10 @@ export const DirectOrderForm: React.FC<DirectOrderFormProps> = ({ items, allowCa
                   className={`relative rounded-xl border p-3 text-left transition-all cursor-pointer ${selected ? 'border-amber-400 bg-amber-500/10' : 'border-slate-700 bg-[#121B38] hover:border-slate-500'}`}
                 >
                   <span className="flex items-center gap-1.5 text-sm font-bold text-white">
-                    {id === 'card' ? <CreditCard className="w-4 h-4 text-amber-400" /> : crypto ? <Wallet className="w-4 h-4 text-amber-400" /> : <Landmark className="w-4 h-4 text-slate-400" />}
-                    {id === 'card' ? 'Card' : TILE_NAME[id]}
+                    {crypto ? <Wallet className="w-4 h-4 text-amber-400" /> : <Landmark className="w-4 h-4 text-slate-400" />}
+                    {TILE_NAME[id]}
                   </span>
-                  <span className="block text-[11px] text-slate-400">{id === 'card' ? 'Visa · Mastercard · Amex' : TILE_SUB[id]}</span>
+                  <span className="block text-[11px] text-slate-400">{TILE_SUB[id]}</span>
                   {crypto && <span className="absolute top-2 right-2 rounded bg-emerald-500 px-1.5 py-0.5 text-[10px] font-bold text-white">-5%</span>}
                 </button>
               );
@@ -284,7 +266,7 @@ export const DirectOrderForm: React.FC<DirectOrderFormProps> = ({ items, allowCa
           className="w-full py-4 rounded-xl bg-amber-400 hover:bg-amber-300 disabled:opacity-50 text-slate-950 font-bold text-sm flex items-center justify-center gap-2 cursor-pointer transition-colors"
         >
           <Send className="w-4 h-4" />
-          {busy ? 'Placing order…' : methodId === 'card' ? `Continue to Secure Payment (${formatAud(total)})` : isCrypto ? `Place Order & Lock 5% Discount (${formatAud(total)})` : `Place Order (${formatAud(total)})`}
+          {busy ? 'Placing order…' : isCrypto ? `Place Order & Lock 5% Discount (${formatAud(total)})` : `Place Order (${formatAud(total)})`}
         </button>
         <p className="flex items-center gap-2 text-[11px] text-slate-400"><Lock className="w-3.5 h-3.5 text-emerald-400" /> GST included · Free nationwide tracked shipping</p>
       </div>

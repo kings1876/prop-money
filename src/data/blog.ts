@@ -263,7 +263,7 @@ export const BLOG_POSTS: BlogPost[] = [
         '[$50 AUD prop notes](/product/50-aud-prop-stack-5000), double stack (200 notes): $69',
         '$100 AUD prop notes, double stack (200 notes): $69'
       ] },
-      { type: 'p', text: `That is 800 notes, enough for a class of ten to run floats and transactions, for $276 with free shipping, just over the $250 minimum order. Larger academies usually order 5x packs per denomination. Organisations can pay by card or request an invoice at checkout.` },
+      { type: 'p', text: `That is 800 notes, enough for a class of ten to run floats and transactions, for $276 with free shipping, just over the $250 minimum order. Larger academies usually order 5x packs per denomination. Organisations can pay by bank transfer, PayID or Osko, or in crypto for 5% off.` },
       { type: 'products', heading: 'Australian notes for training kits', slugs: ['10-aud-prop-stack-1000', '20-aud-prop-stack-2000', '50-aud-prop-stack-5000'] },
       { type: 'p', text: `Using prop money outside a classroom, for example in a filmed training video? Read our guide to [whether prop money is legal in Australia](/blog/legal-guide-prop-money-australia-rba-compliance) first.` },
       { type: 'quote', heading: 'Training organisation? Get a free quote for class sets', text: 'Tell us how many trainees, which denominations and how often you run courses. We will quote class sets and repeat orders, with invoices for schools, registered training organisations and businesses.' }

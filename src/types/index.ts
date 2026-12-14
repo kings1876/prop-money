@@ -98,23 +98,3 @@ export interface BlogPost {
   category: string;
 }
 
-export interface OrderDetails {
-  fullName: string;
-  email: string;
-  phone: string;
-  address: string;
-  suburb: string;
-  state: string;
-  postcode: string;
-  country: string;
-  paymentMethod: 'card' | 'direct_invoice';
-  notes?: string;
-  discountCode?: string;
-  items: CartItem[];
-  subtotal: number;
-  discountAmount: number;
-  shippingFee: number;
-  totalAmount: number;
-  orderNumber: string;
-  date: string;
-}

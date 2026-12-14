@@ -36,7 +36,7 @@ export const Footer: React.FC = () => {
               <Lock className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-bold text-white text-xs font-mono uppercase">Card, EFT or Crypto</h3>
+              <h3 className="font-bold text-white text-xs font-mono uppercase">Bank Transfer or Crypto</h3>
               <p className="text-[11px] text-stone-400">5% off crypto · Min order $250 · Free shipping</p>
             </div>
           </div>

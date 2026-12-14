@@ -158,7 +158,7 @@ export const PoliciesPage: React.FC<PoliciesPageProps> = ({ policyType }) => {
 
               <h2 className="font-bold text-white text-base pt-2">2. No Storage of Payment Credentials</h2>
               <p>
-                We never see or store your card details. Card payments are processed securely by Stripe, a PCI DSS Level 1 certified payment provider.
+                We don't take card payments, so we never see or store card details. You pay by bank transfer, PayID, Osko or cryptocurrency directly to us, and we only keep the order details needed to match your payment.
               </p>
 
               <h2 className="font-bold text-white text-base pt-2">3. Non-Disclosure & Confidentiality</h2>

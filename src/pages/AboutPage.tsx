@@ -83,7 +83,7 @@ export const AboutPage: React.FC = () => {
               </div>
               <div className="flex gap-3">
                 <span className="font-mono font-bold text-amber-400 shrink-0">2026</span>
-                <span className="text-slate-300">Upgraded to nationwide express dispatch and secure card checkout.</span>
+                <span className="text-slate-300">Upgraded to nationwide express dispatch and secure online ordering.</span>
               </div>
             </div>
           </div>

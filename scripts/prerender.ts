@@ -162,7 +162,7 @@ const llms = `# ${SITE_NAME}
 
 - Prices are per stack of notes, not a share of face value: 100-note stacks from $39 AUD.
 - Minimum order: $250 AUD before shipping. Every order ships free with tracking, Australia-wide.
-- Payment: card (Stripe), production invoice (EFT), or cryptocurrency (BTC, USDT on Tron TRC-20, ETH) with 5% off. Crypto wallet details, exact amount and a QR code are shown on screen and emailed as soon as the order is placed; bank transfer, PayID and Osko details are emailed after the order is reviewed.
+- Payment: bank transfer (EFT), PayID, Osko, or cryptocurrency (BTC, USDT on Tron TRC-20, ETH) with 5% off. Crypto wallet details, exact amount and a QR code are shown on screen and emailed as soon as the order is placed; bank transfer, PayID and Osko details are emailed after the order is reviewed.
 
 ## Shop by currency
 ${Object.keys(CATEGORY_SLUGS).map((c) => `- [${c} prop money](${abs(categoryPath(c))})`).join('\n')}
@@ -224,7 +224,7 @@ ${JSON.stringify({ agent_auth: { register_uri: null, identity_types_supported: [
 
 ## Ordering
 
-Orders are placed by a person: card checkout or a production invoice at ${abs('/checkout')}, or a free quote through ${abs('/contact')}. Agents may browse and prepare a basket but never complete payment.
+Orders are placed by a person on the order form at ${abs('/checkout')} (bank transfer, PayID, Osko or crypto), or a free quote through ${abs('/contact')}. Agents may browse and prepare a basket but never complete payment.
 
 ## Use restriction
 
@@ -248,13 +248,13 @@ writeJson('.well-known/agent-skills/index.json', {
   skills: [
     skill('browse-products', 'navigation', 'Browse prop money by currency: AUD, USD, EUR, GBP and CAD', '/shop'),
     skill('request-quote', 'commerce', 'Request a free quote for bulk, custom or production orders', '/contact'),
-    skill('checkout', 'commerce', 'Card checkout or production invoice; completed by a person', '/checkout'),
+    skill('checkout', 'commerce', 'Order form: bank transfer, PayID, Osko or crypto (5% off); completed by a person', '/checkout'),
     skill('guides', 'content', 'Guides on prop money law in Australia, staging cash on camera, budgeting and training', '/blog'),
     skill('faq', 'support', 'Answers on legality, pricing, shipping and payment', '/faq')
   ]
 });
 
-const commerce = { ordering: 'human checkout or quote request', payment: ['card', 'bank-transfer-eft', 'payid', 'osko', 'crypto-BTC', 'crypto-USDT-TRC20', 'crypto-ETH'], currency: 'AUD', minimumOrder: '$250 AUD before shipping', freeShipping: 'every order', ships: 'Australia' };
+const commerce = { ordering: 'human checkout or quote request', payment: ['bank-transfer-eft', 'payid', 'osko', 'crypto-BTC', 'crypto-USDT-TRC20', 'crypto-ETH'], currency: 'AUD', minimumOrder: '$250 AUD before shipping', freeShipping: 'every order', ships: 'Australia' };
 const legal = { ageRestriction: 'none', productType: 'prop money (not legal tender)', compliance: 'One-sided, 75% scale, marked PROP COPY - NOT LEGAL TENDER; Crimes (Currency) Act 1981' };
 
 writeJson('.well-known/mcp/server-card.json', {

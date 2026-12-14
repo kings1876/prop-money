@@ -38,7 +38,7 @@ export const TawkChatWidget: React.FC = () => {
       } else if (lower.includes('legal') || lower.includes('rba') || lower.includes('crimes')) {
         botReply = "Yes, 100% compliant! All our props comply with the Crimes (Currency) Act 1981 and RBA rules. Every note is one-sided, 75% scale, and printed with large 'PROP COPY / NOT LEGAL TENDER' markings.";
       } else if (lower.includes('pay') || lower.includes('card') || lower.includes('invoice')) {
-        botReply = "We accept Visa, Mastercard and Amex through our secure card checkout. Production companies can also request a tax invoice payable by EFT, and we accept Bitcoin, USDT (TRC-20) and Ethereum with 5% off.";
+        botReply = "We accept bank transfer (EFT), PayID and Osko, plus Bitcoin, USDT (TRC-20) and Ethereum with 5% off. We don't take card payments.";
       } else if (lower.includes('bulk') || lower.includes('custom') || lower.includes('briefcase')) {
         botReply = "For bulk orders, we offer tailored filmmaker volume pricing and custom branded production bands. Simply contact us with your shoot dates!";
       }
