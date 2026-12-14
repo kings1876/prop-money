@@ -82,7 +82,7 @@ export const ContactPage: React.FC = () => {
                   <div>
                     <span className="text-slate-400 block">Orders & Inquiries</span>
                     {/* Entity-encoded so scrapers reading the raw HTML do not harvest the address */}
-                    <span className="text-white font-semibold" dangerouslySetInnerHTML={{ __html: 'orders&#64;australiapropmoney.com' }} />
+                    <span className="text-white font-semibold" dangerouslySetInnerHTML={{ __html: 'orders&#64;australianprops.com' }} />
                   </div>
                 </div>
 

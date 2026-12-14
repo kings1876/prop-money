@@ -1,7 +1,7 @@
 // Sends enquiry / quote / invoice forms to the shop inbox through POST /api/contact (SMTP, see
 // api/contact.ts). Until SMTP is configured in Vercel nothing is sent and the caller shows the
 // email address instead, so a lead is never silently dropped.
-export const ORDERS_EMAIL = 'orders@australiapropmoney.com';
+export const ORDERS_EMAIL = 'orders@australianprops.com';
 
 export type FormName = 'quote' | 'contact' | 'invoice';
 

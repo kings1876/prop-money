@@ -7,7 +7,7 @@ import nodemailer from 'nodemailer';
 // optional SMTP_FROM, and optional ORDER_EMAIL / CONTACT_EMAIL destinations.
 // Unconfigured → 503 {sent:false}; the form then shows the shop email address instead.
 
-const SHOP_EMAIL = 'orders@australiapropmoney.com';
+const SHOP_EMAIL = 'orders@australianprops.com';
 const FORMS = ['quote', 'contact', 'invoice'] as const;
 type FormName = (typeof FORMS)[number];
 

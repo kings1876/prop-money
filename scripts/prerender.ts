@@ -187,7 +187,7 @@ fs.writeFileSync(path.join(DIST, 'llms.txt'), llms);
 // ---------------------------------------------------------------- agent discovery files (WebForge A-N)
 // Static site: these describe public HTML resources only. No live MCP tools or JSON APIs are
 // advertised, because none exist (ordering is a human checkout or a quote request).
-const ORDERS_EMAIL = 'orders@australiapropmoney.com';
+const ORDERS_EMAIL = 'orders@australianprops.com';
 const SUMMARY = 'Australian store selling one-sided, 75% scale prop money marked PROP COPY, for film, TV, theatre, photography and training.';
 const writeJson = (rel: string, data: object) => {
   const out = path.join(DIST, rel);
