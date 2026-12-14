@@ -218,6 +218,9 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                     GST included
                   </span>
                 </div>
+                <p className="mt-2 text-xs text-slate-300">
+                  <span className="font-semibold text-emerald-400">Save 5%</span> when you pay with Bitcoin (BTC), USDT (TRC-20) or Ethereum (ETH) at checkout.
+                </p>
 
               </div>
 

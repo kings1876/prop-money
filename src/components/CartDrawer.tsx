@@ -212,7 +212,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
               <div className="flex items-center justify-center gap-2 text-[11px] text-slate-400">
                 <ShieldCheck className="w-3.5 h-3.5 text-slate-400" />
-                <span>Encrypted Order Processing · GST Included</span>
+                <span>GST included · Save 5% paying with BTC, USDT or ETH</span>
               </div>
             </div>
           )}

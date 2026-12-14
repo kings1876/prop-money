@@ -26,6 +26,7 @@ export interface StoredOrder {
   address: string;
   items: OrderLine[];
   subtotal: number;
+  discount?: number; // crypto discount (5%), already taken off amountDue
   shipping: number;
   amountDue: number;
   paymentMethod: string;

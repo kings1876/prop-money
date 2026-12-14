@@ -113,6 +113,8 @@ export const Header: React.FC<HeaderProps> = ({
             </span>
             <span className="text-stone-600 hidden sm:inline">·</span>
             <span className="hidden sm:inline text-stone-300">Free Shipping · Min Order $250</span>
+            <span className="text-stone-600 hidden lg:inline">·</span>
+            <span className="hidden lg:inline text-emerald-400 font-semibold">5% off with BTC, USDT or ETH</span>
           </div>
 
           <Link 

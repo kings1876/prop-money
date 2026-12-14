@@ -8,6 +8,11 @@ export const FREE_SHIPPING_THRESHOLD_AUD = 150;
 export const MIN_ORDER_AUD = 250;
 export const meetsMinimum = (subtotal: number) => subtotal >= MIN_ORDER_AUD;
 
+// Paying in crypto (BTC, USDT, ETH) takes 5% off the products subtotal. The minimum order is checked
+// on the subtotal before the discount.
+export const CRYPTO_DISCOUNT_RATE = 0.05;
+export const cryptoDiscount = (subtotal: number) => Math.round(subtotal * CRYPTO_DISCOUNT_RATE * 100) / 100;
+
 export const itemPrice = (item: CartItem) => item.selectedVariant?.price ?? item.product.price;
 
 export const cartSubtotal = (items: CartItem[]) =>

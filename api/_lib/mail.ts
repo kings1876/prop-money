@@ -76,9 +76,9 @@ ${meta ? `<div style="font-size:12px;color:#B8BDB9;margin-top:6px">${escapeHtml(
 const itemsHtml = (o: StoredOrder) =>
   `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:13px;color:${C.ink}">${o.items
     .map((i) => `<tr><td style="padding:6px 0;border-bottom:1px solid ${C.rule}">${escapeHtml(i.name)}<br><span style="color:${C.soft}">${escapeHtml(i.variant)} &times; ${i.quantity}</span></td><td align="right" style="padding:6px 0;border-bottom:1px solid ${C.rule};white-space:nowrap">${money(i.lineTotal)}</td></tr>`)
-    .join('')}<tr><td style="padding:8px 0;color:${C.soft}">Shipping</td><td align="right" style="padding:8px 0">${o.shipping === 0 ? 'Free' : money(o.shipping)}</td></tr><tr><td style="padding:4px 0;font-weight:bold">Total</td><td align="right" style="padding:4px 0;font-weight:bold">${money(o.amountDue)}</td></tr></table>`;
+    .join('')}${o.discount ? `<tr><td style="padding:8px 0;color:${C.soft}">Crypto discount (5%)</td><td align="right" style="padding:8px 0;color:#15803D">&minus;${money(o.discount)}</td></tr>` : ''}<tr><td style="padding:8px 0;color:${C.soft}">Shipping</td><td align="right" style="padding:8px 0">${o.shipping === 0 ? 'Free' : money(o.shipping)}</td></tr><tr><td style="padding:4px 0;font-weight:bold">Total</td><td align="right" style="padding:4px 0;font-weight:bold">${money(o.amountDue)}</td></tr></table>`;
 const itemsText = (o: StoredOrder) =>
-  [...o.items.map((i) => `- ${i.name} (${i.variant}) x${i.quantity}: ${money(i.lineTotal)}`), `Shipping: ${o.shipping === 0 ? 'Free' : money(o.shipping)}`, `Total: ${money(o.amountDue)}`].join('\n');
+  [...o.items.map((i) => `- ${i.name} (${i.variant}) x${i.quantity}: ${money(i.lineTotal)}`), ...(o.discount ? [`Crypto discount (5%): -${money(o.discount)}`] : []), `Shipping: ${o.shipping === 0 ? 'Free' : money(o.shipping)}`, `Total: ${money(o.amountDue)}`].join('\n');
 
 // ---------------------------------------------------------------- emails
 /** To the shop: a new invoice order, with a link straight into the dashboard. */

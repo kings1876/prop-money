@@ -35,8 +35,8 @@ export const Footer: React.FC = () => {
               <Lock className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-bold text-white text-xs font-mono uppercase">Secure Card Checkout</h3>
-              <p className="text-[11px] text-stone-400">Minimum order $250 · Free tracked shipping</p>
+              <h3 className="font-bold text-white text-xs font-mono uppercase">Card, EFT or Crypto</h3>
+              <p className="text-[11px] text-stone-400">5% off crypto · Min order $250 · Free shipping</p>
             </div>
           </div>
 
@@ -199,7 +199,11 @@ export const Footer: React.FC = () => {
                 <span className="px-2 py-1 rounded bg-[#17191C] border border-[#2B2F36] text-stone-300">Mastercard</span>
                 <span className="px-2 py-1 rounded bg-[#17191C] border border-[#2B2F36] text-stone-300">Amex</span>
                 <span className="px-2 py-1 rounded bg-[#17191C] border border-[#2B2F36] text-stone-300">EFT Invoice</span>
+                <span className="px-2 py-1 rounded bg-[#17191C] border border-[#2B2F36] text-stone-300">Bitcoin (BTC)</span>
+                <span className="px-2 py-1 rounded bg-[#17191C] border border-[#2B2F36] text-stone-300">USDT (TRC-20)</span>
+                <span className="px-2 py-1 rounded bg-[#17191C] border border-[#2B2F36] text-stone-300">Ethereum (ETH)</span>
               </div>
+              <p className="text-[11px] font-semibold text-emerald-400">Save 5% when you pay with crypto.</p>
               <p className="text-[11px] text-stone-400 pt-1">
                 Prices include Australian GST. Fast same-day order processing.
               </p>

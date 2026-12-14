@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { CartItem } from '../types';
 import { ProductImage } from '../components/ProductImage';
-import { itemPrice as getItemPrice, cartSubtotal, shippingFor, formatAud, MIN_ORDER_AUD, meetsMinimum } from '../lib/pricing';
+import { itemPrice as getItemPrice, cartSubtotal, shippingFor, formatAud, MIN_ORDER_AUD, meetsMinimum, cryptoDiscount } from '../lib/pricing';
 import { placeInvoiceOrder, ORDERS_EMAIL } from '../lib/leads';
 import { makeOrderNumber, findMethod } from '../lib/order';
 import { CRYPTO_METHOD_IDS, DEFAULT_METHOD_ID } from '../config/reply';
@@ -58,7 +58,9 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
 
   const subtotal = cartSubtotal(items);
   const shippingFee = shippingFor(subtotal);
-  const finalTotal = subtotal + shippingFee;
+  // Same rule as the server (api/_lib/pricing.ts): 5% off the products subtotal for crypto.
+  const discount = formData.paymentMethod === 'crypto' ? cryptoDiscount(subtotal) : 0;
+  const finalTotal = subtotal - discount + shippingFee;
 
   const startCardCheckout = async () => {
     const res = await fetch('/api/checkout', {
@@ -356,7 +358,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
                   {([
                     { id: 'card', title: 'Credit / Debit Card', desc: 'Visa, Mastercard & Amex via secure Stripe checkout.' },
                     { id: 'direct_invoice', title: 'Production Invoice', desc: 'We email a tax invoice payable by EFT. Ships once paid.' },
-                    { id: 'crypto', title: 'Cryptocurrency', desc: 'BTC, USDT (TRC-20) or ETH. We email the wallet and exact amount.' }
+                    { id: 'crypto', title: 'Cryptocurrency · 5% off', desc: 'BTC, USDT (TRC-20) or ETH. Save 5%; we email the wallet and exact amount.' }
                   ] as const).map((m) => (
                     <button
                       key={m.id}
@@ -376,6 +378,12 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
                     </button>
                   ))}
                 </div>
+
+                {formData.paymentMethod !== 'crypto' && meetsMinimum(subtotal) && (
+                  <p className="text-[11px] text-emerald-400">
+                    Pay with crypto instead and save {formatAud(cryptoDiscount(subtotal))} (5%).
+                  </p>
+                )}
 
                 {formData.paymentMethod === 'crypto' && (
                   <fieldset className="space-y-2">
@@ -503,6 +511,12 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
                   <span>Subtotal:</span>
                   <span className="font-mono text-white font-bold">{formatAud(subtotal)}</span>
                 </div>
+                {discount > 0 && (
+                  <div className="flex justify-between text-emerald-400">
+                    <span>Crypto discount (5%):</span>
+                    <span className="font-mono font-bold">−{formatAud(discount)}</span>
+                  </div>
+                )}
                 <div className="flex justify-between text-emerald-400">
                   <span>Tracked Shipping:</span>
                   <span className="font-semibold">{shippingFee === 0 ? 'FREE' : formatAud(shippingFee)}</span>

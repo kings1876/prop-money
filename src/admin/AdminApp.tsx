@@ -315,6 +315,7 @@ const OrderDetail = () => {
                   {o.items.map((i, n) => (
                     <tr key={n} className="border-t border-white/5"><td className="py-2 pr-3"><div className="text-white">{i.name}</div><div className="text-stone-500 text-xs">{i.variant} × {i.quantity}</div></td><td className="py-2 text-right tabular-nums">{money(i.lineTotal)}</td></tr>
                   ))}
+                  {!!o.discount && <tr className="border-t border-white/5"><td className="py-2 text-stone-400">Crypto discount (5%)</td><td className="py-2 text-right text-emerald-300 tabular-nums">−{money(o.discount)}</td></tr>}
                   <tr className="border-t border-white/5"><td className="py-2 text-stone-400">Shipping</td><td className="py-2 text-right">{o.shipping === 0 ? 'Free' : money(o.shipping)}</td></tr>
                   <tr className="border-t border-white/10 font-bold text-white"><td className="py-2">Total</td><td className="py-2 text-right tabular-nums">{money(o.amountDue)}</td></tr>
                 </tbody>

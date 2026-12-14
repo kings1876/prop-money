@@ -49,7 +49,7 @@ async function handleOrder(body: Body) {
   if (!clip(c.fullName, 120) || !clip(c.address, 300)) return json(400, { ok: false, error: 'Name and address are required' });
 
   const methodId = CRYPTO_METHOD_IDS.includes(String(body.paymentMethodId)) ? String(body.paymentMethodId) : DEFAULT_METHOD_ID;
-  const priced = priceCart(body.items ?? []);
+  const priced = priceCart(body.items ?? [], { crypto: methodId !== DEFAULT_METHOD_ID });
   if (!priced.ok) return json(400, { ok: false, error: priced.error });
 
   const order: StoredOrder = {
@@ -61,6 +61,7 @@ async function handleOrder(body: Body) {
     address: `${clip(c.address, 200)}, ${clip(c.suburb, 80)} ${clip(c.state, 10)} ${clip(c.postcode, 10)}, Australia`,
     items: priced.lines,
     subtotal: priced.subtotal,
+    discount: priced.discount || undefined,
     shipping: priced.shipping,
     amountDue: priced.total,
     paymentMethod: methodId === DEFAULT_METHOD_ID ? 'Production invoice (EFT)' : `Crypto: ${findMethod(methodId).label}`,
