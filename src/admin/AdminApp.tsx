@@ -107,6 +107,7 @@ export default function AdminApp() {
   const value = useMemo(() => ({ passcode, signOut }), [passcode, signOut]);
 
   useEffect(() => {
+    document.title = `Dashboard | ${SITE_NAME}`;
     const meta = document.createElement('meta');
     meta.name = 'robots';
     meta.content = 'noindex, nofollow';
