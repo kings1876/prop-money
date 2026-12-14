@@ -19,6 +19,8 @@ export interface PaymentMethod {
 /** Crypto options offered at checkout; ids match entries in REPLY.paymentMethods. */
 export const CRYPTO_METHOD_IDS = ['btc', 'usdt-trc20', 'eth'];
 export const DEFAULT_METHOD_ID = 'bank-transfer';
+/** Bank options offered on the order form; details are emailed after the order is reviewed. */
+export const BANK_METHOD_IDS = ['bank-transfer', 'payid', 'osko'];
 
 export const REPLY = {
   brand: { primary: '#C87D55', headerDark: '#17191C' }, // accent (copper) and email header band
@@ -56,7 +58,7 @@ export const REPLY = {
     },
     {
       id: 'bank-transfer',
-      label: 'Bank transfer (EFT)',
+      label: 'Bank Transfer (EFT)',
       opening: 'Please transfer {amount} using the details below.',
       closing: 'Use {ref} as the payment reference so we can match your payment.'
     },
@@ -64,6 +66,12 @@ export const REPLY = {
       id: 'payid',
       label: 'PayID',
       opening: 'Please pay {amount} by PayID using the details below.',
+      closing: 'Use {ref} as the payment description.'
+    },
+    {
+      id: 'osko',
+      label: 'Osko (instant bank transfer)',
+      opening: 'Please pay {amount} by Osko using the details below.',
       closing: 'Use {ref} as the payment description.'
     },
     {

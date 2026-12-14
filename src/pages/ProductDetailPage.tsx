@@ -9,22 +9,23 @@ import {
 } from 'lucide-react';
 import { ProductCard } from '../components/ProductCard';
 import { ProductInfoTabs } from '../components/ProductInfoTabs';
+import { DirectOrderForm } from '../components/DirectOrderForm';
+import { cryptoDiscount, formatAud } from '../lib/pricing';
 import { categoryPath } from '../lib/seo';
 
 interface ProductDetailPageProps {
   onAddToCart: (product: Product, quantity: number, variant?: ProductVariant) => void;
-  onBuyNow: (product: Product, quantity: number, variant?: ProductVariant) => void;
 }
 
 export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
-  onAddToCart,
-  onBuyNow
+  onAddToCart
 }) => {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
+  const [showOrderForm, setShowOrderForm] = useState(false);
 
   const product = PRODUCTS.find((p) => p.slug === slug);
 
@@ -84,9 +85,6 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
     setTimeout(() => setAdded(false), 1500);
   };
 
-  const handleBuy = () => {
-    onBuyNow(product, quantity, currentVariant);
-  };
 
   const handleShare = () => {
     if (navigator.share) {
@@ -218,9 +216,16 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                     GST included
                   </span>
                 </div>
-                <p className="mt-2 text-xs text-slate-300">
-                  <span className="font-semibold text-emerald-400">Save 5%</span> when you pay with Bitcoin (BTC), USDT (TRC-20) or Ethereum (ETH) at checkout.
-                </p>
+                <div className="mt-3 rounded-xl border border-emerald-500/30 bg-emerald-950/30 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <div className="text-xs font-bold text-white">Crypto Order Form Price:</div>
+                    <div className="text-[11px] text-emerald-300">Pay with BTC, USDT or ETH &amp; save 5%</div>
+                  </div>
+                  <div className="text-right">
+                    <div className="font-display text-2xl font-extrabold text-emerald-300 tabular-nums">{formatAud(currentPrice * quantity - cryptoDiscount(currentPrice * quantity))}</div>
+                    <div className="text-[11px] font-semibold text-emerald-400">Save {formatAud(cryptoDiscount(currentPrice * quantity))}</div>
+                  </div>
+                </div>
 
               </div>
 
@@ -330,10 +335,16 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                 </button>
 
                 <button
-                  onClick={handleBuy}
+                  type="button"
+                  aria-expanded={showOrderForm}
+                  aria-controls="instant-order"
+                  onClick={() => {
+                    setShowOrderForm(true);
+                    setTimeout(() => document.getElementById('instant-order')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+                  }}
                   className="py-3.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs transition-all flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 cursor-pointer"
                 >
-                  <span>Order Now via Form</span>
+                  <span>Instant Order Form (5% Crypto Discount)</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
@@ -351,6 +362,13 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
           </div>
 
         </div>
+
+        {/* Instant order form for this product (crypto shows the wallet + QR on screen) */}
+        {showOrderForm && (
+          <section id="instant-order" aria-label="Instant order form" className="scroll-mt-24">
+            <DirectOrderForm items={[{ product, selectedVariant: currentVariant, quantity }]} />
+          </section>
+        )}
 
         {/* Technical specifications + compliance tabs */}
         <ProductInfoTabs product={product} />

@@ -196,7 +196,6 @@ export function AppContent() {
             element={
               <ProductDetailPage
                 onAddToCart={handleAddToCart}
-                onBuyNow={handleBuyNow}
               />
             }
           />

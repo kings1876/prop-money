@@ -1,13 +1,16 @@
 import { json, isEmail, clip } from './_lib/http.js';
 import { saveOrder, saveEnquiry, isStoreConfigured } from './_lib/store.js';
-import { sendMail, shopInbox, orderNotificationEmail, orderConfirmationEmail, enquiryNotificationEmail } from './_lib/mail.js';
+import { sendMail, shopInbox, orderNotificationEmail, orderConfirmationEmail, paymentDetailsEmail, enquiryNotificationEmail } from './_lib/mail.js';
+import { coinAmount, coinSymbol } from './_lib/rates.js';
 import { priceCart, type CartLine } from './_lib/pricing.js';
-import { CRYPTO_METHOD_IDS, DEFAULT_METHOD_ID } from '../src/config/reply.js';
-import { ORDER_NUMBER_PATTERN, makeEnquiryId, findMethod, type StoredOrder, type StoredEnquiry, type EnquiryType } from '../src/lib/order.js';
+import { CRYPTO_METHOD_IDS, BANK_METHOD_IDS, DEFAULT_METHOD_ID } from '../src/config/reply.js';
+import { ORDER_NUMBER_PATTERN, makeEnquiryId, findMethod, money, parsePaymentDetail, paymentMethodParts, type StoredOrder, type StoredEnquiry, type EnquiryType } from '../src/lib/order.js';
 
 // POST /api/contact — one handler for every form on the site:
-//  - formName 'order':   checkout invoice orders (saved to the dashboard; shop notified; customer
-//                        always gets a confirmation email, whatever the channel)
+//  - formName 'order':   direct orders (saved to the dashboard; shop notified). Crypto orders get
+//                        their wallet details immediately (on screen + email) with the coin amount at
+//                        the live rate; bank/PayID/Osko orders get a confirmation and details later
+//                        from the dashboard.
 //  - formName 'quote':   blog / product quote requests
 //  - formName 'contact': the contact page
 // Saving (Upstash Redis) and emailing (SMTP) are each best-effort; the request succeeds if either
@@ -21,7 +24,7 @@ interface Body {
   // order only
   orderNumber?: string;
   channel?: string;
-  paymentMethodId?: string; // bank-transfer (invoice) or a crypto id from CRYPTO_METHOD_IDS
+  paymentMethodId?: string; // a CRYPTO_METHOD_IDS or BANK_METHOD_IDS id
   items?: CartLine[];
   customer?: Record<string, unknown>;
   notes?: string;
@@ -48,8 +51,11 @@ async function handleOrder(body: Body) {
   if (!isEmail(c.email)) return json(400, { ok: false, error: 'A valid email is required' });
   if (!clip(c.fullName, 120) || !clip(c.address, 300)) return json(400, { ok: false, error: 'Name and address are required' });
 
-  const methodId = CRYPTO_METHOD_IDS.includes(String(body.paymentMethodId)) ? String(body.paymentMethodId) : DEFAULT_METHOD_ID;
-  const priced = priceCart(body.items ?? [], { crypto: methodId !== DEFAULT_METHOD_ID });
+  const requested = String(body.paymentMethodId);
+  const isCrypto = CRYPTO_METHOD_IDS.includes(requested);
+  const methodId = isCrypto || BANK_METHOD_IDS.includes(requested) ? requested : DEFAULT_METHOD_ID;
+  const method = findMethod(methodId);
+  const priced = priceCart(body.items ?? [], { crypto: isCrypto });
   if (!priced.ok) return json(400, { ok: false, error: priced.error });
 
   const order: StoredOrder = {
@@ -64,7 +70,7 @@ async function handleOrder(body: Body) {
     discount: priced.discount || undefined,
     shipping: priced.shipping,
     amountDue: priced.total,
-    paymentMethod: methodId === DEFAULT_METHOD_ID ? 'Production invoice (EFT)' : `Crypto: ${findMethod(methodId).label}`,
+    paymentMethod: isCrypto ? `Crypto: ${method.label}` : method.label,
     paymentMethodId: methodId,
     notes: clip(body.notes, 2000) || undefined,
     status: 'pending',
@@ -72,15 +78,39 @@ async function handleOrder(body: Body) {
     createdAt: new Date().toISOString()
   };
 
+  // Crypto: wallet + network from config, plus the exact coin amount at today's rate.
+  let instructions: Record<string, unknown> | undefined;
+  const parts = paymentMethodParts(methodId, order.amountDue, orderNumber);
+  if (isCrypto) {
+    const coin = await coinAmount(methodId, order.amountDue);
+    const fields = [
+      ...parsePaymentDetail(method.detail ?? ''),
+      { label: 'Amount', value: coin ? `${coin.amount} ${coin.symbol}` : `${money(order.amountDue)} worth of ${coinSymbol(methodId)}` }
+    ];
+    order.status = 'payment-sent';
+    order.paymentDetails = { methodId, fields, sentAt: order.createdAt };
+    instructions = {
+      method: method.label,
+      opening: parts.opening,
+      closing: parts.closing,
+      fields,
+      address: fields[0]?.value,
+      network: fields.find((f) => f.label === 'Network')?.value,
+      coin: coin && { amount: coin.amount, symbol: coin.symbol, rateAud: coin.rateAud }
+    };
+  }
+
   const saved = await saveOrder(order).catch((err) => (console.error('saveOrder failed', err), false));
-  const notify = orderNotificationEmail(order);
-  const confirm = orderConfirmationEmail(order); // sent on every channel, never skipped
+  // The customer always gets an email record: the wallet details for crypto, else the confirmation.
+  const toCustomerMail = isCrypto && order.paymentDetails
+    ? paymentDetailsEmail(order, parts, order.paymentDetails.fields, { withItems: true })
+    : orderConfirmationEmail(order);
   const [toShop, toCustomer] = await Promise.all([
-    sendMail({ to: shopInbox('order'), replyTo: order.customerEmail, ...notify }),
-    sendMail({ to: order.customerEmail, replyTo: shopInbox('order'), ...confirm })
+    sendMail({ to: shopInbox('order'), replyTo: order.customerEmail, ...orderNotificationEmail(order) }),
+    sendMail({ to: order.customerEmail, replyTo: shopInbox('order'), ...toCustomerMail })
   ]);
   if (!saved && !toShop.sent) return json(503, { ok: false, reason: 'not-configured' });
-  return json(200, { ok: true, orderNumber, saved, emailed: toShop.sent, confirmationSent: toCustomer.sent });
+  return json(200, { ok: true, orderNumber, amountDue: order.amountDue, saved, emailed: toShop.sent, confirmationSent: toCustomer.sent, instructions });
 }
 
 async function handleEnquiry(type: EnquiryType, body: Body) {

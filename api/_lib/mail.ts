@@ -117,7 +117,12 @@ export const orderConfirmationEmail = (o: StoredOrder) => ({
 });
 
 /** To the customer: the payment details the admin pasted, as separate lines, plus a link to the copy page. */
-export const paymentDetailsEmail = (o: StoredOrder, parts: { label: string; opening: string; closing: string }, fields: PaymentField[]) => {
+export const paymentDetailsEmail = (
+  o: StoredOrder,
+  parts: { label: string; opening: string; closing: string },
+  fields: PaymentField[],
+  opts: { withItems?: boolean } = {} // true when sent automatically at order time (crypto)
+) => {
   const detailsUrl = `${SITE_URL}/order/payment-details?id=${encodeURIComponent(o.orderNumber)}`;
   const confirmUrl = `${SITE_URL}/order/confirm-payment?id=${encodeURIComponent(o.orderNumber)}`;
   const terms = paymentTermsLines(o.orderNumber);
@@ -135,6 +140,7 @@ export const paymentDetailsEmail = (o: StoredOrder, parts: { label: string; open
         fields.map((f) => field(f.label, `<span style="font-family:Consolas,Menlo,monospace;font-size:15px">${escapeHtml(f.value)}</span>`, 10)).join('') +
         para(escapeHtml(parts.closing)) +
         `<div>${button(detailsUrl, 'View & copy payment details')}</div>` +
+        (opts.withItems ? divider + itemsHtml(o) + field('Shipping to', escapeHtml(o.address)) : '') +
         callout(`<ul style="margin:0;padding-left:18px">${terms.map((t) => `<li style="margin:3px 0">${escapeHtml(t)}</li>`).join('')}</ul>`) +
         `<div>${button(confirmUrl, "I've paid: upload confirmation")}${button(`mailto:${REPLY.channels.email}?subject=${encodeURIComponent(`Order ${o.orderNumber}`)}`, 'Reply to us')}</div>`
     })
